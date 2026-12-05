@@ -36,9 +36,22 @@ def extract_url_details(raw_url: str) -> ExtractedUrlDetails:
     else:
         parse_target = u
 
-    parsed = urlsplit(parse_target)
-    scheme = parsed.scheme.lower()
-    host = (parsed.hostname or "").lower()
+    try:
+        parsed = urlsplit(parse_target)
+        scheme = parsed.scheme.lower()
+        host = (parsed.hostname or "").lower()
+        path = parsed.path or "/"
+        query = parsed.query or ""
+        fragment = parsed.fragment or ""
+    except ValueError:
+        # Fallback for malformed brackets/ports in wild dataset URLs
+        scheme = u.split("://", 1)[0] if "://" in u else "http"
+        remainder = u.split("://", 1)[1] if "://" in u else u
+        host_part = remainder.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+        host = host_part.split(":", 1)[0].lower()
+        path = "/"
+        query = ""
+        fragment = ""
 
     x1 = len(u)
     x2 = u.count(".")
@@ -78,9 +91,9 @@ def extract_url_details(raw_url: str) -> ExtractedUrlDetails:
         "subdomains": subdomains,
         "domain": domain,
         "tld": tld,
-        "path": parsed.path or "/",
-        "query": parsed.query or "",
-        "fragment": parsed.fragment or "",
+        "path": path,
+        "query": query,
+        "fragment": fragment,
         "isIpAddress": is_ip,
     }
 

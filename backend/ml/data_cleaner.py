@@ -23,14 +23,17 @@ def load_and_clean_dataset(
             "Dataset from UCI ML Repository and place it in backend/data/raw/."
         )
 
-    df = pd.read_csv(csv_path)
-    column_lookup = {col.strip().lower(): col for col in df.columns}
+    df_header = pd.read_csv(csv_path, nrows=0)
+    column_lookup = {col.strip().lower(): col for col in df_header.columns}
     if "url" not in column_lookup or "label" not in column_lookup:
         raise ValueError(
-            f"Expected 'URL' and 'label' columns in dataset; found {list(df.columns)}."
+            f"Expected 'URL' and 'label' columns in dataset; found {list(df_header.columns)}."
         )
 
-    cleaned = df[[column_lookup["url"], column_lookup["label"]]].copy()
+    url_col = column_lookup["url"]
+    label_col = column_lookup["label"]
+    cleaned = pd.read_csv(csv_path, usecols=[url_col, label_col])
+    cleaned = cleaned[[url_col, label_col]].copy()
     cleaned.columns = ["url", "label"]
 
     cleaned = cleaned.dropna(subset=["url", "label"])
