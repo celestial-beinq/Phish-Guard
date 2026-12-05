@@ -1,17 +1,17 @@
-<nav class="navbar navbar-expand-lg navbar-dark pg-navbar sticky-top shadow-sm">
-  <div class="container">
+<nav class="navbar navbar-expand-lg navbar-dark pg-navbar sticky-top">
+  <div class="container py-1">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/">
-      <span class="pg-brand-icon d-inline-flex align-items-center justify-content-center rounded-2">
+      <span class="pg-brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
         <i class="bi bi-shield-lock-fill"></i>
       </span>
-      <span>PhishGuard</span>
-      <span class="badge bg-info-subtle text-info-emphasis fw-medium d-none d-sm-inline-block">
-        Logistic Regression + GD
+      <span class="pg-display">PhishGuard</span>
+      <span class="pg-brand-sub d-none d-md-inline-flex align-items-center">
+        Logistic Regression &bull; GD
       </span>
     </a>
 
     <button
-      class="navbar-toggler"
+      class="navbar-toggler border-0"
       type="button"
       data-bs-toggle="collapse"
       data-bs-target="#mainNav"
@@ -23,10 +23,10 @@
     </button>
 
     <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
         <li class="nav-item">
           <a
-            class="nav-link"
+            class="nav-link pg-nav-link"
             routerLink="/"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: true }"
@@ -35,20 +35,20 @@
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/analytics" routerLinkActive="active">
+          <a class="nav-link pg-nav-link" routerLink="/analytics" routerLinkActive="active">
             <i class="bi bi-graph-up-arrow me-1"></i>Model &amp; Evaluation
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/how-it-works" routerLinkActive="active">
+          <a class="nav-link pg-nav-link" routerLink="/how-it-works" routerLinkActive="active">
             <i class="bi bi-diagram-3 me-1"></i>Methodology
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/history" routerLinkActive="active">
+          <a class="nav-link pg-nav-link" routerLink="/history" routerLinkActive="active">
             <i class="bi bi-clock-history me-1"></i>Scan History
             @if (scanHistory.totalScans() > 0) {
-              <span class="badge rounded-pill text-bg-secondary ms-1">
+              <span class="badge rounded-pill pg-history-count ms-1">
                 {{ scanHistory.totalScans() }}
               </span>
             }
@@ -56,12 +56,12 @@
         </li>
       </ul>
 
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center">
         <button
           type="button"
-          class="btn btn-sm btn-outline-light d-inline-flex align-items-center gap-2"
+          class="btn btn-sm pg-api-pill d-inline-flex align-items-center gap-2"
           (click)="backendStatus.refresh()"
-          title="Check Flask REST API connection"
+          title="Click to check Flask REST API connection"
         >
           @switch (backendStatus.status()) {
             @case ('online') {

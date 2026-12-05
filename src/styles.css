@@ -1,26 +1,163 @@
 :root {
-  --pg-surface: #f8fafc;
-  --pg-card-border: #e2e8f0;
-  --pg-navy: #0f172a;
+  --pg-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pg-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --pg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --pg-navy-950: #070d1a;
+  --pg-navy-900: #0b1325;
+  --pg-navy-800: #13203b;
+  --pg-surface: #f1f5f9;
+  --pg-surface-elevated: #ffffff;
+  --pg-surface-muted: #f8fafc;
+  --pg-border: #e2e8f0;
+  --pg-border-strong: #cbd5e1;
+
+  --pg-text: #0f172a;
+  --pg-text-muted: #475569;
+  --pg-text-subtle: #64748b;
+
   --pg-accent: #2563eb;
+  --pg-accent-soft: #eff6ff;
+  --pg-cyan: #0ea5e9;
+
   --pg-danger: #dc2626;
-  --pg-success: #16a34a;
+  --pg-danger-soft: #fef2f2;
+  --pg-danger-border: #fecaca;
+
+  --pg-success: #059669;
+  --pg-success-soft: #ecfdf5;
+  --pg-success-border: #a7f3d0;
+
+  --pg-warning: #d97706;
+  --pg-warning-soft: #fffbeb;
 }
 
 html,
 body {
   min-height: 100%;
+  font-family: var(--pg-font-sans);
   background-color: var(--pg-surface);
-  color: #0f172a;
+  color: var(--pg-text);
+  -webkit-font-smoothing: antialiased;
 }
 
-.pg-card {
-  border: 1px solid var(--pg-card-border);
-  border-radius: 0.75rem;
-  background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+h1,
+h2,
+h3,
+h4,
+.pg-display {
+  font-family: var(--pg-font-display);
+  letter-spacing: -0.02em;
 }
 
 .pg-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--pg-font-mono);
+}
+
+.pg-card {
+  background-color: var(--pg-surface-elevated);
+  border: 1px solid var(--pg-border);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -14px rgba(15, 23, 42, 0.12);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pg-card-interactive:hover {
+  border-color: var(--pg-border-strong);
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.06),
+    0 14px 30px -14px rgba(15, 23, 42, 0.16);
+}
+
+.pg-hero-band {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.26), transparent 46%),
+    radial-gradient(circle at 86% 12%, rgba(14, 165, 233, 0.2), transparent 42%),
+    linear-gradient(180deg, var(--pg-navy-950) 0%, var(--pg-navy-800) 100%);
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+.pg-hero-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.pg-hero-band > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.pg-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.pg-eyebrow-dark {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
+}
+
+.pg-eyebrow-light {
+  background: var(--pg-accent-soft);
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.pg-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.pg-scanner-lift {
+  margin-top: -3.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.pg-table-clean thead th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pg-text-subtle);
+  background-color: var(--pg-surface-muted);
+  border-bottom: 1px solid var(--pg-border);
+  font-weight: 700;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.pg-table-clean tbody td {
+  padding-top: 0.78rem;
+  padding-bottom: 0.78rem;
+  border-color: #f1f5f9;
+}
+
+@media (max-width: 767.98px) {
+  .pg-scanner-lift {
+    margin-top: -2rem;
+  }
 }

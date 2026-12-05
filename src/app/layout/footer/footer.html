@@ -1,22 +1,28 @@
-<footer class="pg-footer border-top mt-auto py-4 bg-body-tertiary">
+<footer class="pg-footer mt-auto py-4">
   <div class="container">
     <div class="row gy-3 align-items-center">
-      <div class="col-md-8">
-        <p class="mb-1 fw-semibold text-body">
-          PhishGuard &mdash; AI-Based Phishing Website Identification and Alert System
-        </p>
-        <p class="mb-0 small text-body-secondary">
-          Predictions rely solely on 9 lexical URL features classified via logistic regression
-          trained with manual batch gradient descent. Results are advisory predictions and do not
-          replace browser or endpoint security controls.
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="pg-footer-mark d-inline-flex align-items-center justify-content-center rounded-2">
+            <i class="bi bi-shield-lock-fill"></i>
+          </span>
+          <span class="fw-bold text-white">PhishGuard</span>
+          <span class="text-secondary">&bull;</span>
+          <span class="small text-slate-300">
+            AI-Based Phishing Website Identification &amp; Alert System
+          </span>
+        </div>
+        <p class="mb-0 small pg-footer-note">
+          URL-only classification via logistic regression trained with manual batch gradient
+          descent in NumPy. Predictions are advisory and complement browser and endpoint protection.
         </p>
       </div>
-      <div class="col-md-4 text-md-end">
+      <div class="col-lg-4 text-lg-end">
         <div class="d-inline-flex flex-wrap gap-3 small">
-          <a routerLink="/" class="text-decoration-none">Scanner</a>
-          <a routerLink="/analytics" class="text-decoration-none">Evaluation</a>
-          <a routerLink="/how-it-works" class="text-decoration-none">Methodology</a>
-          <a routerLink="/history" class="text-decoration-none">History</a>
+          <a routerLink="/" class="pg-footer-link">URL Scanner</a>
+          <a routerLink="/analytics" class="pg-footer-link">Evaluation</a>
+          <a routerLink="/how-it-works" class="pg-footer-link">Methodology</a>
+          <a routerLink="/history" class="pg-footer-link">Scan History</a>
         </div>
       </div>
     </div>
