@@ -1,14 +1,16 @@
-<div class="pg-card p-4 h-100">
-  <h3 class="h6 fw-bold mb-1">Confusion Matrix (Test Set)</h3>
-  <p class="small text-body-secondary mb-3">
-    Positive class: Phishing (1). Evaluated on {{ matrix().total | number }} unseen test URLs.
-  </p>
+<div class="pg-card p-4 h-100 d-flex flex-column justify-content-between">
+  <div>
+    <h3 class="h6 fw-bold mb-1">Confusion Matrix (Test Set)</h3>
+    <p class="small text-body-secondary mb-3">
+      Positive class: Phishing (1). Evaluated on {{ matrix().total | number }} unseen test URLs.
+    </p>
+  </div>
 
   <div class="table-responsive">
-    <table class="table table-bordered text-center align-middle mb-0">
+    <table class="table table-bordered text-center align-middle mb-0 pg-cm-table">
       <thead class="table-light small">
         <tr>
-          <th scope="col"></th>
+          <th scope="col" class="text-start">Actual \ Predicted</th>
           <th scope="col">Predicted Phishing</th>
           <th scope="col">Predicted Legitimate</th>
         </tr>
@@ -16,24 +18,32 @@
       <tbody>
         <tr>
           <th scope="row" class="table-light small text-start">Actually Phishing</th>
-          <td class="bg-success-subtle">
-            <div class="fw-bold fs-5 text-success-emphasis">{{ matrix().tp | number }}</div>
-            <div class="small text-success-emphasis">True Positive (TP)</div>
+          <td class="pg-cm-good">
+            <div class="fw-bold fs-4 text-success-emphasis">{{ matrix().tp | number }}</div>
+            <div class="small fw-semibold text-success-emphasis">
+              TP &bull; {{ ratePct(matrix().tp, phishingActualTotal()) }}
+            </div>
           </td>
-          <td class="bg-danger-subtle">
-            <div class="fw-bold fs-5 text-danger-emphasis">{{ matrix().fn | number }}</div>
-            <div class="small text-danger-emphasis">False Negative (FN)</div>
+          <td class="pg-cm-bad">
+            <div class="fw-bold fs-4 text-danger-emphasis">{{ matrix().fn | number }}</div>
+            <div class="small fw-semibold text-danger-emphasis">
+              FN &bull; {{ ratePct(matrix().fn, phishingActualTotal()) }}
+            </div>
           </td>
         </tr>
         <tr>
           <th scope="row" class="table-light small text-start">Actually Legitimate</th>
-          <td class="bg-warning-subtle">
-            <div class="fw-bold fs-5 text-warning-emphasis">{{ matrix().fp | number }}</div>
-            <div class="small text-warning-emphasis">False Positive (FP)</div>
+          <td class="pg-cm-warn">
+            <div class="fw-bold fs-4 text-warning-emphasis">{{ matrix().fp | number }}</div>
+            <div class="small fw-semibold text-warning-emphasis">
+              FP &bull; {{ ratePct(matrix().fp, legitActualTotal()) }}
+            </div>
           </td>
-          <td class="bg-success-subtle">
-            <div class="fw-bold fs-5 text-success-emphasis">{{ matrix().tn | number }}</div>
-            <div class="small text-success-emphasis">True Negative (TN)</div>
+          <td class="pg-cm-good">
+            <div class="fw-bold fs-4 text-success-emphasis">{{ matrix().tn | number }}</div>
+            <div class="small fw-semibold text-success-emphasis">
+              TN &bull; {{ ratePct(matrix().tn, legitActualTotal()) }}
+            </div>
           </td>
         </tr>
       </tbody>

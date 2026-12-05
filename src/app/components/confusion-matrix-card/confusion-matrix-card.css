@@ -1,1 +1,15 @@
-/* Confusion matrix table inherits Bootstrap borders and contextual subtles. */
+.pg-cm-table {
+  border-color: var(--pg-border);
+}
+
+.pg-cm-good {
+  background-color: #ecfdf5 !important;
+}
+
+.pg-cm-bad {
+  background-color: #fef2f2 !important;
+}
+
+.pg-cm-warn {
+  background-color: #fffbeb !important;
+}
