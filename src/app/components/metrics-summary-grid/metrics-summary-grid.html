@@ -2,13 +2,34 @@
   @for (card of cards(); track card.label) {
     <div class="col-6 col-md-4 col-xl-3">
       <div
-        class="pg-card p-3 h-100"
-        [class.border-primary]="card.highlight === 'primary'"
-        [class.border-warning]="card.highlight === 'warning'"
+        class="pg-card pg-metric-card p-3 h-100 d-flex flex-column justify-content-between"
+        [class.pg-metric-primary]="card.highlight === 'primary'"
+        [class.pg-metric-warning]="card.highlight === 'warning'"
       >
-        <div class="small text-body-secondary fw-semibold mb-1">{{ card.label }}</div>
-        <div class="h4 fw-bold mb-1">{{ card.value | percentFormat: 2 }}</div>
-        <div class="small pg-mono text-body-secondary">{{ card.formula }}</div>
+        <div>
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="small text-body-secondary fw-semibold">{{ card.label }}</span>
+            @if (card.highlight === 'primary') {
+              <span class="badge bg-primary-subtle text-primary-emphasis pg-mini-tag">Key</span>
+            } @else if (card.highlight === 'warning') {
+              <span class="badge bg-warning-subtle text-warning-emphasis pg-mini-tag">Risk</span>
+            }
+          </div>
+          <div class="h3 fw-bold mb-2">{{ card.value | percentFormat: 2 }}</div>
+        </div>
+
+        <div>
+          <div class="progress pg-metric-bar mb-2">
+            <div
+              class="progress-bar"
+              [class.bg-primary]="card.highlight === 'primary'"
+              [class.bg-warning]="card.highlight === 'warning'"
+              [class.bg-secondary]="!card.highlight"
+              [style.width.%]="card.value * 100"
+            ></div>
+          </div>
+          <div class="small pg-mono text-body-secondary">{{ card.formula }}</div>
+        </div>
       </div>
     </div>
   }

@@ -1,1 +1,22 @@
-/* Metrics summary cards use Bootstrap responsive grid. */
+.pg-metric-card {
+  border-top-width: 3px;
+}
+
+.pg-metric-primary {
+  border-top-color: var(--pg-accent);
+}
+
+.pg-metric-warning {
+  border-top-color: var(--pg-warning);
+}
+
+.pg-mini-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.pg-metric-bar {
+  height: 0.35rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+}
