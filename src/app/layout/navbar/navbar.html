@@ -1,84 +1,88 @@
-<nav class="navbar navbar-expand-lg navbar-dark pg-navbar sticky-top">
-  <div class="container py-1">
-    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" routerLink="/">
-      <span class="pg-brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
-        <i class="bi bi-shield-lock-fill"></i>
-      </span>
-      <span class="pg-display">PhishGuard</span>
-      <span class="pg-brand-sub d-none d-md-inline-flex align-items-center">
-        Logistic Regression &bull; GD
-      </span>
-    </a>
+<header class="sticky-top pg-site-header">
+  <nav class="navbar navbar-expand-lg navbar-light py-2" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="/">
+        <span class="pg-brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
+          <i class="bi bi-shield-lock-fill"></i>
+        </span>
+        <span class="d-flex flex-column lh-1">
+          <span class="pg-brand-title pg-display fw-bold">PhishGuard</span>
+          <span class="pg-brand-tagline d-none d-sm-inline">URL Threat Intelligence</span>
+        </span>
+      </a>
 
-    <button
-      class="navbar-toggler border-0"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#mainNav"
-      aria-controls="mainNav"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
+      <button
+        class="navbar-toggler border shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
-        <li class="nav-item">
-          <a
-            class="nav-link pg-nav-link"
-            routerLink="/"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{ exact: true }"
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto my-2 my-lg-0 pg-nav-rail">
+          <li class="nav-item">
+            <a
+              class="nav-link pg-nav-link"
+              routerLink="/"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <i class="bi bi-search me-1"></i>URL Scanner
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link pg-nav-link" routerLink="/analytics" routerLinkActive="active">
+              <i class="bi bi-graph-up-arrow me-1"></i>Model &amp; Evaluation
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link pg-nav-link" routerLink="/how-it-works" routerLinkActive="active">
+              <i class="bi bi-diagram-3 me-1"></i>Methodology
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link pg-nav-link" routerLink="/history" routerLinkActive="active">
+              <i class="bi bi-clock-history me-1"></i>Scan History
+              @if (scanHistory.totalScans() > 0) {
+                <span class="badge rounded-pill pg-history-count ms-1">
+                  {{ scanHistory.totalScans() }}
+                </span>
+              }
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+          <button
+            type="button"
+            class="btn btn-sm pg-api-pill d-inline-flex align-items-center gap-2"
+            [class.pg-api-online]="backendStatus.status() === 'online'"
+            [class.pg-api-offline]="backendStatus.status() === 'offline'"
+            (click)="backendStatus.refresh()"
+            title="Click to check Flask REST API connection"
           >
-            <i class="bi bi-search me-1"></i>URL Scanner
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link pg-nav-link" routerLink="/analytics" routerLinkActive="active">
-            <i class="bi bi-graph-up-arrow me-1"></i>Model &amp; Evaluation
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link pg-nav-link" routerLink="/how-it-works" routerLinkActive="active">
-            <i class="bi bi-diagram-3 me-1"></i>Methodology
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link pg-nav-link" routerLink="/history" routerLinkActive="active">
-            <i class="bi bi-clock-history me-1"></i>Scan History
-            @if (scanHistory.totalScans() > 0) {
-              <span class="badge rounded-pill pg-history-count ms-1">
-                {{ scanHistory.totalScans() }}
-              </span>
+            @switch (backendStatus.status()) {
+              @case ('online') {
+                <span class="pg-dot pg-dot-online"></span>
+                <span>Flask API Online</span>
+              }
+              @case ('offline') {
+                <span class="pg-dot pg-dot-offline"></span>
+                <span>Flask API Offline</span>
+              }
+              @default {
+                <span class="pg-dot pg-dot-checking"></span>
+                <span>Checking API...</span>
+              }
             }
-          </a>
-        </li>
-      </ul>
-
-      <div class="d-flex align-items-center">
-        <button
-          type="button"
-          class="btn btn-sm pg-api-pill d-inline-flex align-items-center gap-2"
-          (click)="backendStatus.refresh()"
-          title="Click to check Flask REST API connection"
-        >
-          @switch (backendStatus.status()) {
-            @case ('online') {
-              <span class="pg-dot pg-dot-online"></span>
-              <span>Flask API Online</span>
-            }
-            @case ('offline') {
-              <span class="pg-dot pg-dot-offline"></span>
-              <span>Flask API Offline</span>
-            }
-            @default {
-              <span class="pg-dot pg-dot-checking"></span>
-              <span>Checking API...</span>
-            }
-          }
-        </button>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

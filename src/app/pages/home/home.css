@@ -1,6 +1,41 @@
+.pg-hero-inner {
+  max-width: 48rem;
+}
+
 .pg-hero-copy {
   color: #cbd5e1;
-  max-width: 44rem;
+  font-size: 1.02rem;
+  max-width: 41rem;
+}
+
+.pg-telemetry-bar {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.pg-telemetry-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.pg-telemetry-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pg-telemetry-label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.pg-telemetry-sep {
+  width: 1px;
+  height: 1.25rem;
+  background-color: rgba(148, 163, 184, 0.25);
 }
 
 .pg-step-num {

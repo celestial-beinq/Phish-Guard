@@ -34,19 +34,19 @@
   } @else {
     <div class="row g-3 mb-4">
       <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 border-top border-3 border-primary">
+        <div class="pg-card p-3 px-4 pg-accent-top-primary">
           <div class="small text-body-secondary fw-semibold">Total Checks</div>
           <div class="h3 fw-bold mb-0">{{ historyService.totalScans() }}</div>
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 border-top border-3 border-danger">
+        <div class="pg-card p-3 px-4 pg-accent-top-danger">
           <div class="small text-body-secondary fw-semibold">Flagged Phishing</div>
           <div class="h3 fw-bold text-danger mb-0">{{ historyService.phishingCount() }}</div>
         </div>
       </div>
       <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 border-top border-3 border-success">
+        <div class="pg-card p-3 px-4 pg-accent-top-success">
           <div class="small text-body-secondary fw-semibold">Appears Legitimate</div>
           <div class="h3 fw-bold text-success mb-0">{{ historyService.legitimateCount() }}</div>
         </div>

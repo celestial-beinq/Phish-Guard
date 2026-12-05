@@ -139,15 +139,38 @@ h4,
 }
 
 .pg-table-clean thead th {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   color: var(--pg-text-subtle);
   background-color: var(--pg-surface-muted);
   border-bottom: 1px solid var(--pg-border);
   font-weight: 700;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
+}
+
+.pg-math {
+  text-transform: none;
+}
+
+.pg-accent-top-primary {
+  border-top: 4px solid var(--pg-accent) !important;
+}
+
+.pg-accent-top-dark {
+  border-top: 4px solid var(--pg-navy-800) !important;
+}
+
+.pg-accent-top-success {
+  border-top: 4px solid var(--pg-success) !important;
+}
+
+.pg-accent-top-danger {
+  border-top: 4px solid var(--pg-danger) !important;
+}
+
+.pg-accent-left-warning {
+  border-left: 4px solid var(--pg-warning) !important;
 }
 
 .pg-table-clean tbody td {
