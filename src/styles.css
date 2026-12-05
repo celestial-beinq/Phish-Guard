@@ -79,6 +79,7 @@ h4,
   color: #f8fafc;
   position: relative;
   overflow: hidden;
+  padding-top: 6.5rem !important;
 }
 
 .pg-hero-band::before {
