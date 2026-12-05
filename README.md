@@ -1,59 +1,51 @@
 # PhishGuard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+**AI-Based Phishing Website Identification and Alert System Using Logistic Regression with Gradient Descent**
 
-## Development server
+PhishGuard classifies website URLs as **Legitimate** (`0`) or **Phishing** (`1`) solely from 9 lexical URL properties—without fetching page HTML/JavaScript or querying external blacklists/WHOIS services—using a binary logistic regression classifier trained via manually implemented batch gradient descent in NumPy.
 
-To start a local development server, run:
+## Project Structure
 
-```bash
-ng serve
-```
+- `src/app/` — **Presentation Tier** (Angular 21 SPA + TypeScript + Bootstrap 5)
+  - `core/` — API services, domain models, URL validator, error interceptor, feature constants
+  - `layout/` — Navbar and footer shell
+  - `pages/` — `home`, `model-analytics`, `how-it-works`, `scan-history`
+  - `components/` — Reusable scanner, alert, probability gauge, feature breakdown, and evaluation chart components
+  - `shared/` — Generic badges, empty states, and pipes
+- `backend/` — **Application & Model Tiers** (Python 3 + Flask + NumPy + Pandas)
+  - `app/` — Flask REST API (`POST /api/predict`, `GET /api/health`, `GET /api/model/metrics`, `GET /api/model/parameters`)
+  - `ml/` — Data cleaner (Algorithm 3.1), stratified splitter & scaler (Algorithm 3.3), manual batch gradient descent (Algorithm 3.4), evaluator (Algorithm 3.5)
+  - `data/` — Raw PhiUSIIL dataset placement (`data/raw/`) and cleaned output (`data/processed/`)
+  - `artifacts/` — Saved `model_artifacts.json` (`w`, `b`, `μ`, `σ`, metrics, cost history)
+  - `tests/` — Pytest unit and API integration tests
+- `docs/ARCHITECTURE.md` — Detailed mapping to Chapters 1–3 of the specification
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Quick Start
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 1. Frontend (Angular)
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Runs the Angular dev server at `http://localhost:4200/` with `/api/*` proxied to `http://127.0.0.1:5000` via `proxy.conf.json`.
 
-## Running unit tests
+### 2. Backend & Model Training (Python 3)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Place `PhiUSIIL_Phishing_URL_Dataset.csv` in `backend/data/raw/`.
+2. Install Python dependencies and train the model:
 
 ```bash
-ng test
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python train_model.py
+python run.py
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+3. Run backend tests:
 
 ```bash
-ng e2e
+pytest
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
