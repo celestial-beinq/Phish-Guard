@@ -30,8 +30,8 @@ export class UrlInputFormComponent {
   protected readonly samplePresets: readonly SampleUrlPreset[] = [
     {
       label: 'Legitimate example',
-      url: 'https://www.wikipedia.org/wiki/Logistic_regression',
-      hint: 'Clean HTTPS domain, no suspicious keywords',
+      url: 'https://www.wikipedia.org',
+      hint: 'Clean HTTPS homepage matching the training distribution',
     },
     {
       label: 'Spec example (suspicious)',
