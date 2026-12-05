@@ -1,86 +1,113 @@
 <div
-  class="pg-card p-4 border-start border-4"
-  [class.border-danger]="isPhishing()"
-  [class.border-success]="!isPhishing()"
+  class="pg-card pg-verdict-card p-4"
+  [class.pg-verdict-danger]="isPhishing()"
+  [class.pg-verdict-success]="!isPhishing()"
 >
-  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
-    <div>
-      <div class="d-flex align-items-center gap-2 mb-2">
-        @if (isPhishing()) {
-          <app-status-badge
-            label="Phishing Warning"
-            tone="danger"
-            icon="bi-shield-exclamation"
-          />
-        } @else {
-          <app-status-badge
-            label="Appears Legitimate"
-            tone="success"
-            icon="bi-shield-check"
-          />
-        }
-        <span class="small text-body-secondary">
-          Evaluated in {{ result().responseTimeMs | number: '1.0-2' }} ms
-        </span>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-start gap-3">
+        <div
+          class="pg-verdict-emblem d-none d-sm-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+          [class.pg-emblem-danger]="isPhishing()"
+          [class.pg-emblem-success]="!isPhishing()"
+        >
+          @if (isPhishing()) {
+            <i class="bi bi-shield-exclamation"></i>
+          } @else {
+            <i class="bi bi-shield-check"></i>
+          }
+        </div>
+
+        <div class="min-w-0 flex-grow-1">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            @if (isPhishing()) {
+              <app-status-badge
+                label="Phishing Warning"
+                tone="danger"
+                icon="bi-shield-exclamation"
+              />
+            } @else {
+              <app-status-badge
+                label="Appears Legitimate"
+                tone="success"
+                icon="bi-shield-check"
+              />
+            }
+            <span class="badge text-bg-light border text-secondary">
+              <i class="bi bi-stopwatch me-1"></i>Evaluated in
+              {{ result().responseTimeMs | number: '1.0-2' }} ms
+            </span>
+          </div>
+
+          <h3 class="h4 fw-bold mb-2">
+            @if (isPhishing()) {
+              High Risk: Potential Phishing Website Detected
+            } @else {
+              Low Lexical Risk: Address Appears Legitimate
+            }
+          </h3>
+
+          <div class="pg-url-chip pg-mono small text-break px-3 py-2 rounded-2">
+            {{ result().normalizedUrl }}
+          </div>
+        </div>
       </div>
-
-      <h3 class="h5 fw-bold mb-1">
-        @if (isPhishing()) {
-          High Risk: Potential Phishing Website Detected
-        } @else {
-          Low Lexical Risk: Address Appears Legitimate
-        }
-      </h3>
-
-      <p class="mb-0 pg-mono small text-break text-body-secondary">
-        {{ result().normalizedUrl }}
-      </p>
     </div>
 
-    <div class="text-md-end">
-      <div class="small text-uppercase text-body-secondary fw-semibold">
-        Phishing Probability (&ycirc;)
-      </div>
+    <div class="col-lg-4">
       <div
-        class="display-6 fw-bold"
-        [class.text-danger]="isPhishing()"
-        [class.text-success]="!isPhishing()"
+        class="pg-score-box p-3 rounded-3 text-lg-end"
+        [class.pg-score-danger]="isPhishing()"
+        [class.pg-score-success]="!isPhishing()"
       >
-        {{ result().probability | percentFormat: 2 }}
-      </div>
-      <div class="small text-body-secondary">
-        Linear score z = {{ result().linearScore | number: '1.3-3' }}
+        <div class="small text-uppercase fw-bold text-body-secondary mb-1">
+          Phishing Probability (&ycirc;)
+        </div>
+        <div
+          class="display-5 fw-bold lh-1 mb-2"
+          [class.text-danger]="isPhishing()"
+          [class.text-success]="!isPhishing()"
+        >
+          {{ result().probability | percentFormat: 2 }}
+        </div>
+        <div class="small pg-mono text-body-secondary">
+          Linear score z = {{ result().linearScore | number: '1.3-3' }}
+        </div>
       </div>
     </div>
   </div>
 
-  @if (isPhishing()) {
-    <div class="alert alert-danger mb-3" role="alert">
-      <div class="fw-bold mb-1">
-        <i class="bi bi-exclamation-octagon-fill me-2"></i>Security Alert (FR6)
+  <div class="mt-4">
+    @if (isPhishing()) {
+      <div class="alert alert-danger border-0 pg-banner-danger mb-3" role="alert">
+        <div class="fw-bold mb-1">
+          <i class="bi bi-exclamation-octagon-fill me-2"></i>Security Alert (FR6)
+        </div>
+        <p class="mb-0">{{ result().message }}</p>
       </div>
-      <p class="mb-0">{{ result().message }}</p>
-    </div>
-  } @else {
-    <div class="alert alert-success mb-3" role="status">
-      <div class="fw-bold mb-1">
-        <i class="bi bi-check-circle-fill me-2"></i>Assessment Notice
-      </div>
-      <p class="mb-0">{{ result().message }}</p>
-    </div>
-  }
-
-  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-body-secondary">
-    <div>
-      <i class="bi bi-info-circle me-1"></i>{{ result().cautionNote }}
-    </div>
-    @if (result().matchedKeywords.length > 0) {
-      <div>
-        <span class="fw-semibold text-body">Suspicious terms found:</span>
-        @for (word of result().matchedKeywords; track word) {
-          <span class="badge text-bg-warning ms-1">{{ word }}</span>
-        }
+    } @else {
+      <div class="alert alert-success border-0 pg-banner-success mb-3" role="status">
+        <div class="fw-bold mb-1">
+          <i class="bi bi-check-circle-fill me-2"></i>Assessment Notice
+        </div>
+        <p class="mb-0">{{ result().message }}</p>
       </div>
     }
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-body-secondary">
+      <div class="d-flex align-items-center gap-1">
+        <i class="bi bi-info-circle-fill text-primary"></i>
+        <span>{{ result().cautionNote }}</span>
+      </div>
+
+      @if (result().matchedKeywords.length > 0) {
+        <div class="d-flex flex-wrap align-items-center gap-1">
+          <span class="fw-semibold text-body me-1">Suspicious terms found:</span>
+          @for (word of result().matchedKeywords; track word) {
+            <span class="badge text-bg-warning pg-mono">{{ word }}</span>
+          }
+        </div>
+      }
+    </div>
   </div>
 </div>

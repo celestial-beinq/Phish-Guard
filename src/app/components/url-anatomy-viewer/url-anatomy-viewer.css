@@ -1,4 +1,53 @@
+.pg-anatomy-strip {
+  background-color: #0b1325;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+}
+
+.pg-seg {
+  padding: 0.14rem 0.42rem;
+  border-radius: 0.35rem;
+  font-weight: 500;
+}
+
+.pg-seg-scheme {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.pg-seg-sub {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.pg-seg-domain {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+.pg-seg-tld {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+
+.pg-seg-path {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.pg-seg-query {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fda4af;
+}
+
+.pg-part-tile {
+  background-color: var(--pg-surface-muted);
+  border: 1px solid var(--pg-border);
+}
+
 .pg-part-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
 }

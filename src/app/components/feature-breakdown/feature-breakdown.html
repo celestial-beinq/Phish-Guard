@@ -4,20 +4,29 @@
       <h3 class="h6 fw-bold mb-1">Lexical Feature Vector &amp; Log-Odds Contribution</h3>
       <p class="small text-body-secondary mb-0">
         Each feature x<sub>j</sub> is standardized via (x<sub>j</sub> &minus; &mu;<sub>j</sub>) / &sigma;<sub>j</sub>
-        and multiplied by learned weight w<sub>j</sub>. Positive contributions push toward Phishing.
+        and multiplied by learned weight w<sub>j</sub>. Positive bars push toward Phishing.
       </p>
+    </div>
+    <div class="d-flex align-items-center gap-3 small">
+      <span class="d-inline-flex align-items-center gap-1 text-success">
+        <span class="pg-legend-dot bg-success"></span>Legitimate
+      </span>
+      <span class="d-inline-flex align-items-center gap-1 text-danger">
+        <span class="pg-legend-dot bg-danger"></span>Phishing
+      </span>
     </div>
   </div>
 
   <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0 small">
-      <thead class="table-light">
+    <table class="table pg-table-clean table-hover align-middle mb-0 small">
+      <thead>
         <tr>
           <th scope="col">Feature</th>
           <th scope="col" class="text-end">Raw (x<sub>j</sub>)</th>
           <th scope="col" class="text-end">Z-Score (x'<sub>j</sub>)</th>
           <th scope="col" class="text-end">Weight (w<sub>j</sub>)</th>
           <th scope="col" class="text-end">Log-Odds (w<sub>j</sub> &middot; x'<sub>j</sub>)</th>
+          <th scope="col" class="d-none d-md-table-cell" style="width: 11rem;">Impact</th>
         </tr>
       </thead>
       <tbody>
@@ -37,6 +46,27 @@
               >
                 {{ item.contribution >= 0 ? '+' : '' }}{{ item.contribution | number: '1.4-4' }}
               </span>
+            </td>
+            <td class="d-none d-md-table-cell">
+              <div class="pg-contrib-track">
+                <div class="pg-contrib-half pg-contrib-left">
+                  @if (item.contribution < 0) {
+                    <div
+                      class="pg-contrib-bar bg-success"
+                      [style.width.%]="barWidthPct(item.contribution)"
+                    ></div>
+                  }
+                </div>
+                <div class="pg-contrib-axis"></div>
+                <div class="pg-contrib-half pg-contrib-right">
+                  @if (item.contribution > 0) {
+                    <div
+                      class="pg-contrib-bar bg-danger"
+                      [style.width.%]="barWidthPct(item.contribution)"
+                    ></div>
+                  }
+                </div>
+              </div>
             </td>
           </tr>
         }

@@ -1,1 +1,19 @@
-/* Home page uses Bootstrap layout spacing. */
+.pg-hero-copy {
+  color: #cbd5e1;
+  max-width: 44rem;
+}
+
+.pg-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.6rem;
+  font-family: var(--pg-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background-color: var(--pg-accent-soft);
+  color: var(--pg-accent);
+  border: 1px solid #bfdbfe;
+}

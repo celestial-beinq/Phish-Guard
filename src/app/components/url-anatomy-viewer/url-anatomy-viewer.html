@@ -1,20 +1,41 @@
 <div class="pg-card p-4 h-100">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="h6 fw-bold mb-0">URL Structural Anatomy (RFC 3986)</h3>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h3 class="h6 fw-bold mb-0">URL Structural Anatomy (RFC 3986)</h3>
+      <p class="small text-body-secondary mb-0">
+        Parsed components matching Figure 2.1 without loading page resources.
+      </p>
+    </div>
     @if (anatomy().isIpAddress) {
       <span class="badge text-bg-warning">Numeric IPv4 Host</span>
     }
   </div>
 
+  <!-- Segmented Visual URL Strip -->
+  <div class="pg-anatomy-strip p-2 px-3 rounded-3 mb-3 pg-mono small d-flex flex-wrap align-items-center gap-1">
+    <span class="pg-seg pg-seg-scheme" title="Scheme">{{ anatomy().scheme || 'http' }}://</span>
+    @if (anatomy().subdomains.length) {
+      <span class="pg-seg pg-seg-sub" title="Subdomains">{{ anatomy().subdomains.join('.') }}.</span>
+    }
+    <span class="pg-seg pg-seg-domain" title="Domain">{{ anatomy().domain || '—' }}</span>
+    @if (anatomy().tld) {
+      <span class="pg-seg pg-seg-tld" title="Top-Level Domain">.{{ anatomy().tld }}</span>
+    }
+    <span class="pg-seg pg-seg-path text-break" title="Path">{{ anatomy().path || '/' }}</span>
+    @if (anatomy().query) {
+      <span class="pg-seg pg-seg-query text-break" title="Query string">?{{ anatomy().query }}</span>
+    }
+  </div>
+
   <div class="row g-2 small">
     <div class="col-sm-4">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
         <div class="text-body-secondary text-uppercase pg-part-label">Scheme</div>
         <div class="pg-mono fw-semibold text-break">{{ anatomy().scheme || '—' }}</div>
       </div>
     </div>
     <div class="col-sm-8">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
         <div class="text-body-secondary text-uppercase pg-part-label">Subdomains</div>
         <div class="pg-mono fw-semibold text-break">
           {{ anatomy().subdomains.length ? anatomy().subdomains.join('.') : 'None' }}
@@ -22,25 +43,25 @@
       </div>
     </div>
     <div class="col-sm-6">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
-        <div class="text-body-secondary text-uppercase pg-part-label">Domain</div>
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
+        <div class="text-body-secondary text-uppercase pg-part-label">Registered Domain</div>
         <div class="pg-mono fw-semibold text-break">{{ anatomy().domain || '—' }}</div>
       </div>
     </div>
     <div class="col-sm-6">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
         <div class="text-body-secondary text-uppercase pg-part-label">Top-Level Domain</div>
         <div class="pg-mono fw-semibold text-break">{{ anatomy().tld || '—' }}</div>
       </div>
     </div>
     <div class="col-sm-6">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
         <div class="text-body-secondary text-uppercase pg-part-label">Path</div>
         <div class="pg-mono fw-semibold text-break">{{ anatomy().path || '/' }}</div>
       </div>
     </div>
     <div class="col-sm-6">
-      <div class="p-2 rounded bg-body-tertiary border h-100">
+      <div class="pg-part-tile p-2 px-3 rounded-3 h-100">
         <div class="text-body-secondary text-uppercase pg-part-label">Query String</div>
         <div class="pg-mono fw-semibold text-break">{{ anatomy().query || 'None' }}</div>
       </div>

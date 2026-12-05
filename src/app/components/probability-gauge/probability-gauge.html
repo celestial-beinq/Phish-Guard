@@ -1,40 +1,134 @@
-<div class="pg-card p-4 h-100">
-  <div class="d-flex justify-content-between align-items-center mb-2">
-    <h3 class="h6 fw-bold mb-0">Sigmoid Decision Boundary</h3>
-    <span class="small pg-mono text-body-secondary">&sigma;(z) = 1 / (1 + e<sup>-z</sup>)</span>
-  </div>
-
-  <p class="small text-body-secondary mb-3">
-    Threshold &tau; = {{ threshold() | number: '1.1-2' }}. Predictions with
-    &ycirc; &ge; {{ threshold() | number: '1.1-2' }} are flagged as Phishing.
-  </p>
-
-  <div class="position-relative my-4">
-    <div class="progress pg-gauge-track">
-      <div
-        class="progress-bar"
-        [class.bg-danger]="isPhishing()"
-        [class.bg-success]="!isPhishing()"
-        role="progressbar"
-        [style.width.%]="percentage()"
-        [attr.aria-valuenow]="percentage()"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      ></div>
+<div class="pg-card p-4 h-100 d-flex flex-column justify-content-between">
+  <div>
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <h3 class="h6 fw-bold mb-0">Sigmoid Decision Boundary</h3>
+      <span class="badge text-bg-light border pg-mono text-secondary">
+        &sigma;(z) = 1 / (1 + e<sup>-z</sup>)
+      </span>
     </div>
 
-    <div
-      class="pg-threshold-marker"
-      [style.left.%]="thresholdPct()"
-      title="Decision threshold τ = 0.50"
+    <p class="small text-body-secondary mb-3">
+      Threshold &tau; = {{ threshold() | number: '1.1-2' }}. Predictions with
+      &ycirc; &ge; {{ threshold() | number: '1.1-2' }} are flagged as Phishing.
+    </p>
+
+    <svg
+      [attr.viewBox]="'0 0 ' + svgW + ' ' + svgH"
+      class="w-100 pg-sigmoid-svg mb-3"
+      role="img"
+      aria-label="Sigmoid function curve and submitted URL operating point"
     >
-      <span class="pg-threshold-label">&tau; = {{ threshold() }}</span>
-    </div>
+      <!-- Legitimate and Phishing quadrant shading -->
+      <rect
+        x="42"
+        [attr.y]="thresholdLineY()"
+        [attr.width]="zeroLineX() - 42"
+        [attr.height]="plotBottom - thresholdLineY()"
+        fill="rgba(5, 150, 105, 0.07)"
+      />
+      <rect
+        [attr.x]="zeroLineX()"
+        y="18"
+        [attr.width]="plotRight - zeroLineX()"
+        [attr.height]="thresholdLineY() - 18"
+        fill="rgba(220, 38, 38, 0.07)"
+      />
+
+      <!-- Axes -->
+      <line x1="42" y1="18" x2="42" [attr.y2]="plotBottom" stroke="#cbd5e1" stroke-width="1" />
+      <line
+        x1="42"
+        [attr.y1]="plotBottom"
+        [attr.x2]="plotRight"
+        [attr.y2]="plotBottom"
+        stroke="#cbd5e1"
+        stroke-width="1"
+      />
+
+      <!-- Threshold τ = 0.5 crosshairs -->
+      <line
+        x1="42"
+        [attr.y1]="thresholdLineY()"
+        [attr.x2]="plotRight"
+        [attr.y2]="thresholdLineY()"
+        stroke="#94a3b8"
+        stroke-width="1"
+        stroke-dasharray="4 3"
+      />
+      <line
+        [attr.x1]="zeroLineX()"
+        y1="18"
+        [attr.x2]="zeroLineX()"
+        [attr.y2]="plotBottom"
+        stroke="#cbd5e1"
+        stroke-width="1"
+        stroke-dasharray="4 3"
+      />
+
+      <!-- Sigmoid curve -->
+      <polyline
+        fill="none"
+        stroke="#2563eb"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        [attr.points]="sigmoidCurvePoints()"
+      />
+
+      <!-- Current URL point -->
+      <circle
+        [attr.cx]="markerPos().x"
+        [attr.cy]="markerPos().y"
+        r="9"
+        [attr.fill]="isPhishing() ? 'rgba(220,38,38,0.22)' : 'rgba(5,150,105,0.22)'"
+      />
+      <circle
+        [attr.cx]="markerPos().x"
+        [attr.cy]="markerPos().y"
+        r="5"
+        [attr.fill]="isPhishing() ? '#dc2626' : '#059669'"
+        stroke="#ffffff"
+        stroke-width="2"
+      />
+
+      <!-- Labels -->
+      <text x="8" y="23" font-size="10" fill="#64748b">1.0</text>
+      <text x="8" [attr.y]="thresholdLineY() + 3" font-size="10" fill="#475569">&tau;=0.5</text>
+      <text x="8" [attr.y]="plotBottom" font-size="10" fill="#64748b">0.0</text>
+      <text x="42" [attr.y]="svgH - 8" font-size="10" fill="#64748b">z=-8</text>
+      <text [attr.x]="zeroLineX() - 10" [attr.y]="svgH - 8" font-size="10" fill="#64748b">z=0</text>
+      <text [attr.x]="plotRight - 24" [attr.y]="svgH - 8" font-size="10" fill="#64748b">z=+8</text>
+    </svg>
   </div>
 
-  <div class="d-flex justify-content-between small text-body-secondary">
-    <span>0% (Legitimate)</span>
-    <span class="fw-semibold text-body">{{ probability() | percentFormat: 2 }}</span>
-    <span>100% (Phishing)</span>
+  <div>
+    <div class="position-relative my-3">
+      <div class="progress pg-gauge-track">
+        <div
+          class="progress-bar"
+          [class.bg-danger]="isPhishing()"
+          [class.bg-success]="!isPhishing()"
+          role="progressbar"
+          [style.width.%]="percentage()"
+          [attr.aria-valuenow]="percentage()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        ></div>
+      </div>
+
+      <div
+        class="pg-threshold-marker"
+        [style.left.%]="thresholdPct()"
+        title="Decision threshold τ = 0.50"
+      >
+        <span class="pg-threshold-label">&tau; = {{ threshold() }}</span>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between small text-body-secondary">
+      <span>0% (Legitimate)</span>
+      <span class="fw-semibold text-body">{{ probability() | percentFormat: 2 }}</span>
+      <span>100% (Phishing)</span>
+    </div>
   </div>
 </div>

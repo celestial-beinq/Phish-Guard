@@ -1,1 +1,41 @@
-/* Feature breakdown uses Bootstrap table formatting. */
+.pg-legend-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pg-contrib-track {
+  display: flex;
+  align-items: center;
+  height: 0.7rem;
+  background-color: var(--pg-surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--pg-border);
+}
+
+.pg-contrib-half {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.pg-contrib-left {
+  justify-content: flex-end;
+}
+
+.pg-contrib-right {
+  justify-content: flex-start;
+}
+
+.pg-contrib-axis {
+  width: 1px;
+  height: 100%;
+  background-color: #94a3b8;
+}
+
+.pg-contrib-bar {
+  height: 100%;
+}

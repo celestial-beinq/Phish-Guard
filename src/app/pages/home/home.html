@@ -1,18 +1,35 @@
-<div class="container py-4 py-md-5">
-  <section class="mb-4">
+<section class="pg-hero-band pt-4 pb-5">
+  <div class="container pb-4">
     <div class="row align-items-center g-3">
-      <div class="col-lg-9">
-        <span class="badge text-bg-primary mb-2">URL-Only Lexical Classification</span>
-        <h1 class="h2 fw-bold mb-2">Phishing Website Identification &amp; Alert System</h1>
-        <p class="text-body-secondary mb-0">
-          Submit a suspicious link to compute 9 lexical URL features, standardize them against the
-          training distribution, and classify the site using logistic regression trained with batch
-          gradient descent.
+      <div class="col-lg-8">
+        <span class="pg-section-eyebrow pg-eyebrow-dark mb-3">
+          <i class="bi bi-cpu-fill"></i>URL-Only Lexical Classification
+        </span>
+        <h1 class="display-6 fw-bold text-white mb-2">
+          Phishing Website Identification &amp; Alert System
+        </h1>
+        <p class="text-slate-300 mb-3 pg-hero-copy">
+          Check any suspicious web link before opening it. PhishGuard extracts 9 lexical URL
+          properties, standardizes them against the training distribution, and classifies the link
+          using logistic regression trained via manual batch gradient descent.
         </p>
       </div>
+      <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+        <span class="pg-stat-pill">
+          <i class="bi bi-database-check text-info"></i>235,370 PhiUSIIL URLs
+        </span>
+        <span class="pg-stat-pill">
+          <i class="bi bi-bullseye text-success"></i>92.61% Test Accuracy
+        </span>
+        <span class="pg-stat-pill">
+          <i class="bi bi-lightning-charge-fill text-warning"></i>No Page Download
+        </span>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
+<div class="container pg-scanner-lift pb-5">
   <section class="mb-4">
     <app-url-input-form
       [isLoading]="isLoading()"
@@ -43,10 +60,45 @@
       <app-feature-breakdown [features]="res.features" />
     </section>
   } @else {
-    <app-empty-state
-      icon="bi-shield-shaded"
-      title="Ready to inspect a website URL"
-      description="Enter any HTTP or HTTPS link above (or select one of the quick test presets) to view its predicted classification, phishing probability, and feature-by-feature breakdown."
-    />
+    <section class="d-flex flex-column gap-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="pg-card pg-card-interactive p-4 h-100">
+            <div class="pg-step-num mb-3">01</div>
+            <h3 class="h6 fw-bold mb-1">Validate &amp; Parse URL</h3>
+            <p class="small text-body-secondary mb-0">
+              Checks syntax and splits scheme, subdomains, domain, TLD, path, and query string per
+              RFC 3986.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pg-card pg-card-interactive p-4 h-100">
+            <div class="pg-step-num mb-3">02</div>
+            <h3 class="h6 fw-bold mb-1">Extract 9 Lexical Signals</h3>
+            <p class="small text-body-secondary mb-0">
+              Computes length, dots, hyphens, subdomains, IP host, HTTPS, keywords, shorteners, and
+              special symbols, then standardizes via &mu; and &sigma;.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pg-card pg-card-interactive p-4 h-100">
+            <div class="pg-step-num mb-3">03</div>
+            <h3 class="h6 fw-bold mb-1">Classify &amp; Alert (&tau; = 0.5)</h3>
+            <p class="small text-body-secondary mb-0">
+              Applies &ycirc; = &sigma;(w<sup>T</sup>x' + b) to raise a Phishing Warning or display
+              an advisory Legitimate notice.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <app-empty-state
+        icon="bi-shield-shaded"
+        title="Ready to inspect a website URL"
+        description="Enter any HTTP or HTTPS link above or select one of the quick test URLs to view its classification verdict, sigmoid probability, and feature-by-feature explanation."
+      />
+    </section>
   }
 </div>

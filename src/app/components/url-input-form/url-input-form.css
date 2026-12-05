@@ -1,3 +1,46 @@
+.pg-scanner-card {
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.06),
+    0 20px 44px -18px rgba(15, 23, 42, 0.22);
+}
+
+.pg-scanner-badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  background-color: var(--pg-accent-soft);
+  color: var(--pg-accent);
+  font-size: 1.05rem;
+}
+
+.pg-input-shell {
+  background-color: var(--pg-surface-muted);
+  border: 1.5px solid var(--pg-border-strong);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pg-input-shell:focus-within {
+  background-color: #ffffff;
+  border-color: var(--pg-accent);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.pg-submit-btn {
+  border-radius: 0.65rem;
+  white-space: nowrap;
+}
+
 .pg-sample-btn {
-  font-size: 0.82rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: #334155;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+}
+
+.pg-sample-btn:hover:not(:disabled) {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e40af;
 }

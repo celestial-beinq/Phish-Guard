@@ -1,1 +1,59 @@
-/* Classification alert styling uses Bootstrap utility borders and alert states. */
+.pg-verdict-card {
+  border-top-width: 4px;
+}
+
+.pg-verdict-danger {
+  border-top-color: var(--pg-danger);
+}
+
+.pg-verdict-success {
+  border-top-color: var(--pg-success);
+}
+
+.pg-verdict-emblem {
+  width: 3.3rem;
+  height: 3.3rem;
+  font-size: 1.55rem;
+}
+
+.pg-emblem-danger {
+  background-color: var(--pg-danger-soft);
+  color: var(--pg-danger);
+  border: 1px solid var(--pg-danger-border);
+}
+
+.pg-emblem-success {
+  background-color: var(--pg-success-soft);
+  color: var(--pg-success);
+  border: 1px solid var(--pg-success-border);
+}
+
+.pg-url-chip {
+  background-color: var(--pg-surface-muted);
+  border: 1px solid var(--pg-border);
+  color: #334155;
+}
+
+.pg-score-box {
+  border: 1px solid var(--pg-border);
+}
+
+.pg-score-danger {
+  background-color: #fff5f5;
+  border-color: var(--pg-danger-border);
+}
+
+.pg-score-success {
+  background-color: #f0fdf7;
+  border-color: var(--pg-success-border);
+}
+
+.pg-banner-danger {
+  background-color: var(--pg-danger-soft);
+  color: #7f1d1d;
+}
+
+.pg-banner-success {
+  background-color: var(--pg-success-soft);
+  color: #064e3b;
+}

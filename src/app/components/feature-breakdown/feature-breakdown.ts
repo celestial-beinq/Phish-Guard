@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { LexicalFeatureItem } from '../../core/models/prediction.model';
 
 @Component({
@@ -11,4 +11,13 @@ import { LexicalFeatureItem } from '../../core/models/prediction.model';
 })
 export class FeatureBreakdownComponent {
   readonly features = input.required<LexicalFeatureItem[]>();
+
+  protected readonly maxContribution = computed(() => {
+    const values = this.features().map((f) => Math.abs(f.contribution));
+    return Math.max(...values, 0.01);
+  });
+
+  protected barWidthPct(contribution: number): number {
+    return Math.min(100, (Math.abs(contribution) / this.maxContribution()) * 100);
+  }
 }
