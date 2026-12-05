@@ -1,0 +1,52 @@
+<div class="container py-4 py-md-5">
+  <section class="mb-4">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-9">
+        <span class="badge text-bg-primary mb-2">URL-Only Lexical Classification</span>
+        <h1 class="h2 fw-bold mb-2">Phishing Website Identification &amp; Alert System</h1>
+        <p class="text-body-secondary mb-0">
+          Submit a suspicious link to compute 9 lexical URL features, standardize them against the
+          training distribution, and classify the site using logistic regression trained with batch
+          gradient descent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <app-url-input-form
+      [isLoading]="isLoading()"
+      [apiError]="apiError()"
+      [initialUrl]="prefillUrl()"
+      (submittedUrl)="handleUrlSubmitted($event)"
+      (cleared)="handleCleared()"
+    />
+  </section>
+
+  @if (result(); as res) {
+    <section class="d-flex flex-column gap-4">
+      <app-classification-alert [result]="res" />
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <app-probability-gauge
+            [probability]="res.probability"
+            [threshold]="res.threshold"
+            [linearScore]="res.linearScore"
+          />
+        </div>
+        <div class="col-lg-7">
+          <app-url-anatomy-viewer [anatomy]="res.anatomy" />
+        </div>
+      </div>
+
+      <app-feature-breakdown [features]="res.features" />
+    </section>
+  } @else {
+    <app-empty-state
+      icon="bi-shield-shaded"
+      title="Ready to inspect a website URL"
+      description="Enter any HTTP or HTTPS link above (or select one of the quick test presets) to view its predicted classification, phishing probability, and feature-by-feature breakdown."
+    />
+  }
+</div>

@@ -1,0 +1,15 @@
+<div class="row g-3">
+  @for (card of cards(); track card.label) {
+    <div class="col-6 col-md-4 col-xl-3">
+      <div
+        class="pg-card p-3 h-100"
+        [class.border-primary]="card.highlight === 'primary'"
+        [class.border-warning]="card.highlight === 'warning'"
+      >
+        <div class="small text-body-secondary fw-semibold mb-1">{{ card.label }}</div>
+        <div class="h4 fw-bold mb-1">{{ card.value | percentFormat: 2 }}</div>
+        <div class="small pg-mono text-body-secondary">{{ card.formula }}</div>
+      </div>
+    </div>
+  }
+</div>

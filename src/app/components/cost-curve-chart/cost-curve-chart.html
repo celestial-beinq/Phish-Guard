@@ -1,0 +1,50 @@
+<div class="pg-card p-4 h-100">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h3 class="h6 fw-bold mb-1">Gradient Descent Cost Curve J<sup>(t)</sup></h3>
+      <p class="small text-body-secondary mb-0">
+        Binary cross-entropy convergence across {{ epochsCompleted() | number }} epochs
+        (&alpha; = {{ learningRate() }}).
+      </p>
+    </div>
+    <div class="text-end small pg-mono">
+      @if (initialCost() !== null && finalCost() !== null) {
+        <span>J<sub>0</sub> = {{ initialCost() | number: '1.4-4' }}</span>
+        <span class="mx-1">&rarr;</span>
+        <span class="fw-bold text-primary">J<sub>end</sub> = {{ finalCost() | number: '1.4-4' }}</span>
+      }
+    </div>
+  </div>
+
+  @if (history().length > 1) {
+    <svg
+      [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
+      class="w-100 pg-cost-svg"
+      role="img"
+      aria-label="Gradient descent cost curve"
+    >
+      <line x1="48" y1="20" x2="48" y2="200" stroke="#cbd5e1" stroke-width="1" />
+      <line x1="48" y1="200" x2="592" y2="200" stroke="#cbd5e1" stroke-width="1" />
+      <polyline
+        fill="none"
+        stroke="#2563eb"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        [attr.points]="polylinePoints()"
+      />
+      <text x="10" y="28" font-size="11" fill="#64748b">
+        {{ bounds().maxCost | number: '1.3-3' }}
+      </text>
+      <text x="10" y="200" font-size="11" fill="#64748b">
+        {{ bounds().minCost | number: '1.3-3' }}
+      </text>
+      <text x="48" y="216" font-size="11" fill="#64748b">Epoch 0</text>
+      <text x="535" y="216" font-size="11" fill="#64748b">
+        Epoch {{ bounds().maxEpoch }}
+      </text>
+    </svg>
+  } @else {
+    <p class="small text-body-secondary mb-0">No cost history recorded yet.</p>
+  }
+</div>

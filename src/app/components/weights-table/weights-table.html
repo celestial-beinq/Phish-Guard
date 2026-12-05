@@ -1,0 +1,63 @@
+<div class="pg-card p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h3 class="h6 fw-bold mb-1">Learned Model Parameters (w, b, &mu;, &sigma;)</h3>
+      <p class="small text-body-secondary mb-0">
+        Positive weights increase phishing log-odds; negative weights support legitimacy.
+      </p>
+    </div>
+    <span class="badge text-bg-light border pg-mono text-body">
+      Bias b = {{ bias() | number: '1.4-4' }}
+    </span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col" class="text-end">Weight (w<sub>j</sub>)</th>
+          <th scope="col" class="text-end">Train Mean (&mu;<sub>j</sub>)</th>
+          <th scope="col" class="text-end">Train Std (&sigma;<sub>j</sub>)</th>
+          <th scope="col">Effect on Log-Odds</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of parameters(); track row.symbol) {
+          <tr>
+            <td>
+              <span class="badge text-bg-light border me-2 pg-mono">{{ row.symbol }}</span>
+              <span class="fw-semibold">{{ row.name }}</span>
+            </td>
+            <td
+              class="text-end pg-mono fw-semibold"
+              [class.text-danger]="row.weight > 0"
+              [class.text-success]="row.weight < 0"
+            >
+              {{ row.weight >= 0 ? '+' : '' }}{{ row.weight | number: '1.4-4' }}
+            </td>
+            <td class="text-end pg-mono">{{ row.mean | number: '1.4-4' }}</td>
+            <td class="text-end pg-mono">{{ row.stdDev | number: '1.4-4' }}</td>
+            <td>
+              @switch (row.direction) {
+                @case ('phishing') {
+                  <span class="badge text-bg-danger-subtle text-danger-emphasis">
+                    Increases phishing odds
+                  </span>
+                }
+                @case ('legitimate') {
+                  <span class="badge text-bg-success-subtle text-success-emphasis">
+                    Supports legitimacy
+                  </span>
+                }
+                @default {
+                  <span class="badge text-bg-secondary">Neutral</span>
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

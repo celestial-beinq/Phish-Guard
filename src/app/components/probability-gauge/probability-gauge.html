@@ -1,0 +1,40 @@
+<div class="pg-card p-4 h-100">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="h6 fw-bold mb-0">Sigmoid Decision Boundary</h3>
+    <span class="small pg-mono text-body-secondary">&sigma;(z) = 1 / (1 + e<sup>-z</sup>)</span>
+  </div>
+
+  <p class="small text-body-secondary mb-3">
+    Threshold &tau; = {{ threshold() | number: '1.1-2' }}. Predictions with
+    &ycirc; &ge; {{ threshold() | number: '1.1-2' }} are flagged as Phishing.
+  </p>
+
+  <div class="position-relative my-4">
+    <div class="progress pg-gauge-track">
+      <div
+        class="progress-bar"
+        [class.bg-danger]="isPhishing()"
+        [class.bg-success]="!isPhishing()"
+        role="progressbar"
+        [style.width.%]="percentage()"
+        [attr.aria-valuenow]="percentage()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      ></div>
+    </div>
+
+    <div
+      class="pg-threshold-marker"
+      [style.left.%]="thresholdPct()"
+      title="Decision threshold τ = 0.50"
+    >
+      <span class="pg-threshold-label">&tau; = {{ threshold() }}</span>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between small text-body-secondary">
+    <span>0% (Legitimate)</span>
+    <span class="fw-semibold text-body">{{ probability() | percentFormat: 2 }}</span>
+    <span>100% (Phishing)</span>
+  </div>
+</div>

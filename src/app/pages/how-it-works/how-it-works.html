@@ -1,0 +1,128 @@
+<div class="container py-4 py-md-5">
+  <div class="mb-4">
+    <span class="badge text-bg-info mb-2">System Methodology &amp; Architecture</span>
+    <h1 class="h2 fw-bold mb-2">How PhishGuard Identifies Phishing URLs</h1>
+    <p class="text-body-secondary mb-0">
+      An end-to-end overview of the three-tier architecture, lexical feature vector, manual batch
+      gradient descent training, and classification scope.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="pg-card p-4 h-100">
+        <span class="badge text-bg-primary mb-2">Tier 1 &bull; Presentation</span>
+        <h2 class="h6 fw-bold">Angular SPA &amp; Bootstrap</h2>
+        <p class="small text-body-secondary mb-0">
+          Validates user-submitted URLs, communicates via JSON REST calls, and renders clear
+          phishing warnings, legitimate caution notices, and feature-level log-odds explanations.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="pg-card p-4 h-100">
+        <span class="badge text-bg-dark mb-2">Tier 2 &bull; Application</span>
+        <h2 class="h6 fw-bold">Python &amp; Flask REST API</h2>
+        <p class="small text-body-secondary mb-0">
+          Enforces server-side URL validation, extracts the 9 lexical features using Algorithm 3.2,
+          standardizes with stored &mu; and &sigma;, and applies &sigma;(w<sup>T</sup>x + b) with
+          threshold &tau; = {{ threshold }}.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="pg-card p-4 h-100">
+        <span class="badge text-bg-success mb-2">Tier 3 &bull; Model &amp; Data</span>
+        <h2 class="h6 fw-bold">NumPy &amp; Pandas Training</h2>
+        <p class="small text-body-secondary mb-0">
+          Cleans the PhiUSIIL URL dataset (Algorithm 3.1), creates a stratified 80/20 split
+          (Algorithm 3.3), and optimizes binary cross-entropy via hand-written NumPy batch gradient
+          descent (Algorithm 3.4).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-card p-4 mb-4">
+    <h2 class="h5 fw-bold mb-1">Nine Lexical URL Features (Table 2.1)</h2>
+    <p class="small text-body-secondary mb-3">
+      All features are computed purely from the characters of the URL without opening the target
+      page or querying external WHOIS/DNS services.
+    </p>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 small">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Symbol</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Definition</th>
+            <th scope="col">Why It Is Informative</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of features; track item.symbol) {
+            <tr>
+              <td class="pg-mono fw-semibold">{{ item.notation }}</td>
+              <td class="fw-semibold">{{ item.name }}</td>
+              <td>{{ item.definition }}</td>
+              <td class="text-body-secondary">{{ item.rationale }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="pg-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-2">Fixed Feature Sets (Algorithm 3.2)</h2>
+        <div class="mb-3">
+          <div class="small fw-semibold mb-1">Suspicious Keyword Set K (x<sub>7</sub>):</div>
+          <div class="d-flex flex-wrap gap-1">
+            @for (word of keywords; track word) {
+              <span class="badge text-bg-light border pg-mono text-body">{{ word }}</span>
+            }
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="small fw-semibold mb-1">Special Character Set A (x<sub>9</sub>):</div>
+          <div class="d-flex flex-wrap gap-1">
+            @for (ch of specialChars; track ch) {
+              <span class="badge text-bg-light border pg-mono text-body">{{ ch }}</span>
+            }
+          </div>
+        </div>
+        <div>
+          <div class="small fw-semibold mb-1">Shortening Services S (x<sub>8</sub>):</div>
+          <div class="d-flex flex-wrap gap-1">
+            @for (host of shorteningHosts; track host) {
+              <span class="badge text-bg-light border pg-mono text-body">{{ host }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="pg-card p-4 h-100">
+        <h2 class="h6 fw-bold mb-2">Scope &amp; Important Limitations (Section 1.4)</h2>
+        <ul class="small text-body-secondary mb-0 ps-3 d-flex flex-column gap-2">
+          <li>
+            <strong>URL-Only Analysis:</strong> Does not inspect HTML, JavaScript, downloadable
+            files, emails, network traffic, or external WHOIS/search lookups.
+          </li>
+          <li>
+            <strong>Linear Decision Boundary:</strong> Logistic regression separates classes via a
+            hyperplane w<sup>T</sup>x + b = 0 in standardized feature space.
+          </li>
+          <li>
+            <strong>Prediction, Not Guarantee:</strong> A URL predicted as Legitimate may still be
+            compromised; PhishGuard complements rather than replaces browser security tools.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

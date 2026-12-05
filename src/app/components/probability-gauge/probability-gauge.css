@@ -1,0 +1,24 @@
+.pg-gauge-track {
+  height: 1rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+}
+
+.pg-threshold-marker {
+  position: absolute;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 2px;
+  background-color: #0f172a;
+}
+
+.pg-threshold-label {
+  position: absolute;
+  top: -1.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #0f172a;
+}

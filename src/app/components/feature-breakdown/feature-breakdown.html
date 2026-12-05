@@ -1,0 +1,46 @@
+<div class="pg-card p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h3 class="h6 fw-bold mb-1">Lexical Feature Vector &amp; Log-Odds Contribution</h3>
+      <p class="small text-body-secondary mb-0">
+        Each feature x<sub>j</sub> is standardized via (x<sub>j</sub> &minus; &mu;<sub>j</sub>) / &sigma;<sub>j</sub>
+        and multiplied by learned weight w<sub>j</sub>. Positive contributions push toward Phishing.
+      </p>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col" class="text-end">Raw (x<sub>j</sub>)</th>
+          <th scope="col" class="text-end">Z-Score (x'<sub>j</sub>)</th>
+          <th scope="col" class="text-end">Weight (w<sub>j</sub>)</th>
+          <th scope="col" class="text-end">Log-Odds (w<sub>j</sub> &middot; x'<sub>j</sub>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of features(); track item.symbol) {
+          <tr>
+            <td>
+              <span class="badge text-bg-light border me-2 pg-mono">{{ item.symbol }}</span>
+              <span class="fw-semibold">{{ item.name }}</span>
+            </td>
+            <td class="text-end pg-mono">{{ item.rawValue }}</td>
+            <td class="text-end pg-mono">{{ item.standardizedValue | number: '1.3-3' }}</td>
+            <td class="text-end pg-mono">{{ item.weight | number: '1.4-4' }}</td>
+            <td class="text-end pg-mono fw-semibold">
+              <span
+                [class.text-danger]="item.contribution > 0"
+                [class.text-success]="item.contribution < 0"
+              >
+                {{ item.contribution >= 0 ? '+' : '' }}{{ item.contribution | number: '1.4-4' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

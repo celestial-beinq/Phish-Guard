@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --pg-surface: #f8fafc;
+  --pg-card-border: #e2e8f0;
+  --pg-navy: #0f172a;
+  --pg-accent: #2563eb;
+  --pg-danger: #dc2626;
+  --pg-success: #16a34a;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--pg-surface);
+  color: #0f172a;
+}
+
+.pg-card {
+  border: 1px solid var(--pg-card-border);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.pg-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

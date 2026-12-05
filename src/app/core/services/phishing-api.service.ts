@@ -1,0 +1,36 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import {
+  HealthResponse,
+  ModelMetricsResponse,
+  ModelParametersResponse,
+} from '../models/model-metrics.model';
+import { PredictRequest, PredictResponse } from '../models/prediction.model';
+
+/**
+ * Tier 1 HTTP client service communicating with the Tier 2 Flask REST API (Section 3.5).
+ */
+@Injectable({ providedIn: 'root' })
+export class PhishingApiService {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = environment.apiBaseUrl;
+
+  predictUrl(url: string): Observable<PredictResponse> {
+    const payload: PredictRequest = { url };
+    return this.http.post<PredictResponse>(`${this.baseUrl}/predict`, payload);
+  }
+
+  getHealth(): Observable<HealthResponse> {
+    return this.http.get<HealthResponse>(`${this.baseUrl}/health`);
+  }
+
+  getModelMetrics(): Observable<ModelMetricsResponse> {
+    return this.http.get<ModelMetricsResponse>(`${this.baseUrl}/model/metrics`);
+  }
+
+  getModelParameters(): Observable<ModelParametersResponse> {
+    return this.http.get<ModelParametersResponse>(`${this.baseUrl}/model/parameters`);
+  }
+}
