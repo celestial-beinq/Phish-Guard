@@ -1,0 +1,34 @@
+"""Prediction REST endpoint (POST /api/predict)."""
+
+from flask import Blueprint, current_app, jsonify, request
+
+from app.schemas.response_builder import error_response
+from app.services.url_validator import validate_url
+
+predict_bp = Blueprint("predict", __name__, url_prefix="/api")
+
+
+@predict_bp.post("/predict")
+def predict_url():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or "url" not in payload:
+        return error_response(
+            "Request body must be JSON containing a 'url' field.",
+            400,
+            code="MISSING_URL",
+        )
+
+    validation = validate_url(payload.get("url"))
+    if not validation.is_valid:
+        return error_response(validation.error_message, 400, code="INVALID_URL")
+
+    prediction_service = current_app.extensions["prediction_service"]
+    if not prediction_service.is_loaded:
+        return error_response(
+            "Trained model parameters are not available yet. Run train_model.py first.",
+            503,
+            code="MODEL_NOT_LOADED",
+        )
+
+    result = prediction_service.predict(payload["url"], validation.normalized_url)
+    return jsonify(result), 200
