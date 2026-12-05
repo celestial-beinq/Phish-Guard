@@ -1,4 +1,12 @@
+.pg-cost-pill {
+  background-color: var(--pg-surface-muted);
+  border: 1px solid var(--pg-border);
+}
+
 .pg-cost-svg {
-  max-height: 240px;
+  max-height: 245px;
   display: block;
+  background-color: #f8fafc;
+  border: 1px solid var(--pg-border);
+  border-radius: 0.75rem;
 }

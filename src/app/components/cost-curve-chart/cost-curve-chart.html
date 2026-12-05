@@ -7,10 +7,10 @@
         (&alpha; = {{ learningRate() }}).
       </p>
     </div>
-    <div class="text-end small pg-mono">
+    <div class="pg-cost-pill px-3 py-1 rounded-pill small pg-mono">
       @if (initialCost() !== null && finalCost() !== null) {
         <span>J<sub>0</sub> = {{ initialCost() | number: '1.4-4' }}</span>
-        <span class="mx-1">&rarr;</span>
+        <span class="mx-1 text-secondary">&rarr;</span>
         <span class="fw-bold text-primary">J<sub>end</sub> = {{ finalCost() | number: '1.4-4' }}</span>
       }
     </div>
@@ -23,8 +23,44 @@
       role="img"
       aria-label="Gradient descent cost curve"
     >
-      <line x1="48" y1="20" x2="48" y2="200" stroke="#cbd5e1" stroke-width="1" />
-      <line x1="48" y1="200" x2="592" y2="200" stroke="#cbd5e1" stroke-width="1" />
+      <defs>
+        <linearGradient id="pgCostArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+
+      <!-- Grid lines -->
+      <line
+        x1="54"
+        y1="22"
+        [attr.x2]="plotRight"
+        y2="22"
+        stroke="#e2e8f0"
+        stroke-dasharray="4 4"
+      />
+      <line
+        x1="54"
+        [attr.y1]="midY"
+        [attr.x2]="plotRight"
+        [attr.y2]="midY"
+        stroke="#e2e8f0"
+        stroke-dasharray="4 4"
+      />
+
+      <!-- Axes -->
+      <line x1="54" y1="22" x2="54" [attr.y2]="plotBottom" stroke="#cbd5e1" stroke-width="1" />
+      <line
+        x1="54"
+        [attr.y1]="plotBottom"
+        [attr.x2]="plotRight"
+        [attr.y2]="plotBottom"
+        stroke="#cbd5e1"
+        stroke-width="1"
+      />
+
+      <!-- Area + line -->
+      <polygon fill="url(#pgCostArea)" [attr.points]="areaPoints()" />
       <polyline
         fill="none"
         stroke="#2563eb"
@@ -33,15 +69,27 @@
         stroke-linejoin="round"
         [attr.points]="polylinePoints()"
       />
-      <text x="10" y="28" font-size="11" fill="#64748b">
+
+      @if (startPoint(); as s) {
+        <circle [attr.cx]="s.x" [attr.cy]="s.y" r="4" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" />
+      }
+      @if (endPoint(); as e) {
+        <circle [attr.cx]="e.x" [attr.cy]="e.y" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+      }
+
+      <!-- Labels -->
+      <text x="8" y="26" font-size="11" fill="#64748b">
         {{ bounds().maxCost | number: '1.3-3' }}
       </text>
-      <text x="10" y="200" font-size="11" fill="#64748b">
+      <text x="8" [attr.y]="midY + 4" font-size="11" fill="#64748b">
+        {{ midCost() | number: '1.3-3' }}
+      </text>
+      <text x="8" [attr.y]="plotBottom" font-size="11" fill="#64748b">
         {{ bounds().minCost | number: '1.3-3' }}
       </text>
-      <text x="48" y="216" font-size="11" fill="#64748b">Epoch 0</text>
-      <text x="535" y="216" font-size="11" fill="#64748b">
-        Epoch {{ bounds().maxEpoch }}
+      <text x="54" [attr.y]="svgHeight - 8" font-size="11" fill="#64748b">Epoch 1</text>
+      <text [attr.x]="plotRight - 72" [attr.y]="svgHeight - 8" font-size="11" fill="#64748b">
+        Epoch {{ bounds().maxEpoch | number }}
       </text>
     </svg>
   } @else {
