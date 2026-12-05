@@ -425,3 +425,131 @@ h4,
   border-top: 1px solid rgb(228, 224, 216);
 }
 
+.ivory-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 132px;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 6px;
+  background-color: rgb(29, 29, 27);
+  color: rgb(252, 251, 248);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.25s ease, transform 0.2s ease;
+}
+
+.ivory-cta-btn:hover {
+  filter: brightness(1.12);
+}
+
+.ivory-cta-btn:active {
+  transform: scale(0.96);
+}
+
+.ivory-cta-drawer {
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ivory-arrow-box {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ivory-arrow-primary,
+.ivory-arrow-secondary {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.ivory-arrow-primary {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.ivory-arrow-secondary {
+  transform: translateX(-140%);
+  opacity: 0;
+}
+
+.ivory-cta-btn:hover .ivory-arrow-primary {
+  transform: translateX(140%);
+  opacity: 0;
+}
+
+.ivory-cta-btn:hover .ivory-arrow-secondary {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.ivory-menu-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: rgb(240, 238, 232);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ivory-menu-toggle:hover {
+  background-color: rgb(238, 236, 230);
+}
+
+.ivory-hamburger {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.ivory-line {
+  position: absolute;
+  left: 1px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: rgb(29, 29, 27);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ivory-line-top {
+  top: 7px;
+}
+
+.ivory-line-bottom {
+  top: 13px;
+}
+
+.ivory-menu-toggle.is-open .ivory-line-top {
+  top: 10px;
+  transform: rotate(45deg);
+}
+
+.ivory-menu-toggle.is-open .ivory-line-bottom {
+  top: 10px;
+  transform: rotate(-45deg);
+}
+
+
