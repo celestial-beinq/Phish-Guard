@@ -1,88 +1,328 @@
-<header class="sticky-top pg-site-header">
-  <nav class="navbar navbar-expand-lg navbar-light py-2" aria-label="Primary navigation">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="/">
-        <span class="pg-brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
-          <i class="bi bi-shield-lock-fill"></i>
-        </span>
-        <span class="d-flex flex-column lh-1">
-          <span class="pg-brand-title pg-display fw-bold">PhishGuard</span>
-          <span class="pg-brand-tagline d-none d-sm-inline">URL Threat Intelligence</span>
-        </span>
+<header class="ivory-header-shell">
+  <nav
+    class="ivory-nav"
+    [class.ivory-nav-open]="mobileOpen()"
+    aria-label="Primary navigation"
+  >
+    <!-- Main 68px bar -->
+    <div class="ivory-bar">
+      <!-- Logo wordmark -->
+      <a class="navbar-brand ivory-logo" routerLink="/" (click)="closeAll()">
+        <span>PhishGuard</span>
       </a>
 
-      <button
-        class="navbar-toggler border shadow-none"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNav"
-        aria-controls="mainNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-lg-auto my-2 my-lg-0 pg-nav-rail">
-          <li class="nav-item">
-            <a
-              class="nav-link pg-nav-link"
-              routerLink="/"
-              routerLinkActive="active"
-              [routerLinkActiveOptions]="{ exact: true }"
-            >
-              <i class="bi bi-search me-1"></i>URL Scanner
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link pg-nav-link" routerLink="/analytics" routerLinkActive="active">
-              <i class="bi bi-graph-up-arrow me-1"></i>Model &amp; Evaluation
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link pg-nav-link" routerLink="/how-it-works" routerLinkActive="active">
-              <i class="bi bi-diagram-3 me-1"></i>Methodology
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link pg-nav-link" routerLink="/history" routerLinkActive="active">
-              <i class="bi bi-clock-history me-1"></i>Scan History
-              @if (scanHistory.totalScans() > 0) {
-                <span class="badge rounded-pill pg-history-count ms-1">
-                  {{ scanHistory.totalScans() }}
-                </span>
-              }
-            </a>
-          </li>
-        </ul>
-
-        <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+      <!-- Desktop nav links -->
+      <div class="ivory-links d-none d-lg-flex">
+        <!-- Explore Mega Menu Trigger -->
+        <div
+          class="ivory-trigger-wrap"
+          (mouseenter)="openMenu('explore')"
+          (mouseleave)="scheduleCloseMenu()"
+        >
           <button
             type="button"
-            class="btn btn-sm pg-api-pill d-inline-flex align-items-center gap-2"
-            [class.pg-api-online]="backendStatus.status() === 'online'"
-            [class.pg-api-offline]="backendStatus.status() === 'offline'"
-            (click)="backendStatus.refresh()"
-            title="Click to check Flask REST API connection"
+            class="ivory-trigger"
+            [class.is-open]="activeMenu() === 'explore'"
+            [attr.aria-expanded]="activeMenu() === 'explore'"
+            (click)="toggleMenu('explore')"
           >
-            @switch (backendStatus.status()) {
-              @case ('online') {
-                <span class="pg-dot pg-dot-online"></span>
-                <span>Flask API Online</span>
+            <span>Explore</span>
+            <svg
+              class="ivory-chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.5 4.5L6 8L9.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          @if (activeMenu() === 'explore') {
+            <div
+              class="ivory-floating-panel ivory-mega-panel"
+              role="dialog"
+              aria-label="Explore PhishGuard"
+              (mouseenter)="cancelCloseMenu()"
+              (mouseleave)="scheduleCloseMenu()"
+            >
+              <div class="ivory-mega-body">
+                <div class="ivory-mega-grid">
+                  @for (column of exploreColumns; track $index; let colIdx = $index) {
+                    <div class="ivory-mega-col" [class.has-divider]="colIdx > 0">
+                      @for (item of column; track item.title) {
+                        <a
+                          class="ivory-mega-item"
+                          [routerLink]="item.route"
+                          (click)="closeAll()"
+                        >
+                          <span class="ivory-item-icon-wrap">
+                            <i [class]="'bi ' + item.icon"></i>
+                          </span>
+                          <span class="ivory-item-text">
+                            <span class="ivory-item-title">{{ item.title }}</span>
+                            <span class="ivory-item-desc">{{ item.description }}</span>
+                          </span>
+                        </a>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="ivory-mega-footer">
+                <div class="ivory-promo-thumb" aria-hidden="true">
+                  <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <div class="ivory-promo-copy">
+                  <div class="ivory-promo-title">Made for transparent detection.</div>
+                  <div class="ivory-promo-desc">
+                    9 lexical signals trained with manual NumPy gradient descent.
+                  </div>
+                </div>
+                <a class="ivory-promo-link" routerLink="/analytics" (click)="closeAll()">
+                  <span>View metrics</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12h14m-7-7 7 7-7 7"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Resources Dropdown Trigger -->
+        <div
+          class="ivory-trigger-wrap"
+          (mouseenter)="openMenu('resources')"
+          (mouseleave)="scheduleCloseMenu()"
+        >
+          <button
+            type="button"
+            class="ivory-trigger"
+            [class.is-open]="activeMenu() === 'resources'"
+            [attr.aria-expanded]="activeMenu() === 'resources'"
+            (click)="toggleMenu('resources')"
+          >
+            <span>Resources</span>
+            <svg
+              class="ivory-chevron"
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2.5 4.5L6 8L9.5 4.5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          @if (activeMenu() === 'resources') {
+            <div
+              class="ivory-floating-panel ivory-dropdown-panel"
+              role="dialog"
+              aria-label="Resources"
+              (mouseenter)="cancelCloseMenu()"
+              (mouseleave)="scheduleCloseMenu()"
+            >
+              @for (item of resourcesItems; track item.label) {
+                <a
+                  class="ivory-dropdown-item"
+                  [routerLink]="item.route"
+                  (click)="closeAll()"
+                >
+                  <i [class]="'bi ' + item.icon + ' ivory-dd-icon'"></i>
+                  <span>{{ item.label }}</span>
+                </a>
               }
-              @case ('offline') {
-                <span class="pg-dot pg-dot-offline"></span>
-                <span>Flask API Offline</span>
-              }
-              @default {
-                <span class="pg-dot pg-dot-checking"></span>
-                <span>Checking API...</span>
+            </div>
+          }
+        </div>
+
+        <!-- Direct Nav Link Pills -->
+        <a
+          class="ivory-link-pill"
+          routerLink="/analytics"
+          routerLinkActive="is-active"
+          (click)="closeAll()"
+        >
+          Evaluation
+        </a>
+
+        <a
+          class="ivory-link-pill"
+          routerLink="/history"
+          routerLinkActive="is-active"
+          (click)="closeAll()"
+        >
+          History
+          @if (scanHistory.totalScans() > 0) {
+            <span class="ivory-count-tag">{{ scanHistory.totalScans() }}</span>
+          }
+        </a>
+      </div>
+
+      <!-- Right Nav Actions -->
+      <div class="ivory-actions">
+        <button
+          type="button"
+          class="ivory-text-link"
+          (click)="backendStatus.refresh()"
+          title="Click to check Flask REST API connection"
+        >
+          <span
+            class="ivory-status-dot"
+            [class.is-online]="backendStatus.status() === 'online'"
+            [class.is-offline]="backendStatus.status() === 'offline'"
+          ></span>
+          @switch (backendStatus.status()) {
+            @case ('online') {
+              <span>API Online</span>
+            }
+            @case ('offline') {
+              <span>API Offline</span>
+            }
+            @default {
+              <span>Checking...</span>
+            }
+          }
+        </button>
+
+        <button
+          type="button"
+          class="ivory-cta-btn d-none d-lg-inline-flex"
+          (click)="handlePrimaryCta()"
+        >
+          <span>Check URL</span>
+          <span class="ivory-arrow-box" aria-hidden="true">
+            <svg class="ivory-arrow-primary" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12h14m-7-7 7 7-7 7"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg
+              class="ivory-arrow-secondary"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M5 12h14m-7-7 7 7-7 7"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Compact 44x44 Animated 2-line Hamburger Toggle -->
+        <button
+          type="button"
+          class="ivory-menu-toggle d-inline-flex d-lg-none"
+          [class.is-open]="mobileOpen()"
+          [attr.aria-expanded]="mobileOpen()"
+          aria-label="Toggle navigation"
+          (click)="toggleMobile()"
+        >
+          <span class="ivory-hamburger">
+            <span class="ivory-line ivory-line-top"></span>
+            <span class="ivory-line ivory-line-bottom"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Compact Drawer Menu -->
+    @if (mobileOpen()) {
+      <div class="ivory-drawer d-lg-none">
+        <div class="ivory-drawer-group">
+          <div class="ivory-drawer-heading">Explore</div>
+          <div class="ivory-drawer-grid">
+            @for (col of exploreColumns; track $index) {
+              @for (item of col; track item.title) {
+                <a class="ivory-drawer-link" [routerLink]="item.route" (click)="closeAll()">
+                  {{ item.title }}
+                </a>
               }
             }
+          </div>
+        </div>
+
+        <div class="ivory-drawer-group">
+          <div class="ivory-drawer-heading">Resources</div>
+          <div class="ivory-drawer-grid">
+            @for (item of resourcesItems; track item.label) {
+              <a class="ivory-drawer-link" [routerLink]="item.route" (click)="closeAll()">
+                {{ item.label }}
+              </a>
+            }
+          </div>
+        </div>
+
+        <div class="ivory-drawer-actions">
+          <button type="button" class="ivory-cta-btn w-100 ivory-cta-drawer" (click)="handlePrimaryCta()">
+            <span>Check URL</span>
+            <span class="ivory-arrow-box" aria-hidden="true">
+              <svg class="ivory-arrow-primary" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M5 12h14m-7-7 7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg
+                class="ivory-arrow-secondary"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M5 12h14m-7-7 7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
           </button>
         </div>
       </div>
-    </div>
+    }
   </nav>
 </header>
