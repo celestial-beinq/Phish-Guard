@@ -1,1 +1,33 @@
-/* Weights table uses Bootstrap styling. */
+.pg-weight-track {
+  display: flex;
+  align-items: center;
+  height: 0.65rem;
+  background-color: var(--pg-surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--pg-border);
+}
+
+.pg-weight-half {
+  flex: 1;
+  height: 100%;
+  display: flex;
+}
+
+.pg-weight-left {
+  justify-content: flex-end;
+}
+
+.pg-weight-right {
+  justify-content: flex-start;
+}
+
+.pg-weight-axis {
+  width: 1px;
+  height: 100%;
+  background-color: #94a3b8;
+}
+
+.pg-weight-bar {
+  height: 100%;
+}

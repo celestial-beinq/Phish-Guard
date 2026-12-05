@@ -6,17 +6,18 @@
         Positive weights increase phishing log-odds; negative weights support legitimacy.
       </p>
     </div>
-    <span class="badge text-bg-light border pg-mono text-body">
+    <span class="badge text-bg-light border pg-mono text-body px-3 py-2">
       Bias b = {{ bias() | number: '1.4-4' }}
     </span>
   </div>
 
   <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0 small">
-      <thead class="table-light">
+    <table class="table pg-table-clean table-hover align-middle mb-0 small">
+      <thead>
         <tr>
           <th scope="col">Feature</th>
           <th scope="col" class="text-end">Weight (w<sub>j</sub>)</th>
+          <th scope="col" class="d-none d-lg-table-cell" style="width: 10rem;">Magnitude</th>
           <th scope="col" class="text-end">Train Mean (&mu;<sub>j</sub>)</th>
           <th scope="col" class="text-end">Train Std (&sigma;<sub>j</sub>)</th>
           <th scope="col">Effect on Log-Odds</th>
@@ -35,6 +36,27 @@
               [class.text-success]="row.weight < 0"
             >
               {{ row.weight >= 0 ? '+' : '' }}{{ row.weight | number: '1.4-4' }}
+            </td>
+            <td class="d-none d-lg-table-cell">
+              <div class="pg-weight-track">
+                <div class="pg-weight-half pg-weight-left">
+                  @if (row.weight < 0) {
+                    <div
+                      class="pg-weight-bar bg-success"
+                      [style.width.%]="weightWidthPct(row.weight)"
+                    ></div>
+                  }
+                </div>
+                <div class="pg-weight-axis"></div>
+                <div class="pg-weight-half pg-weight-right">
+                  @if (row.weight > 0) {
+                    <div
+                      class="pg-weight-bar bg-danger"
+                      [style.width.%]="weightWidthPct(row.weight)"
+                    ></div>
+                  }
+                </div>
+              </div>
             </td>
             <td class="text-end pg-mono">{{ row.mean | number: '1.4-4' }}</td>
             <td class="text-end pg-mono">{{ row.stdDev | number: '1.4-4' }}</td>
