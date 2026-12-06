@@ -49,6 +49,8 @@ export class NavbarComponent implements OnInit {
   protected readonly mobileOpen = signal<boolean>(false);
 
   private hoverCloseTimeout: ReturnType<typeof setTimeout> | null = null;
+  private openedByHoverAt = 0;
+  private openedMenuByHover: IvoryMenuId | null = null;
 
   protected readonly exploreColumns: readonly (readonly MegaMenuLinkItem[])[] = [
     [
@@ -130,12 +132,17 @@ export class NavbarComponent implements OnInit {
 
   protected openMenu(menu: IvoryMenuId): void {
     this.clearHoverTimeout();
-    this.activeMenu.set(menu);
+    if (this.activeMenu() !== menu) {
+      this.openedByHoverAt = Date.now();
+      this.openedMenuByHover = menu;
+      this.activeMenu.set(menu);
+    }
   }
 
   protected scheduleCloseMenu(): void {
     this.clearHoverTimeout();
     this.hoverCloseTimeout = setTimeout(() => {
+      this.openedMenuByHover = null;
       this.activeMenu.set(null);
     }, 140);
   }
@@ -146,6 +153,15 @@ export class NavbarComponent implements OnInit {
 
   protected toggleMenu(menu: IvoryMenuId): void {
     this.clearHoverTimeout();
+    if (
+      this.activeMenu() === menu &&
+      this.openedMenuByHover === menu &&
+      Date.now() - this.openedByHoverAt < 350
+    ) {
+      this.openedMenuByHover = null;
+      return;
+    }
+    this.openedMenuByHover = null;
     this.activeMenu.set(this.activeMenu() === menu ? null : menu);
   }
 
