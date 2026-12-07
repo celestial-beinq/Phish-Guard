@@ -1,143 +1,136 @@
-<section class="pg-hero-band py-4">
+<section class="bg-white py-4 py-md-5">
   <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div>
-        <span class="pg-section-eyebrow pg-eyebrow-dark mb-2">
-          <i class="bi bi-clock-history"></i>Session Audit Log
-        </span>
-        <h1 class="h2 fw-bold text-white mb-1">URL Scan History</h1>
-        <p class="mb-0 small" style="color: #cbd5e1;">
-          Review previously inspected links stored in your browser session and re-run checks quickly.
+        <span class="c-lilac-pill mb-2">Session Audit Log</span>
+        <h1 class="display-6 fw-bold mb-1">URL Scan History</h1>
+        <p class="text-secondary mb-0">
+          Review previously inspected links stored in your browser session and re-run checks
+          quickly.
         </p>
       </div>
 
       @if (historyService.totalScans() > 0) {
         <button
           type="button"
-          class="btn btn-outline-light btn-sm px-3"
+          class="c-btn-soft"
           (click)="historyService.clearHistory()"
         >
-          <i class="bi bi-trash me-1"></i>Clear History
+          <i class="bi bi-trash"></i>Clear History
         </button>
       }
     </div>
-  </div>
-</section>
 
-<div class="container py-4 py-md-5">
-  @if (historyService.totalScans() === 0) {
-    <app-empty-state
-      icon="bi-clock-history"
-      title="No URLs scanned yet"
-      description="Once you inspect URLs from the scanner page, their classification results and probabilities will appear here."
-    />
-  } @else {
-    <div class="row g-3 mb-4">
-      <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 pg-accent-top-primary">
-          <div class="small text-body-secondary fw-semibold">Total Checks</div>
-          <div class="h3 fw-bold mb-0">{{ historyService.totalScans() }}</div>
+    @if (historyService.totalScans() === 0) {
+      <app-empty-state
+        icon="bi-clock-history"
+        title="No URLs scanned yet"
+        description="Once you inspect URLs from the scanner page, their classification results and probabilities will appear here."
+      />
+    } @else {
+      <!-- Carely 3-Card Summary (Light | Obsidian | Lilac) -->
+      <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+          <div class="c-card-muted p-4">
+            <div class="small text-secondary fw-semibold mb-1">Total Checks</div>
+            <div class="h2 fw-bold mb-0">{{ historyService.totalScans() }}</div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="c-card-dark p-4">
+            <div class="small fw-semibold mb-1" style="color: var(--c-lilac);">Flagged Phishing</div>
+            <div class="h2 fw-bold text-white mb-0">{{ historyService.phishingCount() }}</div>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="c-card-lilac p-4">
+            <div class="small fw-semibold mb-1" style="color: #27272a;">Appears Legitimate</div>
+            <div class="h2 fw-bold mb-0">{{ historyService.legitimateCount() }}</div>
+          </div>
         </div>
       </div>
-      <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 pg-accent-top-danger">
-          <div class="small text-body-secondary fw-semibold">Flagged Phishing</div>
-          <div class="h3 fw-bold text-danger mb-0">{{ historyService.phishingCount() }}</div>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <div class="pg-card p-3 px-4 pg-accent-top-success">
-          <div class="small text-body-secondary fw-semibold">Appears Legitimate</div>
-          <div class="h3 fw-bold text-success mb-0">{{ historyService.legitimateCount() }}</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-      <div class="btn-group" role="group" aria-label="Filter scan history">
+      <div class="c-filter-track mb-4" role="group" aria-label="Filter scan history">
         <button
           type="button"
-          class="btn btn-sm"
-          [class.btn-dark]="activeFilter() === 'all'"
-          [class.btn-outline-dark]="activeFilter() !== 'all'"
+          class="c-filter-btn"
+          [class.is-active]="activeFilter() === 'all'"
           (click)="setFilter('all')"
         >
           All ({{ historyService.totalScans() }})
         </button>
         <button
           type="button"
-          class="btn btn-sm"
-          [class.btn-danger]="activeFilter() === 'phishing'"
-          [class.btn-outline-danger]="activeFilter() !== 'phishing'"
+          class="c-filter-btn"
+          [class.is-active]="activeFilter() === 'phishing'"
           (click)="setFilter('phishing')"
         >
           Phishing ({{ historyService.phishingCount() }})
         </button>
         <button
           type="button"
-          class="btn btn-sm"
-          [class.btn-success]="activeFilter() === 'legitimate'"
-          [class.btn-outline-success]="activeFilter() !== 'legitimate'"
+          class="c-filter-btn"
+          [class.is-active]="activeFilter() === 'legitimate'"
           (click)="setFilter('legitimate')"
         >
           Legitimate ({{ historyService.legitimateCount() }})
         </button>
       </div>
-    </div>
 
-    <div class="pg-card overflow-hidden">
-      <div class="table-responsive">
-        <table class="table pg-table-clean table-hover align-middle mb-0 small">
-          <thead>
-            <tr>
-              <th scope="col">Status</th>
-              <th scope="col">URL</th>
-              <th scope="col" class="text-end">Probability</th>
-              <th scope="col">Checked At</th>
-              <th scope="col" class="text-end">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (entry of filteredEntries(); track entry.id) {
+      <div class="c-card overflow-hidden">
+        <div class="table-responsive">
+          <table class="table pg-table-clean table-hover align-middle mb-0 small">
+            <thead>
               <tr>
-                <td>
-                  @if (entry.predictedLabel === 1) {
-                    <app-status-badge label="Phishing" tone="danger" icon="bi-shield-exclamation" />
-                  } @else {
-                    <app-status-badge label="Legitimate" tone="success" icon="bi-shield-check" />
-                  }
-                </td>
-                <td class="pg-mono text-break" style="max-width: 24rem;">
-                  {{ entry.normalizedUrl }}
-                </td>
-                <td class="text-end pg-mono fw-semibold">
-                  {{ entry.probability | percentFormat: 2 }}
-                </td>
-                <td class="text-body-secondary">{{ entry.checkedAt | date: 'medium' }}</td>
-                <td class="text-end">
-                  <div class="d-inline-flex gap-2">
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-outline-primary"
-                      (click)="rescan(entry.url)"
-                    >
-                      <i class="bi bi-arrow-repeat me-1"></i>Re-scan
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-sm btn-outline-secondary"
-                      (click)="historyService.removeEntry(entry.id)"
-                      title="Remove entry"
-                    >
-                      <i class="bi bi-x"></i>
-                    </button>
-                  </div>
-                </td>
+                <th scope="col">Status</th>
+                <th scope="col">URL</th>
+                <th scope="col" class="text-end">Probability</th>
+                <th scope="col">Checked At</th>
+                <th scope="col" class="text-end">Actions</th>
               </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (entry of filteredEntries(); track entry.id) {
+                <tr>
+                  <td>
+                    @if (entry.predictedLabel === 1) {
+                      <app-status-badge label="Phishing" tone="danger" icon="bi-shield-exclamation" />
+                    } @else {
+                      <app-status-badge label="Legitimate" tone="success" icon="bi-shield-check" />
+                    }
+                  </td>
+                  <td class="pg-mono text-break" style="max-width: 24rem;">
+                    {{ entry.normalizedUrl }}
+                  </td>
+                  <td class="text-end pg-mono fw-semibold">
+                    {{ entry.probability | percentFormat: 2 }}
+                  </td>
+                  <td class="text-secondary">{{ entry.checkedAt | date: 'medium' }}</td>
+                  <td class="text-end">
+                    <div class="d-inline-flex gap-2">
+                      <button
+                        type="button"
+                        class="c-btn-soft"
+                        (click)="rescan(entry.url)"
+                      >
+                        <i class="bi bi-arrow-repeat"></i>Re-scan
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary rounded-pill"
+                        (click)="historyService.removeEntry(entry.id)"
+                        title="Remove entry"
+                      >
+                        <i class="bi bi-x"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  }
-</div>
+    }
+  </div>
+</section>
