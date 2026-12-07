@@ -1,92 +1,146 @@
-<section class="pg-hero-band py-4">
+<section class="bg-white py-4 py-md-5">
   <div class="container">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <span class="pg-section-eyebrow pg-eyebrow-dark mb-2">
-          <i class="bi bi-bar-chart-line-fill"></i>Model Transparency &amp; Evaluation
-        </span>
-        <h1 class="h2 fw-bold text-white mb-1">Logistic Regression &amp; Gradient Descent Metrics</h1>
-        <p class="text-slate-300 mb-0 small" style="color: #cbd5e1;">
-          Inspect test-set performance (Equations 3.22&ndash;3.29), cost convergence, and learned
-          parameters (w, b, &mu;, &sigma;).
-        </p>
-      </div>
-
+    <div class="text-center mx-auto mb-5" style="max-width: 42rem;">
+      <span class="c-lilac-pill mb-3">Model Evaluation</span>
+      <h1 class="display-5 fw-bold mb-2">Transparent Performance &amp; Parameters</h1>
+      <p class="text-secondary mb-3">
+        Inspect test-set metrics (Equations 3.22&ndash;3.29), gradient descent cost convergence, and
+        learned model weights (w, b, &mu;, &sigma;).
+      </p>
       <button
         type="button"
-        class="btn btn-outline-light btn-sm px-3"
+        class="c-btn-soft"
         (click)="loadEvaluationData()"
         [disabled]="isLoading()"
       >
-        <i class="bi bi-arrow-clockwise me-1"></i>Refresh Metrics
+        <i class="bi bi-arrow-clockwise"></i>Refresh Metrics
       </button>
     </div>
+
+    @if (isLoading()) {
+      <div class="c-card p-5 text-center">
+        <div class="spinner-border text-dark mb-3" role="status"></div>
+        <p class="text-secondary mb-0">Loading evaluation metrics from Flask API...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <app-empty-state
+        icon="bi-hdd-network"
+        title="Evaluation data unavailable"
+        [description]="errorMessage() ?? 'Start the Flask API and run model training first.'"
+      >
+        <button type="button" class="c-btn-dark btn-sm" (click)="loadEvaluationData()">
+          Retry Connection
+        </button>
+      </app-empty-state>
+    } @else if (metrics(); as m) {
+      <div class="d-flex flex-column gap-5">
+        <!-- 3-Card Carely Highlight Comparison (Image 3 style: Light | Dark Center | Light) -->
+        @if (parameters(); as p) {
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-4">
+              <div class="c-card-muted p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="small fw-semibold text-secondary mb-2">Dataset Pipeline</div>
+                  <div class="display-6 fw-bold mb-1">
+                    {{ m.totalCleanedRecords | number }}
+                    <span class="fs-6 fw-normal text-secondary">/ URLs</span>
+                  </div>
+                  <p class="small text-secondary mb-4">
+                    Cleaned and deduplicated from {{ m.datasetName }} with labels inverted.
+                  </p>
+
+                  <div class="small fw-bold mb-2">Highlights:</div>
+                  <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>{{ m.trainRecords | number }} training examples (80%)</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>{{ m.testRecords | number }} unseen test URLs (20%)</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Train-only z-score scaling (&mu;, &sigma;)</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Zero page downloads or WHOIS calls</li>
+                  </ul>
+                </div>
+
+                <a routerLink="/how-it-works" class="c-btn-dark w-100 text-decoration-none">
+                  View Methodology
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="c-card-dark p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="small fw-semibold mb-2" style="color: var(--c-lilac);">
+                    Test Evaluation (Primary)
+                  </div>
+                  <div class="display-6 fw-bold text-white mb-1">
+                    {{ m.metrics.accuracy | percentFormat: 2 }}
+                    <span class="fs-6 fw-normal" style="color: #a1a1aa;">/ Accuracy</span>
+                  </div>
+                  <p class="small mb-4" style="color: #d4d4d8;">
+                    Evaluated on {{ m.testRecords | number }} held-out test URLs at &tau; = {{ m.threshold }}.
+                  </p>
+
+                  <div class="small fw-bold text-white mb-2">Key Metrics:</div>
+                  <ul class="list-unstyled small d-flex flex-column gap-2 mb-4" style="color: #e4e4e7;">
+                    <li><i class="bi bi-check-circle me-2" style="color: var(--c-lilac);"></i>Precision: {{ m.metrics.precision | percentFormat: 2 }}</li>
+                    <li><i class="bi bi-check-circle me-2" style="color: var(--c-lilac);"></i>Recall (Sensitivity): {{ m.metrics.recall | percentFormat: 2 }}</li>
+                    <li><i class="bi bi-check-circle me-2" style="color: var(--c-lilac);"></i>F1-Score: {{ m.metrics.f1Score | percentFormat: 2 }}</li>
+                    <li><i class="bi bi-check-circle me-2" style="color: var(--c-lilac);"></i>Specificity: {{ m.metrics.specificity | percentFormat: 2 }}</li>
+                  </ul>
+                </div>
+
+                <a routerLink="/" class="c-btn-white w-100 text-decoration-none">
+                  Test a URL Now
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="c-card-muted p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="small fw-semibold text-secondary mb-2">Gradient Descent</div>
+                  <div class="display-6 fw-bold mb-1">
+                    {{ p.epochsCompleted | number }}
+                    <span class="fs-6 fw-normal text-secondary">/ Epochs</span>
+                  </div>
+                  <p class="small text-secondary mb-4">
+                    Hand-implemented batch gradient descent in NumPy (Algorithm 3.4).
+                  </p>
+
+                  <div class="small fw-bold mb-2">Configuration:</div>
+                  <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Learning rate &alpha; = {{ p.learningRate }}</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Stopping tolerance &epsilon; = {{ p.tolerance }}</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Learned bias b = {{ p.bias | number: '1.4-4' }}</li>
+                    <li><i class="bi bi-check-circle me-2 text-dark"></i>Trained at {{ m.trainedAt | date: 'medium' }}</li>
+                  </ul>
+                </div>
+
+                <button type="button" class="c-btn-dark w-100" (click)="loadEvaluationData()">
+                  Reload Parameters
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <app-metrics-summary-grid [metrics]="m.metrics" />
+
+        @if (parameters(); as p) {
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <app-confusion-matrix-card [matrix]="m.confusionMatrix" />
+            </div>
+            <div class="col-lg-7">
+              <app-cost-curve-chart
+                [history]="p.costHistory"
+                [learningRate]="p.learningRate"
+                [epochsCompleted]="p.epochsCompleted"
+              />
+            </div>
+          </div>
+
+          <app-weights-table [parameters]="p.parameters" [bias]="p.bias" />
+        }
+      </div>
+    }
   </div>
 </section>
-
-<div class="container py-4 py-md-5">
-  @if (isLoading()) {
-    <div class="pg-card p-5 text-center">
-      <div class="spinner-border text-primary mb-3" role="status"></div>
-      <p class="text-body-secondary mb-0">Loading evaluation metrics from Flask API...</p>
-    </div>
-  } @else if (errorMessage()) {
-    <app-empty-state
-      icon="bi-hdd-network"
-      title="Evaluation data unavailable"
-      [description]="errorMessage() ?? 'Start the Flask API and run model training first.'"
-    >
-      <button type="button" class="btn btn-primary btn-sm" (click)="loadEvaluationData()">
-        Retry Connection
-      </button>
-    </app-empty-state>
-  } @else if (metrics(); as m) {
-    <div class="d-flex flex-column gap-4">
-      <div class="pg-card p-3 px-4">
-        <div class="row g-3 align-items-center small">
-          <div class="col-md-8 d-flex flex-wrap gap-4 text-body-secondary">
-            <div>
-              <span class="fw-semibold text-body">Dataset:</span>
-              <span class="pg-mono ms-1">{{ m.datasetName }}</span>
-            </div>
-            <div>
-              <span class="fw-semibold text-body">Cleaned Records:</span>
-              {{ m.totalCleanedRecords | number }}
-            </div>
-            <div>
-              <span class="fw-semibold text-body">Train Split (80%):</span>
-              {{ m.trainRecords | number }}
-            </div>
-            <div>
-              <span class="fw-semibold text-body">Test Split (20%):</span>
-              {{ m.testRecords | number }}
-            </div>
-          </div>
-          <div class="col-md-4 text-md-end text-body-secondary">
-            <span class="fw-semibold text-body">Trained At:</span>
-            <span class="ms-1">{{ m.trainedAt | date: 'medium' }}</span>
-          </div>
-        </div>
-      </div>
-
-      <app-metrics-summary-grid [metrics]="m.metrics" />
-
-      @if (parameters(); as p) {
-        <div class="row g-4">
-          <div class="col-lg-5">
-            <app-confusion-matrix-card [matrix]="m.confusionMatrix" />
-          </div>
-          <div class="col-lg-7">
-            <app-cost-curve-chart
-              [history]="p.costHistory"
-              [learningRate]="p.learningRate"
-              [epochsCompleted]="p.epochsCompleted"
-            />
-          </div>
-        </div>
-
-        <app-weights-table [parameters]="p.parameters" [bias]="p.bias" />
-      }
-    </div>
-  }
-</div>

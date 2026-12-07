@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ConfusionMatrixCardComponent } from '../../components/confusion-matrix-card/confusion-matrix-card';
 import { CostCurveChartComponent } from '../../components/cost-curve-chart/cost-curve-chart';
@@ -11,17 +12,20 @@ import {
 } from '../../core/models/model-metrics.model';
 import { PhishingApiService } from '../../core/services/phishing-api.service';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state';
+import { PercentFormatPipe } from '../../shared/pipes/percent-format.pipe';
 
 @Component({
   selector: 'app-model-analytics-page',
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     MetricsSummaryGridComponent,
     ConfusionMatrixCardComponent,
     CostCurveChartComponent,
     WeightsTableComponent,
     EmptyStateComponent,
+    PercentFormatPipe,
   ],
   templateUrl: './model-analytics.html',
   styleUrl: './model-analytics.css',
