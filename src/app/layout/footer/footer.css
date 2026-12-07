@@ -1,28 +1,18 @@
-.pg-footer {
-  background-color: #0b1325;
-  color: #cbd5e1;
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.pg-footer-mark {
-  width: 1.55rem;
-  height: 1.55rem;
-  font-size: 0.8rem;
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+.c-footer-mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  background-color: var(--c-ink);
   color: #ffffff;
+  font-size: 0.78rem;
 }
 
-.pg-footer-note {
-  color: #94a3b8;
-  max-width: 44rem;
-}
-
-.pg-footer-link {
-  color: #cbd5e1;
+.c-footer-link {
+  color: #52525b;
   text-decoration: none;
   font-weight: 500;
 }
 
-.pg-footer-link:hover {
-  color: #ffffff;
+.c-footer-link:hover {
+  color: var(--c-ink);
 }
