@@ -1,4 +1,4 @@
-import { LexicalFeatureItem, PredictionClass } from './prediction.model';
+import { IpGeoLocation, LexicalFeatureItem, PredictionClass } from './prediction.model';
 
 export interface ScanHistoryEntry {
   id: string;
@@ -9,5 +9,8 @@ export interface ScanHistoryEntry {
   probability: number;
   message: string;
   checkedAt: string;
+  host?: string;
+  ip?: string | null;
+  geo?: IpGeoLocation | null;
   features: LexicalFeatureItem[];
 }

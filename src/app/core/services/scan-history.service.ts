@@ -33,6 +33,9 @@ export class ScanHistoryService {
       probability: result.probability,
       message: result.message,
       checkedAt: result.checkedAt,
+      host: result.network?.host ?? result.anatomy?.host,
+      ip: result.network?.ip ?? null,
+      geo: result.network?.geo ?? null,
       features: result.features,
     };
 
