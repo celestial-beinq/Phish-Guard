@@ -123,6 +123,12 @@
   }
 }
 
+/* Activity ticker under the hero */
+.c-ticker-host-block {
+  display: block;
+  margin: 2.5rem 0 3rem;
+}
+
 /* Section headings */
 .c-section-head {
   max-width: 40rem;

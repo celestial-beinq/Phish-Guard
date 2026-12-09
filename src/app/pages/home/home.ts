@@ -16,6 +16,7 @@ import { forkJoin, map, timer } from 'rxjs';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
 import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
+import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
 import { UrlInputFormComponent } from '../../components/url-input-form/url-input-form';
@@ -52,6 +53,7 @@ interface WorkflowStep {
     UrlAnatomyViewerComponent,
     FeatureBreakdownComponent,
     IpWorldMapComponent,
+    ScanTickerComponent,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
