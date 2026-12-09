@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
-import { GlobeNode, IpGlobeComponent } from '../../components/ip-globe/ip-globe';
+import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
 import { UrlInputFormComponent } from '../../components/url-input-form/url-input-form';
@@ -38,7 +38,7 @@ interface WorkflowStep {
     ProbabilityGaugeComponent,
     UrlAnatomyViewerComponent,
     FeatureBreakdownComponent,
-    IpGlobeComponent,
+    IpWorldMapComponent,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
@@ -90,16 +90,20 @@ export class HomePageComponent implements OnInit {
     },
   ];
 
-  /** Most recent scans plotted on the network globe. */
-  protected readonly globeNodes = computed<GlobeNode[]>(() =>
+  /** Most recent scans plotted on the network map. */
+  protected readonly mapNodes = computed<MapScanNode[]>(() =>
     this.history
       .entries()
-      .slice(0, 6)
+      .slice(0, 8)
       .map((entry) => ({
         id: entry.id,
         host: entry.host ?? this.hostOf(entry.normalizedUrl),
         ip: entry.ip ?? null,
         phishing: entry.predictedLabel === 1,
+        country: entry.geo?.country ?? null,
+        countryCode: entry.geo?.countryCode ?? null,
+        lat: entry.geo?.lat ?? null,
+        lon: entry.geo?.lon ?? null,
       })),
   );
 

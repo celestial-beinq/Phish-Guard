@@ -179,8 +179,11 @@
 }
 
 /* Network map */
-.c-globe {
-  max-width: 34rem;
+.c-map-card {
+  padding: 1.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  background-color: #fbfaf8;
 }
 
 .c-ip-list {
@@ -192,7 +195,7 @@
 
 .c-ip-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1.4fr) 9rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
@@ -222,6 +225,11 @@
 
 .c-ip-addr {
   font-size: 0.8rem;
+  color: var(--c-muted);
+}
+
+.c-ip-country {
+  font-size: 0.85rem;
   color: var(--c-muted);
 }
 
@@ -260,12 +268,30 @@
   color: var(--c-subtle);
 }
 
-@media (max-width: 575.98px) {
-  .c-ip-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+@media (max-width: 767.98px) {
+  .c-map-card {
+    padding: 0.75rem;
   }
 
-  .c-ip-addr {
-    display: none;
+  .c-ip-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 0.15rem;
+  }
+
+  .c-ip-row .c-ip-addr {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .c-ip-row .c-ip-country {
+    grid-column: 3;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .c-ip-row .c-ip-tag {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 }

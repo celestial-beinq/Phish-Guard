@@ -80,44 +80,44 @@
 <!-- Network map -->
 <section class="c-section c-section-muted">
   <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-5">
-        <span class="c-eyebrow">Network map</span>
-        <h2 class="c-h2 mb-3">Every scan, traced to its IP</h2>
-        <p class="text-secondary mb-4">
-          Each host is resolved by DNS only (the page is never loaded) and linked back to
-          PhishGuard. Red links were flagged as phishing.
-        </p>
-
-        @if (globeNodes().length > 0) {
-          <ul class="c-ip-list list-unstyled mb-0">
-            @for (node of globeNodes(); track node.id) {
-              <li class="c-ip-row">
-                <span class="c-ip-dot" [class.is-phish]="node.phishing"></span>
-                <span class="c-ip-host text-truncate">{{ node.host }}</span>
-                <span class="c-ip-addr pg-mono">{{ node.ip ?? 'unresolved' }}</span>
-                <span class="c-ip-tag" [class.is-phish]="node.phishing">
-                  {{ node.phishing ? 'Phishing' : 'Safe' }}
-                </span>
-              </li>
-            }
-          </ul>
-        } @else {
-          <div class="c-ip-empty">
-            <i class="bi bi-globe2"></i>
-            <span>Scan a URL above and its IP address will appear on the globe.</span>
-          </div>
-        }
-
-        <p class="c-globe-note small mt-3 mb-0">
-          Dot positions are fixed per IP for display only &mdash; they are not geolocation.
-        </p>
-      </div>
-
-      <div class="col-lg-7">
-        <app-ip-globe class="c-globe mx-auto" [nodes]="globeNodes()" />
-      </div>
+    <div class="c-section-head text-center mx-auto">
+      <span class="c-eyebrow">Network map</span>
+      <h2 class="c-h2 mb-3">See where every scanned link really lives</h2>
+      <p class="text-secondary mb-0">
+        Each host is resolved by DNS (the page is never loaded) and placed in the country its
+        server's IP belongs to. Red routes were flagged as phishing.
+      </p>
     </div>
+
+    <div class="c-map-card">
+      <app-ip-world-map [nodes]="mapNodes()" />
+    </div>
+
+    @if (mapNodes().length > 0) {
+      <ul class="c-ip-list list-unstyled mt-4 mb-0">
+        @for (node of mapNodes(); track node.id) {
+          <li class="c-ip-row">
+            <span class="c-ip-dot" [class.is-phish]="node.phishing"></span>
+            <span class="c-ip-host text-truncate">{{ node.host }}</span>
+            <span class="c-ip-addr pg-mono">{{ node.ip ?? 'unresolved' }}</span>
+            <span class="c-ip-country text-truncate">{{ node.country ?? 'Location unknown' }}</span>
+            <span class="c-ip-tag" [class.is-phish]="node.phishing">
+              {{ node.phishing ? 'Phishing' : 'Safe' }}
+            </span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="c-ip-empty mt-4">
+        <i class="bi bi-globe2"></i>
+        <span>Scan a URL above and its server will appear on the map.</span>
+      </div>
+    }
+
+    <p class="c-globe-note small text-center mt-3 mb-0">
+      Server locations from ip-api.com (country level). Your position is estimated from your
+      browser's time zone.
+    </p>
   </div>
 </section>
 
