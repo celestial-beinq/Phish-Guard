@@ -1,0 +1,101 @@
+<div
+  class="ca-card"
+  (mouseenter)="paused.set(true)"
+  (mouseleave)="paused.set(false)"
+  (focusin)="paused.set(true)"
+  (focusout)="paused.set(false)"
+>
+  <!-- Left: title, sources, CTA -->
+  <div class="ca-copy">
+    <h2 class="ca-title">
+      <span class="ca-title-mark" aria-hidden="true"><i class="bi bi-shield-fill-check"></i></span>
+      Check links from anywhere
+    </h2>
+
+    <div class="ca-sources" role="tablist" aria-label="Where links come from" aria-orientation="vertical">
+      @for (src of sources; track src.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="ca-source"
+          [class.is-active]="activeIndex() === i"
+          [id]="'ca-tab-' + src.id"
+          [attr.aria-selected]="activeIndex() === i"
+          aria-controls="ca-preview"
+          [attr.tabindex]="activeIndex() === i ? 0 : -1"
+          (click)="select(i)"
+          (keydown)="onTabKeydown($event, i)"
+        >
+          <span class="ca-progress" aria-hidden="true">
+            @if (activeIndex() === i) {
+              <span class="ca-progress-fill" [class.is-paused]="paused()" (animationend)="advance()"></span>
+            }
+          </span>
+          <span class="ca-source-label">{{ src.label }}</span>
+          <span class="ca-source-body">
+            <span>{{ src.body }}</span>
+          </span>
+        </button>
+      }
+    </div>
+
+    <button type="button" class="c-btn-dark ca-cta" (click)="scanRequested.emit()">
+      <i class="bi bi-shield-check" aria-hidden="true"></i>
+      Scan a link
+    </button>
+  </div>
+
+  <!-- Right: preview of the message and PhishGuard's verdict -->
+  @let src = active();
+  <div
+    id="ca-preview"
+    class="ca-preview"
+    role="tabpanel"
+    [attr.aria-labelledby]="'ca-tab-' + src.id"
+  >
+    <div class="ca-glow" aria-hidden="true"></div>
+
+    @for (s of [src]; track s.id) {
+      <div class="ca-stage">
+        <div class="ca-message">
+          <div class="ca-message-head">
+            <span class="ca-channel"><i class="bi {{ s.icon }}" aria-hidden="true"></i>{{ s.channel }}</span>
+            <span class="ca-from">{{ s.from }}</span>
+          </div>
+          <p class="ca-message-text">{{ s.message }}</p>
+          <span class="ca-message-link pg-mono">{{ s.link }}</span>
+        </div>
+
+        <div class="ca-result">
+          <div class="ca-result-head">
+            <span class="ca-brand">
+              <i class="bi bi-shield-fill-check" aria-hidden="true"></i>PhishGuard
+            </span>
+            <span class="ca-example-tag">Example</span>
+          </div>
+
+          <div class="ca-result-url pg-mono">{{ s.link }}</div>
+
+          <div class="ca-result-verdict">
+            <span class="ca-verdict-pill"><i class="bi bi-x-octagon-fill" aria-hidden="true"></i>Unsafe</span>
+            <span class="ca-prob">
+              <strong>{{ s.probability }}</strong>
+              <small>phishing probability</small>
+            </span>
+          </div>
+
+          <ul class="ca-signals">
+            @for (sig of s.signals; track sig.text) {
+              <li><i class="bi {{ sig.icon }}" aria-hidden="true"></i>{{ sig.text }}</li>
+            }
+          </ul>
+
+          <div class="ca-result-foot">
+            <i class="bi bi-eye-slash" aria-hidden="true"></i>Page never opened
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
