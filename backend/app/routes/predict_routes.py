@@ -3,6 +3,7 @@
 from flask import Blueprint, current_app, jsonify, request
 
 from app.schemas.response_builder import error_response
+from app.services.host_resolver import resolve_host
 from app.services.url_validator import validate_url
 
 predict_bp = Blueprint("predict", __name__, url_prefix="/api")
@@ -31,4 +32,5 @@ def predict_url():
         )
 
     result = prediction_service.predict(payload["url"], validation.normalized_url)
+    result["network"] = resolve_host(result.get("anatomy", {}).get("host"))
     return jsonify(result), 200
