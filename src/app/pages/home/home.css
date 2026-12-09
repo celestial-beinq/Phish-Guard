@@ -1,9 +1,19 @@
-/* Hero */
+/* Hero: warm rounded panel that runs up behind the floating navbar */
 .c-hero {
-  padding: 5.5rem 0 4.5rem;
+  margin: -6rem 1rem 0;
+  padding: 10.5rem 0 4.5rem;
+  border-radius: 32px;
   background:
-    radial-gradient(60rem 26rem at 50% -8rem, var(--c-accent-soft) 0%, rgba(255, 255, 255, 0) 70%),
-    #ffffff;
+    radial-gradient(50rem 22rem at 50% 0%, rgba(255, 26, 38, 0.06) 0%, rgba(255, 26, 38, 0) 70%),
+    linear-gradient(180deg, #f4f1ec 0%, #f8f6f2 100%);
+}
+
+@media (max-width: 575.98px) {
+  .c-hero {
+    margin: -4.9rem 0.35rem 0;
+    padding-top: 8rem;
+    border-radius: 22px;
+  }
 }
 
 .c-hero-title {
