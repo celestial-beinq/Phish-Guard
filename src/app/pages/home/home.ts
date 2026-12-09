@@ -17,6 +17,7 @@ import { ClassificationAlertComponent } from '../../components/classification-al
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
 import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
 import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
+import { UseCasesComponent } from '../../components/use-cases/use-cases';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
 import { UrlInputFormComponent } from '../../components/url-input-form/url-input-form';
@@ -54,6 +55,7 @@ interface WorkflowStep {
     FeatureBreakdownComponent,
     IpWorldMapComponent,
     ScanTickerComponent,
+    UseCasesComponent,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',

@@ -160,7 +160,7 @@
           <li class="c-ip-row">
             <span class="c-ip-dot" [class.is-phish]="node.phishing"></span>
             <span class="c-ip-host text-truncate">{{ node.host }}</span>
-            <span class="c-ip-addr pg-mono">{{ node.ip ?? 'unresolved' }}</span>
+            <span class="c-ip-addr pg-mono">{{ node.ip ?? 'IP not recorded' }}</span>
             <span class="c-ip-country text-truncate">{{ node.country ?? 'Location unknown' }}</span>
             <span class="c-ip-tag" [class.is-phish]="node.phishing">
               {{ node.phishing ? 'Phishing' : 'Safe' }}
@@ -234,8 +234,13 @@
   </div>
 </section>
 
-<!-- Features -->
+<!-- Use cases -->
 <section class="c-section c-section-muted">
+  <app-use-cases />
+</section>
+
+<!-- Features -->
+<section class="c-section">
   <div class="container">
     <div class="c-section-head text-center mx-auto">
       <span class="c-eyebrow">9 lexical signals</span>
@@ -300,7 +305,7 @@
 </section>
 
 <!-- How it works -->
-<section class="c-section">
+<section class="c-section c-section-muted">
   <div class="container">
     <div class="c-section-head text-center mx-auto">
       <span class="c-eyebrow">How it works</span>
