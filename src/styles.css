@@ -311,6 +311,44 @@ h6,
   box-shadow: none;
 }
 
+/* Phones: split into a standalone input field with a full-width button below */
+@media (max-width: 575.98px) {
+  .c-pill-input-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.65rem !important;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .c-pill-input-bar:focus-within {
+    border-color: transparent;
+  }
+
+  .c-input-field {
+    min-height: 3.25rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+    transition: border-color 0.15s ease;
+  }
+
+  .c-input-field:focus-within {
+    border-color: var(--c-subtle);
+  }
+
+  .c-pill-input-bar > button[type='submit'] {
+    width: 100%;
+    min-height: 3.25rem;
+    border-radius: 12px;
+  }
+}
+
 /* Segmented filter */
 .c-filter-track {
   display: inline-flex;

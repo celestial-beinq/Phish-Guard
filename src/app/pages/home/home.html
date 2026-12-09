@@ -284,17 +284,19 @@
       <form (ngSubmit)="submitBottomScan()" class="mx-auto" style="max-width: 34rem;" novalidate>
         <label for="bottomUrlInput" class="visually-hidden">Website address (URL)</label>
         <div class="c-pill-input-bar d-flex align-items-center gap-2">
-          <i class="bi bi-link-45deg text-secondary fs-5 flex-shrink-0"></i>
-          <input
-            id="bottomUrlInput"
-            type="url"
-            name="bottomUrlInput"
-            class="form-control border-0 bg-transparent pg-mono small shadow-none px-1"
-            placeholder="https://example.com"
-            [ngModel]="bottomUrl()"
-            (ngModelChange)="bottomUrl.set($event)"
-            autocomplete="off"
-          />
+          <div class="c-input-field d-flex align-items-center flex-grow-1 gap-2 min-w-0">
+            <i class="bi bi-link-45deg text-secondary fs-5 flex-shrink-0"></i>
+            <input
+              id="bottomUrlInput"
+              type="url"
+              name="bottomUrlInput"
+              class="form-control border-0 bg-transparent pg-mono small shadow-none px-1"
+              placeholder="https://example.com"
+              [ngModel]="bottomUrl()"
+              (ngModelChange)="bottomUrl.set($event)"
+              autocomplete="off"
+            />
+          </div>
           <button type="submit" class="c-btn-dark flex-shrink-0" [disabled]="isLoading()">
             @if (isLoading()) {
               <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
