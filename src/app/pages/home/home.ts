@@ -1,15 +1,18 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
+  afterNextRender,
   Component,
   computed,
   DestroyRef,
   inject,
+  Injector,
   OnInit,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { forkJoin, map, timer } from 'rxjs';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
 import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
@@ -24,6 +27,8 @@ import { PredictResponse } from '../../core/models/prediction.model';
 import { PhishingApiService } from '../../core/services/phishing-api.service';
 import { ScanHistoryService } from '../../core/services/scan-history.service';
 import { validateWebsiteUrl } from '../../core/utils/url-validator.util';
+
+const MIN_LOADING_MS = 500;
 
 type FeatureCategory = 'all' | 'structural' | 'protocol' | 'content';
 
@@ -57,6 +62,7 @@ export class HomePageComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
 
   /** Phrases cycled by the hero typewriter. */
   private readonly typedPhrases = [
@@ -197,21 +203,45 @@ export class HomePageComponent implements OnInit {
     this.destroyRef.onDestroy(() => clearTimeout(timer));
   }
 
-  protected handleUrlSubmitted(url: string): void {
+  protected handleUrlSubmitted(url: string, source: 'hero' | 'bottom' = 'hero'): void {
     this.isLoading.set(true);
     this.apiError.set(null);
+    this.bottomError.set(null);
 
-    this.api.predictUrl(url).subscribe({
-      next: (response) => {
-        this.result.set(response);
-        this.history.recordPrediction(response);
-        this.isLoading.set(false);
+    // Keep the loading state visible briefly even when the API answers instantly.
+    forkJoin([this.api.predictUrl(url), timer(MIN_LOADING_MS)])
+      .pipe(map(([response]) => response))
+      .subscribe({
+        next: (response) => {
+          this.result.set(response);
+          this.history.recordPrediction(response);
+          this.isLoading.set(false);
+          this.scrollToResultAfterRender();
+        },
+        error: (err: Error) => {
+          if (source === 'bottom') {
+            this.bottomError.set(err.message);
+          } else {
+            this.apiError.set(err.message);
+          }
+          this.isLoading.set(false);
+        },
+      });
+  }
+
+  /** Scrolls once the result section has actually been rendered. */
+  private scrollToResultAfterRender(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    afterNextRender(
+      () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('scanResultSection')?.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
       },
-      error: (err: Error) => {
-        this.apiError.set(err.message);
-        this.isLoading.set(false);
-      },
-    });
+      { injector: this.injector },
+    );
   }
 
   protected handleCleared(): void {
@@ -240,15 +270,6 @@ export class HomePageComponent implements OnInit {
     this.bottomError.set(null);
     const cleaned = this.bottomUrl().trim();
     this.prefillUrl.set(cleaned);
-    this.handleUrlSubmitted(cleaned);
-
-    if (isPlatformBrowser(this.platformId)) {
-      setTimeout(() => {
-        document.getElementById('scanResultSection')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }, 120);
-    }
+    this.handleUrlSubmitted(cleaned, 'bottom');
   }
 }

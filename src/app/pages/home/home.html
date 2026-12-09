@@ -295,7 +295,14 @@
             (ngModelChange)="bottomUrl.set($event)"
             autocomplete="off"
           />
-          <button type="submit" class="c-btn-dark flex-shrink-0">Scan URL</button>
+          <button type="submit" class="c-btn-dark flex-shrink-0" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              <span>Scanning...</span>
+            } @else {
+              <span>Scan URL</span>
+            }
+          </button>
         </div>
         @if (bottomError()) {
           <div class="small fw-semibold mt-2" style="color: #fecaca;">{{ bottomError() }}</div>
