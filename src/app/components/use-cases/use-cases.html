@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="text-center mb-4">
+    <span class="c-uc-pill">Use cases</span>
+    <h2 class="c-uc-title">See how <span class="c-accent-text">PhishGuard</span> can help you</h2>
+  </div>
+
+  <div class="c-uc-tabs" role="tablist" aria-label="Who PhishGuard helps">
+    @for (uc of cases; track uc.id; let i = $index) {
+      <button
+        #tab
+        type="button"
+        role="tab"
+        class="c-uc-tab"
+        [class.is-active]="activeIndex() === i"
+        [id]="'uc-tab-' + uc.id"
+        [attr.aria-selected]="activeIndex() === i"
+        [attr.aria-controls]="'uc-panel-' + uc.id"
+        [attr.tabindex]="activeIndex() === i ? 0 : -1"
+        (click)="select(i)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        {{ uc.tab }}
+      </button>
+    }
+  </div>
+
+  @let uc = active();
+  <div
+    class="c-uc-card"
+    role="tabpanel"
+    [id]="'uc-panel-' + uc.id"
+    [attr.aria-labelledby]="'uc-tab-' + uc.id"
+  >
+    <!-- Scenario panel -->
+    <div class="c-uc-visual">
+      <div class="c-uc-message">
+        <div class="c-uc-channel">
+          <i [class]="'bi ' + uc.scenario.icon" aria-hidden="true"></i>
+          {{ uc.scenario.channel }}
+        </div>
+        <p class="mb-2">{{ uc.scenario.message }}</p>
+        <span class="c-uc-link pg-mono">{{ uc.scenario.link }}</span>
+      </div>
+
+      <div class="c-uc-overlay">
+        <div class="c-uc-verdict">
+          <i class="bi bi-x-octagon-fill" aria-hidden="true"></i> Unsafe
+        </div>
+        <p class="c-uc-quote mb-2">
+          &ldquo;Flagged before anyone clicked: {{ uc.scenario.signs }}.&rdquo;
+        </p>
+        <div class="c-uc-caption">Typical scenario &middot; example link, not a real site</div>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="c-uc-body">
+      <p class="c-uc-intro">
+        <strong>{{ uc.lead }}</strong> {{ uc.intro }}
+      </p>
+
+      <div class="c-uc-grid">
+        @for (point of uc.points; track point.title; let i = $index) {
+          <div class="c-uc-point">
+            <h3 class="c-uc-point-title">{{ point.title }}</h3>
+            <p class="c-uc-point-body">{{ point.body }}</p>
+            <span class="c-uc-num pg-mono" aria-hidden="true">{{ pad(i + 1) }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
