@@ -37,6 +37,13 @@ interface ArcView {
   delay: string;
 }
 
+interface MarkerView {
+  key: string;
+  x: number;
+  y: number;
+  phishing: boolean;
+}
+
 interface EndpointView {
   key: string;
   x: number;
@@ -164,7 +171,19 @@ export class IpWorldMapComponent {
     });
   });
 
-  /** One marker + label per destination country (avoids stacked duplicate labels). */
+  /** One marker per distinct server location. */
+  protected readonly markers = computed<MarkerView[]>(() => {
+    const seen = new Map<string, MarkerView>();
+    for (const node of this.located()) {
+      const p = project(node.lat as number, node.lon as number);
+      const key = `${p.x},${p.y}`;
+      const prev = seen.get(key);
+      seen.set(key, { key, x: p.x, y: p.y, phishing: (prev?.phishing ?? false) || node.phishing });
+    }
+    return [...seen.values()];
+  });
+
+  /** One label per destination country (avoids stacked duplicate labels). */
   protected readonly endpoints = computed<EndpointView[]>(() => {
     const groups = new Map<string, MapScanNode[]>();
     for (const node of this.located()) {
@@ -185,7 +204,7 @@ export class IpWorldMapComponent {
         x: p.x,
         y: p.y,
         labelX: p.x,
-        labelY: p.y - 14,
+        labelY: p.y - 30,
         anchor,
         title: first.country ?? key,
         detail,
@@ -193,15 +212,14 @@ export class IpWorldMapComponent {
       });
     }
 
-    // Nudge labels that would overlap (simple vertical stacking).
+    // If a label would collide with an earlier one, flip it below its own marker.
     views.sort((a, b) => a.labelY - b.labelY);
+    const overlaps = (a: EndpointView, b: EndpointView) =>
+      Math.abs(a.labelX - b.labelX) < 120 && Math.abs(a.labelY - b.labelY) < 30;
     for (let i = 1; i < views.length; i++) {
-      for (let j = 0; j < i; j++) {
-        const a = views[j];
-        const b = views[i];
-        if (Math.abs(a.labelX - b.labelX) < 110 && Math.abs(a.labelY - b.labelY) < 30) {
-          b.labelY = a.labelY + 30;
-        }
+      const b = views[i];
+      if (views.slice(0, i).some((a) => overlaps(a, b))) {
+        b.labelY = b.y + 22;
       }
     }
     return views;

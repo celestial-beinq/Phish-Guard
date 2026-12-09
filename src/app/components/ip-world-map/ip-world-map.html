@@ -23,14 +23,20 @@
     </g>
   }
 
-  <!-- Destination markers -->
+  <!-- Destination markers (one per server location) -->
+  @for (m of markers(); track m.key) {
+    <g class="c-pin" [class.is-phish]="m.phishing">
+      <circle class="c-pin-pulse" [attr.cx]="m.x" [attr.cy]="m.y" r="9" />
+      <circle class="c-pin-dot" [attr.cx]="m.x" [attr.cy]="m.y" r="4.5" />
+    </g>
+  }
+
+  <!-- Country labels -->
   @for (ep of endpoints(); track ep.key) {
     <g class="c-pin" [class.is-phish]="ep.phishing">
-      <circle class="c-pin-pulse" [attr.cx]="ep.x" [attr.cy]="ep.y" r="9" />
-      <circle class="c-pin-dot" [attr.cx]="ep.x" [attr.cy]="ep.y" r="4.5" />
       <text class="c-pin-label" [attr.x]="ep.labelX" [attr.y]="ep.labelY" [attr.text-anchor]="ep.anchor">
         <tspan class="c-pin-title">{{ ep.title }}</tspan>
-        <tspan class="c-pin-detail" [attr.x]="ep.labelX" dy="15">{{ ep.detail }}</tspan>
+        <tspan class="c-pin-detail" [attr.x]="ep.labelX" dy="14">{{ ep.detail }}</tspan>
       </text>
     </g>
   }
