@@ -1,0 +1,29 @@
+<div class="c-fcta">
+  <!-- Decorative background: soft facets and colour glows -->
+  <div class="c-fcta-bg" aria-hidden="true">
+    <span class="c-facet c-facet-1"></span>
+    <span class="c-facet c-facet-2"></span>
+    <span class="c-facet c-facet-3"></span>
+    <span class="c-facet c-facet-4"></span>
+    <span class="c-glow c-glow-red"></span>
+    <span class="c-glow c-glow-amber"></span>
+  </div>
+
+  <div class="c-fcta-content">
+    <span class="c-fcta-icon" aria-hidden="true">
+      <i class="bi bi-shield-check"></i>
+    </span>
+
+    <h2 class="c-fcta-title">Try PhishGuard for free!</h2>
+
+    <div class="c-fcta-actions">
+      <button type="button" class="c-fcta-primary" (click)="scanRequested.emit()">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+        Scan a link for free
+      </button>
+      <a class="c-fcta-secondary" routerLink="/how-it-works">
+        See how it works <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</div>

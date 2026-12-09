@@ -1,0 +1,177 @@
+:host {
+  display: block;
+}
+
+.c-fcta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 4rem 1.5rem 4.25rem;
+  border-radius: 20px;
+  background-color: #f1eee9;
+  text-align: center;
+}
+
+/* Background facets (large soft planes like folded paper) */
+.c-fcta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.c-facet {
+  position: absolute;
+  inset: 0;
+}
+
+.c-facet-1 {
+  background: linear-gradient(160deg, #f8f6f2 0%, #f3f0eb 100%);
+  clip-path: polygon(0 10%, 18% 62%, 12% 100%, 0 100%);
+}
+
+.c-facet-2 {
+  background: linear-gradient(200deg, #faf9f6 0%, #f4f1ec 100%);
+  clip-path: polygon(30% 20%, 62% 0, 78% 0, 54% 40%, 44% 100%, 25% 100%);
+}
+
+.c-facet-3 {
+  background: linear-gradient(180deg, #f9f8f5 0%, #f2efea 100%);
+  clip-path: polygon(62% 40%, 90% 10%, 100% 42%, 100% 100%, 72% 100%);
+}
+
+.c-facet-4 {
+  background: linear-gradient(140deg, #f6f3ee 0%, #efebe5 100%);
+  clip-path: polygon(78% 0, 100% 0, 100% 18%);
+}
+
+/* Colour glows */
+.c-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.c-glow-red {
+  left: 24%;
+  top: 22%;
+  width: 3.5rem;
+  height: 24rem;
+  background: rgba(255, 70, 70, 0.38);
+  transform: rotate(14deg);
+}
+
+.c-glow-amber {
+  right: 32%;
+  top: 34%;
+  width: 3.5rem;
+  height: 20rem;
+  background: rgba(255, 196, 80, 0.36);
+  transform: rotate(18deg);
+}
+
+/* Content */
+.c-fcta-content {
+  position: relative;
+}
+
+.c-fcta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.25rem;
+  height: 5.25rem;
+  margin-bottom: 2rem;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #ff3b3b 0%, #e5121c 100%);
+  color: #ffffff;
+  font-size: 2.4rem;
+  transform: rotate(3deg);
+  box-shadow:
+    0 14px 30px -10px rgba(229, 18, 28, 0.55),
+    0 0 0 6px rgba(255, 26, 38, 0.08);
+}
+
+.c-fcta-title {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--c-ink);
+}
+
+.c-fcta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+}
+
+.c-fcta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.35rem;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--c-accent);
+  color: #ffffff;
+  font-family: var(--pg-font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.c-fcta-primary:hover {
+  background-color: var(--c-accent-hover);
+}
+
+.c-fcta-primary i {
+  font-size: 1.15rem;
+}
+
+.c-fcta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--c-ink);
+  font-family: var(--pg-font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.c-fcta-secondary i {
+  font-size: 0.85rem;
+  transition: transform 0.15s ease;
+}
+
+.c-fcta-secondary:hover {
+  color: var(--c-accent);
+}
+
+.c-fcta-secondary:hover i {
+  transform: translateX(3px);
+}
+
+@media (max-width: 575.98px) {
+  .c-fcta {
+    padding: 3rem 1.25rem;
+  }
+
+  .c-fcta-icon {
+    width: 4.25rem;
+    height: 4.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-fcta-secondary i {
+    transition: none;
+  }
+}

@@ -349,19 +349,6 @@
 <!-- Final CTA -->
 <section class="c-section">
   <div class="container">
-    <div class="c-cta text-center">
-      <h2 class="c-h2 text-white mb-3">Test any suspicious link</h2>
-      <p class="c-cta-copy mx-auto mb-4">
-        Got a link you're not sure about? Check it in seconds before you click.
-      </p>
-
-      <button type="button" class="c-cta-btn" (click)="scrollToScanner()">
-        Scan a link now <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </button>
-
-      <div class="c-cta-note small mt-3">
-        <i class="bi bi-lock-fill me-1"></i>Page content is never downloaded &mdash; only a quick headers check
-      </div>
-    </div>
+    <app-final-cta (scanRequested)="scrollToScanner()" />
   </div>
 </section>

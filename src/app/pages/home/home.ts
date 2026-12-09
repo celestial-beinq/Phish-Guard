@@ -19,6 +19,7 @@ import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/
 import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
 import { CheckAnywhereComponent } from '../../components/check-anywhere/check-anywhere';
 import { UseCasesComponent } from '../../components/use-cases/use-cases';
+import { FinalCtaComponent } from '../../components/final-cta/final-cta';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
 import { UrlInputFormComponent } from '../../components/url-input-form/url-input-form';
@@ -59,6 +60,7 @@ interface WorkflowStep {
     IpWorldMapComponent,
     ScanTickerComponent,
     UseCasesComponent,
+    FinalCtaComponent,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
