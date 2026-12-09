@@ -28,7 +28,7 @@
         description="Once you inspect URLs from the scanner page, their classification results and probabilities will appear here."
       />
     } @else {
-      <!-- Carely 3-Card Summary (Light | Obsidian | Lilac) -->
+      <!-- Summary: total | unsafe | safe -->
       <div class="row g-3 mb-4">
         <div class="col-sm-4">
           <div class="c-card-muted p-4">
@@ -37,14 +37,18 @@
           </div>
         </div>
         <div class="col-sm-4">
-          <div class="c-card-dark p-4">
-            <div class="small fw-semibold mb-1" style="color: var(--c-lilac);">Flagged Phishing</div>
-            <div class="h2 fw-bold text-white mb-0">{{ historyService.phishingCount() }}</div>
+          <div class="c-summary c-summary-unsafe p-4">
+            <div class="small fw-semibold mb-1">
+              <i class="bi bi-x-octagon-fill me-1" aria-hidden="true"></i>Unsafe
+            </div>
+            <div class="h2 fw-bold mb-0">{{ historyService.phishingCount() }}</div>
           </div>
         </div>
         <div class="col-sm-4">
-          <div class="c-card-lilac p-4">
-            <div class="small fw-semibold mb-1" style="color: #27272a;">Appears Legitimate</div>
+          <div class="c-summary c-summary-safe p-4">
+            <div class="small fw-semibold mb-1">
+              <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Safe
+            </div>
             <div class="h2 fw-bold mb-0">{{ historyService.legitimateCount() }}</div>
           </div>
         </div>
@@ -65,7 +69,7 @@
           [class.is-active]="activeFilter() === 'phishing'"
           (click)="setFilter('phishing')"
         >
-          Phishing ({{ historyService.phishingCount() }})
+          Unsafe ({{ historyService.phishingCount() }})
         </button>
         <button
           type="button"
@@ -73,7 +77,7 @@
           [class.is-active]="activeFilter() === 'legitimate'"
           (click)="setFilter('legitimate')"
         >
-          Legitimate ({{ historyService.legitimateCount() }})
+          Safe ({{ historyService.legitimateCount() }})
         </button>
       </div>
 
@@ -96,9 +100,9 @@
                     @if (entry.outcome === 'not_found') {
                       <app-status-badge label="Not found" tone="warning" icon="bi-globe2" />
                     } @else if (entry.predictedLabel === 1) {
-                      <app-status-badge label="Phishing" tone="danger" icon="bi-shield-exclamation" />
+                      <app-status-badge label="Unsafe" tone="danger" icon="bi-shield-exclamation" />
                     } @else {
-                      <app-status-badge label="Legitimate" tone="success" icon="bi-shield-check" />
+                      <app-status-badge label="Safe" tone="success" icon="bi-shield-check" />
                     }
                   </td>
                   <td class="pg-mono text-break" style="max-width: 24rem;">

@@ -1,1 +1,23 @@
 /* Scan history uses Bootstrap table and cards. */
+
+/* Unsafe / Safe summary cards */
+.c-summary {
+  border-radius: var(--c-radius-lg);
+  border: 1px solid transparent;
+}
+
+.c-summary-unsafe {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.c-summary-safe {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.c-summary .h2 {
+  color: inherit;
+}
