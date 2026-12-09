@@ -1,29 +1,88 @@
-<footer class="c-footer border-top py-4 bg-white">
+<footer class="c-footer">
   <div class="container">
-    <div class="row gy-3 align-items-center">
-      <div class="col-lg-7">
-        <div class="d-flex align-items-center gap-2 mb-1">
-          <span class="c-footer-mark d-inline-flex align-items-center justify-content-center">
-            <i class="bi bi-shield-check"></i>
-          </span>
-          <span class="fw-bold text-dark">PhishGuard</span>
-          <span class="text-muted">&bull;</span>
-          <span class="small text-secondary">
-            AI Phishing Website Identification &amp; Alert System
-          </span>
-        </div>
-        <p class="mb-0 small text-secondary" style="max-width: 42rem;">
-          URL-only classification via logistic regression trained with manual batch gradient
-          descent in NumPy. Results are advisory predictions and complement browser protection.
-        </p>
+    <div class="c-footer-grid">
+      <nav class="c-footer-col" aria-labelledby="ft-product">
+        <h2 id="ft-product" class="c-footer-head">Product</h2>
+        <ul>
+          @for (link of product; track link.label) {
+            <li><a [routerLink]="link.route" class="c-footer-link">{{ link.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="c-footer-col" aria-labelledby="ft-cases">
+        <h2 id="ft-cases" class="c-footer-head">Use cases</h2>
+        <ul>
+          @for (link of useCases; track link.label) {
+            <li>
+              <a
+                routerLink="/"
+                [queryParams]="{ case: link.useCase }"
+                fragment="use-cases"
+                class="c-footer-link"
+              >{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="c-footer-col" aria-labelledby="ft-resources">
+        <h2 id="ft-resources" class="c-footer-head">Resources</h2>
+        <ul>
+          @for (link of resources; track link.label) {
+            <li>
+              <a [href]="link.href" class="c-footer-link" target="_blank" rel="noopener noreferrer">
+                {{ link.label }}<i class="bi bi-arrow-up-right c-footer-ext" aria-hidden="true"></i>
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="c-footer-col">
+        <h2 class="c-footer-head">Privacy</h2>
+        <ul>
+          @for (item of privacy; track item) {
+            <li class="c-footer-note"><i class="bi bi-check2" aria-hidden="true"></i>{{ item }}</li>
+          }
+        </ul>
+
+        <h2 class="c-footer-head c-footer-head--spaced">Follow the project</h2>
+        <a
+          [href]="repoUrl"
+          class="c-footer-social"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="PhishGuard on GitHub (opens in a new tab)"
+          title="GitHub"
+        >
+          <i class="bi bi-github" aria-hidden="true"></i>
+        </a>
       </div>
-      <div class="col-lg-5 text-lg-end">
-        <div class="d-inline-flex flex-wrap gap-3 small text-nowrap">
-          <a routerLink="/" class="c-footer-link">URL Scanner</a>
-          <a routerLink="/analytics" class="c-footer-link">Evaluation</a>
-          <a routerLink="/how-it-works" class="c-footer-link">Methodology</a>
-          <a routerLink="/history" class="c-footer-link">Scan History</a>
-        </div>
+    </div>
+
+    <div class="c-footer-bottom">
+      <div>
+        <p class="c-footer-stats-label">Model at a glance</p>
+        <ul class="c-footer-stats">
+          @for (s of stats; track s.label) {
+            <li class="c-footer-stat">
+              <strong>{{ s.value }}</strong>
+              <span>{{ s.label }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="c-footer-brand-block">
+        <a routerLink="/" class="c-footer-brand" aria-label="PhishGuard home">
+          <span class="c-footer-mark"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+          PhishGuard
+        </a>
+        <p class="c-footer-legal">
+          &copy; {{ year }} PhishGuard. Advisory predictions only, not a guarantee of safety.
+        </p>
       </div>
     </div>
   </div>
