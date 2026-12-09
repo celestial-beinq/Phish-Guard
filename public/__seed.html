@@ -1,0 +1,13 @@
+<script>
+const g=(country,countryCode,lat,lon)=>({country,countryCode,city:null,lat,lon});
+localStorage.setItem('phishguard_scan_history_v1', JSON.stringify([
+ {id:'a',url:'http://secure-login-paypa1.com/verify',normalizedUrl:'http://secure-login-paypa1.com/verify',predictedClass:'Phishing',predictedLabel:1,probability:.93,message:'',checkedAt:'',features:[],host:'secure-login-paypa1.com',ip:'185.234.72.19',geo:g('Russia','RU',55.75,37.62)},
+ {id:'b',url:'https://example.com',normalizedUrl:'https://example.com',predictedClass:'Legitimate',predictedLabel:0,probability:.08,message:'',checkedAt:'',features:[],host:'example.com',ip:'172.66.147.243',geo:g('United States','US',40.73,-74.17)},
+ {id:'c',url:'http://192.168.4.21/login',normalizedUrl:'http://192.168.4.21/login',predictedClass:'Phishing',predictedLabel:1,probability:.81,message:'',checkedAt:'',features:[],host:'192.168.4.21',ip:'192.168.4.21',geo:null},
+ {id:'d',url:'https://github.com',normalizedUrl:'https://github.com',predictedClass:'Legitimate',predictedLabel:0,probability:.04,message:'',checkedAt:'',features:[],host:'github.com',ip:'140.82.121.3',geo:g('Germany','DE',50.11,8.68)},
+ {id:'e',url:'http://bank-verify.top',normalizedUrl:'http://bank-verify.top',predictedClass:'Phishing',predictedLabel:1,probability:.88,message:'',checkedAt:'',features:[],host:'bank-verify.top',ip:'45.77.12.9',geo:g('Singapore','SG',1.29,103.85)},
+ {id:'f',url:'https://google.com',normalizedUrl:'https://google.com',predictedClass:'Legitimate',predictedLabel:0,probability:.02,message:'',checkedAt:'',features:[],host:'google.com',ip:'142.250.200.14',geo:g('United States','US',37.4,-122.07)},
+ {id:'h',url:'https://brazil-pay.net',normalizedUrl:'https://brazil-pay.net',predictedClass:'Phishing',predictedLabel:1,probability:.7,message:'',checkedAt:'',features:[],host:'brazil-pay.net',ip:'177.71.1.2',geo:g('Brazil','BR',-23.5,-46.6)}
+]));
+location.href='/';
+</script>
