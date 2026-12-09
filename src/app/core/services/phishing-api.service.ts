@@ -7,7 +7,7 @@ import {
   ModelMetricsResponse,
   ModelParametersResponse,
 } from '../models/model-metrics.model';
-import { PredictRequest, PredictResponse } from '../models/prediction.model';
+import { PredictRequest, ScanResponse } from '../models/prediction.model';
 
 /**
  * Tier 1 HTTP client service communicating with the Tier 2 Flask REST API (Section 3.5).
@@ -17,9 +17,10 @@ export class PhishingApiService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiBaseUrl;
 
-  predictUrl(url: string): Observable<PredictResponse> {
+  /** Checks the site exists, then classifies it (or returns a not_found outcome). */
+  predictUrl(url: string): Observable<ScanResponse> {
     const payload: PredictRequest = { url };
-    return this.http.post<PredictResponse>(`${this.baseUrl}/predict`, payload);
+    return this.http.post<ScanResponse>(`${this.baseUrl}/predict`, payload);
   }
 
   getHealth(): Observable<HealthResponse> {

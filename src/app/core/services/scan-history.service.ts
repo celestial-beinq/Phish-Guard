@@ -1,6 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
-import { PredictResponse } from '../models/prediction.model';
+import { ScanResponse } from '../models/prediction.model';
 import { ScanHistoryEntry } from '../models/scan-history.model';
 
 const STORAGE_KEY = 'phishguard_scan_history_v1';
@@ -19,25 +19,45 @@ export class ScanHistoryService {
   readonly phishingCount = computed(
     () => this.entriesSignal().filter((item) => item.predictedLabel === 1).length,
   );
+  readonly notFoundCount = computed(
+    () => this.entriesSignal().filter((item) => item.outcome === 'not_found').length,
+  );
   readonly legitimateCount = computed(
     () => this.entriesSignal().filter((item) => item.predictedLabel === 0).length,
   );
 
-  recordPrediction(result: PredictResponse): void {
-    const entry: ScanHistoryEntry = {
+  recordPrediction(result: ScanResponse): void {
+    const base = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       url: result.url,
       normalizedUrl: result.normalizedUrl,
-      predictedClass: result.predictedClass,
-      predictedLabel: result.predictedLabel,
-      probability: result.probability,
-      message: result.message,
       checkedAt: result.checkedAt,
-      host: result.network?.host ?? result.anatomy?.host,
+      host: result.network?.host,
       ip: result.network?.ip ?? null,
       geo: result.network?.geo ?? null,
-      features: result.features,
     };
+
+    const entry: ScanHistoryEntry =
+      result.outcome === 'not_found'
+        ? {
+            ...base,
+            outcome: 'not_found',
+            predictedClass: 'Not Found',
+            predictedLabel: null,
+            probability: null,
+            message: result.message,
+            features: [],
+          }
+        : {
+            ...base,
+            outcome: 'classified',
+            host: result.network?.host ?? result.anatomy?.host,
+            predictedClass: result.predictedClass,
+            predictedLabel: result.predictedLabel,
+            probability: result.probability,
+            message: result.message,
+            features: result.features,
+          };
 
     const next = [entry, ...this.entriesSignal()].slice(0, MAX_ENTRIES);
     this.entriesSignal.set(next);

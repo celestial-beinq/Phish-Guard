@@ -93,7 +93,9 @@
               @for (entry of filteredEntries(); track entry.id) {
                 <tr>
                   <td>
-                    @if (entry.predictedLabel === 1) {
+                    @if (entry.outcome === 'not_found') {
+                      <app-status-badge label="Not found" tone="warning" icon="bi-globe2" />
+                    } @else if (entry.predictedLabel === 1) {
                       <app-status-badge label="Phishing" tone="danger" icon="bi-shield-exclamation" />
                     } @else {
                       <app-status-badge label="Legitimate" tone="success" icon="bi-shield-check" />
@@ -103,7 +105,11 @@
                     {{ entry.normalizedUrl }}
                   </td>
                   <td class="text-end pg-mono fw-semibold">
-                    {{ entry.probability | percentFormat: 2 }}
+                    @if (entry.probability !== null) {
+                      {{ entry.probability | percentFormat: 2 }}
+                    } @else {
+                      <span class="text-secondary fw-normal">&mdash;</span>
+                    }
                   </td>
                   <td class="text-secondary">{{ entry.checkedAt | date: 'medium' }}</td>
                   <td class="text-end">

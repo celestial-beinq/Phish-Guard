@@ -4,9 +4,11 @@ export interface ScanHistoryEntry {
   id: string;
   url: string;
   normalizedUrl: string;
-  predictedClass: PredictionClass;
-  predictedLabel: 0 | 1;
-  probability: number;
+  /** 'not_found' entries have no verdict (label and probability are null). */
+  outcome?: 'classified' | 'not_found';
+  predictedClass: PredictionClass | 'Not Found';
+  predictedLabel: 0 | 1 | null;
+  probability: number | null;
   message: string;
   checkedAt: string;
   host?: string;

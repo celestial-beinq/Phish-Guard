@@ -15,11 +15,12 @@
           @for (item of items(); track item.id) {
             <li class="c-ticker-item">
               <div class="c-ticker-line">
-                <span class="c-ticker-icon" [class.is-phish]="item.phishing">
+                <span class="c-ticker-icon" [class.is-phish]="item.phishing" [class.is-missing]="item.missing">
                   <i
                     class="bi"
                     [class.bi-shield-exclamation]="item.phishing"
-                    [class.bi-shield-check]="!item.phishing"
+                    [class.bi-shield-check]="!item.phishing && !item.missing"
+                    [class.bi-globe2]="item.missing"
                     aria-hidden="true"
                   ></i>
                 </span>

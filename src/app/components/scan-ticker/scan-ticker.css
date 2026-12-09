@@ -95,6 +95,11 @@
   color: var(--c-accent);
 }
 
+.c-ticker-icon.is-missing {
+  background-color: #fff7ed;
+  color: #c2410c;
+}
+
 .c-ticker-action {
   color: var(--c-ink);
   font-weight: 500;

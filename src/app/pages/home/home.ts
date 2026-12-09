@@ -24,7 +24,7 @@ import {
   LEXICAL_FEATURE_DEFINITIONS,
   LexicalFeatureDefinition,
 } from '../../core/config/feature-definitions';
-import { PredictResponse } from '../../core/models/prediction.model';
+import { NotFoundResponse, PredictResponse } from '../../core/models/prediction.model';
 import { PhishingApiService } from '../../core/services/phishing-api.service';
 import { ScanHistoryService } from '../../core/services/scan-history.service';
 import { validateWebsiteUrl } from '../../core/utils/url-validator.util';
@@ -79,6 +79,7 @@ export class HomePageComponent implements OnInit {
   protected readonly isLoading = signal<boolean>(false);
   protected readonly apiError = signal<string | null>(null);
   protected readonly result = signal<PredictResponse | null>(null);
+  protected readonly notFound = signal<NotFoundResponse | null>(null);
 
   protected readonly featureFilter = signal<FeatureCategory>('all');
 
@@ -120,6 +121,7 @@ export class HomePageComponent implements OnInit {
   protected readonly mapNodes = computed<MapScanNode[]>(() =>
     this.history
       .entries()
+      .filter((entry) => entry.outcome !== 'not_found')
       .slice(0, 8)
       .map((entry) => ({
         id: entry.id,
@@ -215,7 +217,13 @@ export class HomePageComponent implements OnInit {
       .pipe(map(([response]) => response))
       .subscribe({
         next: (response) => {
-          this.result.set(response);
+          if (response.outcome === 'not_found') {
+            this.result.set(null);
+            this.notFound.set(response);
+          } else {
+            this.notFound.set(null);
+            this.result.set(response);
+          }
           this.history.recordPrediction(response);
           this.isLoading.set(false);
           this.scrollToResultAfterRender();
@@ -249,6 +257,16 @@ export class HomePageComponent implements OnInit {
   protected handleCleared(): void {
     this.apiError.set(null);
     this.result.set(null);
+    this.notFound.set(null);
+  }
+
+  /** Scrolls back to the hero scanner and focuses it for another attempt. */
+  protected checkAnother(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const input = document.getElementById('urlInput') as HTMLInputElement | null;
+    input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input?.focus({ preventScroll: true });
+    input?.select();
   }
 
   protected setFeatureFilter(category: FeatureCategory): void {

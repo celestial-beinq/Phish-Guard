@@ -4,7 +4,7 @@ Two steps, both bounded by short timeouts:
 
 1. DNS: the host must resolve to an IPv4 address.
 2. Live check: the server must accept a TCP connection on the URL's web port
-   (80/443). A quick retry absorbs transient resets.
+   (80/443). One retry absorbs transient resets and timeouts.
 3. Best effort: a HEAD request (headers only, the page body is never
    downloaded) reads the HTTP status for display. Its failure does not mark
    the site as missing, because the server already accepted a connection.
@@ -28,6 +28,7 @@ from app.services.host_resolver import resolve_host
 
 HTTP_TIMEOUT_SECONDS = 3.0
 CONNECT_TIMEOUT_SECONDS = 3.0
+CONNECT_ATTEMPTS = 2
 USER_AGENT = "PhishGuard-SiteCheck/1.0 (+existence check, headers only)"
 
 
@@ -104,17 +105,17 @@ def _head_status(scheme: str, host: str, ip: str, port: int | None, path: str) -
 
 
 def _accepts_connection(ip: str, port: int) -> bool:
-    """True when the server accepts a TCP connection (one retry on refused/reset)."""
-    for attempt in range(2):
+    """True when the server accepts a TCP connection.
+
+    One retry for any failure (refused, reset or timeout): a false "not found"
+    for a real site is worse than taking a few seconds longer on a dead one.
+    """
+    for _ in range(CONNECT_ATTEMPTS):
         try:
             with socket.create_connection((ip, port), CONNECT_TIMEOUT_SECONDS):
                 return True
-        except (ConnectionRefusedError, ConnectionResetError):
-            if attempt == 0:
-                continue
-            return False
-        except OSError:  # timeouts, unreachable network: don't spend another 3s
-            return False
+        except OSError:
+            continue
     return False
 
 

@@ -2,7 +2,27 @@
 
 import json
 from pathlib import Path
+
+import pytest
+
 from app import create_app
+from app.routes import predict_routes
+from app.services.site_checker import SiteCheckResult
+
+
+@pytest.fixture(autouse=True)
+def _offline_network(monkeypatch):
+    """Keep API tests offline: fake DNS/geo and a reachable site by default."""
+    monkeypatch.setattr(
+        predict_routes,
+        "resolve_host",
+        lambda host: {"host": host, "ip": "93.184.216.34", "resolved": True, "geo": None},
+    )
+    monkeypatch.setattr(
+        predict_routes,
+        "check_site",
+        lambda url, network=None: SiteCheckResult(True, "reachable", "ok", 200),
+    )
 
 
 def _write_sample_artifacts(path: Path) -> None:
@@ -69,5 +89,30 @@ def test_predict_and_validation(tmp_path: Path):
     )
     assert ok_res.status_code == 200
     body = ok_res.get_json()
+    assert body["outcome"] == "classified"
     assert body["predictedClass"] in ("Phishing", "Legitimate")
     assert len(body["features"]) == 9
+    assert body["siteCheck"]["exists"] is True
+
+
+def test_predict_stops_when_site_does_not_exist(tmp_path: Path, monkeypatch):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    app = create_app(artifacts_path=artifact_file)
+    client = app.test_client()
+
+    monkeypatch.setattr(
+        predict_routes,
+        "check_site",
+        lambda url, network=None: SiteCheckResult(
+            False, "dns_failed", "The domain 'nope.invalid' does not exist."
+        ),
+    )
+
+    res = client.post("/api/predict", json={"url": "http://nope.invalid/login"})
+    assert res.status_code == 200
+    body = res.get_json()
+    assert body["outcome"] == "not_found"
+    assert body["siteCheck"]["reason"] == "dns_failed"
+    assert "predictedClass" not in body
+    assert "features" not in body

@@ -44,7 +44,16 @@ export interface HostNetworkInfo {
   geo?: IpGeoLocation | null;
 }
 
+/** Result of the pre-classification "does this website exist?" check. */
+export interface SiteCheckInfo {
+  exists: boolean;
+  reason: 'reachable' | 'dns_failed' | 'non_public_address' | 'unreachable';
+  message: string;
+  httpStatus: number | null;
+}
+
 export interface PredictResponse {
+  outcome: 'classified';
   url: string;
   normalizedUrl: string;
   predictedClass: PredictionClass;
@@ -57,11 +66,27 @@ export interface PredictResponse {
   anatomy: ParsedUrlAnatomy;
   /** DNS lookup of the host (informational only, not a model input). */
   network?: HostNetworkInfo;
+  siteCheck?: SiteCheckInfo;
   features: LexicalFeatureItem[];
   matchedKeywords: string[];
   responseTimeMs: number;
   checkedAt: string;
 }
+
+/** Returned instead of a verdict when the website does not exist or is unreachable. */
+export interface NotFoundResponse {
+  outcome: 'not_found';
+  url: string;
+  normalizedUrl: string;
+  host: string;
+  message: string;
+  siteCheck: SiteCheckInfo;
+  network?: HostNetworkInfo;
+  responseTimeMs: number;
+  checkedAt: string;
+}
+
+export type ScanResponse = PredictResponse | NotFoundResponse;
 
 export interface ApiErrorResponse {
   error: string;

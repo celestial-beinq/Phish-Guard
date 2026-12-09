@@ -51,8 +51,10 @@
       <div class="mb-3">
         <h2 class="h5 fw-bold mb-1">Nine Lexical URL Features (Table 2.1)</h2>
         <p class="small text-secondary mb-0">
-          All features are computed purely from the characters of the URL without opening the
-          target page or querying external WHOIS/DNS services.
+          All nine features are computed purely from the characters of the URL. Before
+          classifying, PhishGuard separately confirms the website exists (a DNS lookup and a
+          headers-only connection check, never downloading page content); nothing from that check
+          feeds the model.
         </p>
       </div>
 

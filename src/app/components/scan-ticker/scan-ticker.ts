@@ -5,6 +5,7 @@ import { ScanHistoryService } from '../../core/services/scan-history.service';
 interface TickerItem {
   id: string;
   phishing: boolean;
+  missing?: boolean;
   action: string;
   connector: string | null;
   subject: string | null;
@@ -71,6 +72,19 @@ export class ScanTickerComponent {
       .entries()
       .slice(0, MAX_ITEMS)
       .map((e) => {
+        if (e.outcome === 'not_found') {
+          return {
+            id: e.id,
+            phishing: false,
+            missing: true,
+            action: 'website not found',
+            connector: null,
+            subject: null,
+            host: e.host ?? hostOf(e.normalizedUrl),
+            when: timeAgo(e.checkedAt, now),
+            sample: false,
+          };
+        }
         const phishing = e.predictedLabel === 1;
         const country = e.geo?.country ?? null;
         return {
@@ -78,7 +92,7 @@ export class ScanTickerComponent {
           phishing,
           action: phishing ? 'phishing flagged' : 'link verified safe',
           connector: country ? 'in' : 'with',
-          subject: country ?? `${Math.round(e.probability * 100)}% risk`,
+          subject: country ?? `${Math.round((e.probability ?? 0) * 100)}% risk`,
           host: e.host ?? hostOf(e.normalizedUrl),
           when: timeAgo(e.checkedAt, now),
           sample: false,

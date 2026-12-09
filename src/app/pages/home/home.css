@@ -129,6 +129,52 @@
   margin: 2.5rem 0 3rem;
 }
 
+/* Website-not-found result */
+.c-notfound {
+  padding: 2rem;
+}
+
+.c-notfound-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  color: var(--c-muted);
+  font-size: 1.6rem;
+}
+
+.c-notfound-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.c-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
+}
+
+.c-check-list i {
+  color: var(--pg-danger);
+}
+
+.c-check-list li.is-ok i {
+  color: #16a34a;
+}
+
 /* Section headings */
 .c-section-head {
   max-width: 40rem;
