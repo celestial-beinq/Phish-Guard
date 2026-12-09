@@ -315,17 +315,27 @@
       </p>
     </div>
 
-    <div class="row g-4">
-      @for (step of workflowSteps; track step.number) {
-        <div class="col-md-6 col-lg-3">
-          <div class="c-step h-100">
-            <span class="c-step-num pg-mono">{{ step.number }}</span>
-            <h3 class="h6 fw-semibold mt-3 mb-2">{{ step.title }}</h3>
-            <p class="small text-secondary mb-0">{{ step.description }}</p>
+    <ol class="c-pipeline">
+      @for (step of workflowSteps; track step.number; let last = $last) {
+        <li class="c-pipe-step" [class.is-final]="last">
+          <div class="c-pipe-rail">
+            <span class="c-pipe-icon" aria-hidden="true"><i class="bi {{ step.icon }}"></i></span>
+            @if (!last) {
+              <span class="c-pipe-line" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
+            }
           </div>
-        </div>
+
+          <span class="c-pipe-num pg-mono">Step {{ step.number }}</span>
+          <h3 class="c-pipe-title">{{ step.title }}</h3>
+          <p class="c-pipe-desc">{{ step.description }}</p>
+
+          <div class="c-pipe-output">
+            <span class="c-pipe-output-label">Output</span>
+            <span class="pg-mono">{{ step.output }}</span>
+          </div>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </section>
 

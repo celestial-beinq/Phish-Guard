@@ -39,6 +39,8 @@ interface WorkflowStep {
   title: string;
   description: string;
   icon: string;
+  /** What this stage hands to the next one. */
+  output: string;
 }
 
 @Component({
@@ -91,31 +93,35 @@ export class HomePageComponent implements OnInit {
   protected readonly workflowSteps: readonly WorkflowStep[] = [
     {
       number: '01',
-      title: 'Validate & Parse URL',
+      title: 'Validate & parse',
       description:
         'Rejects empty or malformed input and separates scheme, subdomains, domain, TLD, path, and query string per RFC 3986.',
       icon: 'bi-link-45deg',
+      output: 'Parsed URL',
     },
     {
       number: '02',
-      title: 'Extract 9 Lexical Signals',
+      title: 'Extract 9 lexical signals',
       description:
         'Computes URL length, dots, hyphens, subdomains, IPv4 host, HTTPS, suspicious keywords, shorteners, and special characters.',
       icon: 'bi-sliders',
+      output: 'x ∈ ℝ⁹',
     },
     {
       number: '03',
-      title: 'Standardize Against Training Scale',
+      title: 'Standardize features',
       description:
         'Applies z-score standardization (x − μ) / σ using the training-set mean and standard deviation saved by Algorithm 3.3.',
       icon: 'bi-calculator',
+      output: 'x′ (z-scores)',
     },
     {
       number: '04',
-      title: 'Sigmoid Classification & Alert',
+      title: 'Classify & alert',
       description:
         'Evaluates ŷ = σ(wᵀx′ + b) against threshold τ = 0.5 to trigger a Phishing Warning or an advisory Legitimate notice.',
       icon: 'bi-shield-check',
+      output: 'Safe / Unsafe',
     },
   ];
 

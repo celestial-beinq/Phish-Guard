@@ -238,24 +238,138 @@
 }
 
 /* Steps */
-.c-step {
-  padding: 1.5rem;
-  background-color: #ffffff;
+/* How it works — connected pipeline */
+.c-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--c-border);
   border: 1px solid var(--c-border);
   border-radius: var(--c-radius-lg);
+  overflow: hidden;
 }
 
-.c-step-num {
+@media (min-width: 768px) {
+  .c-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .c-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.c-pipe-step {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background-color: #ffffff;
+}
+
+.c-pipe-rail {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.c-pipe-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 8px;
-  background-color: var(--c-accent-soft);
-  color: var(--c-accent);
-  font-size: 0.82rem;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background-color: var(--c-surface);
+  color: var(--c-ink);
+  font-size: 1.1rem;
+}
+
+.c-pipe-step.is-final .c-pipe-icon {
+  border-color: var(--c-accent);
+  background-color: var(--c-accent);
+  color: #ffffff;
+}
+
+/* Connector: dashed line ending in a chevron, pointing into the next step */
+.c-pipe-line {
+  display: none;
+  position: relative;
+  flex: 1;
+  height: 1px;
+  margin-left: 0.75rem;
+  margin-right: -1.5rem;
+  background-image: linear-gradient(to right, var(--c-border-strong) 50%, transparent 0);
+  background-size: 6px 1px;
+}
+
+.c-pipe-line .bi {
+  position: absolute;
+  right: -0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--c-subtle);
+}
+
+@media (min-width: 992px) {
+  .c-pipe-line {
+    display: block;
+  }
+}
+
+.c-pipe-num {
+  font-size: 0.6875rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.c-pipe-title {
+  margin: 0.375rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.c-pipe-desc {
+  flex: 1;
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+.c-pipe-output {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background-color: var(--c-surface);
+  font-size: 0.8125rem;
+  color: var(--c-ink);
+}
+
+.c-pipe-output-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-subtle);
+}
+
+.c-pipe-step.is-final .c-pipe-output {
+  background-color: var(--c-accent-soft);
+  color: var(--c-accent-hover);
 }
 
 /* Final CTA */
