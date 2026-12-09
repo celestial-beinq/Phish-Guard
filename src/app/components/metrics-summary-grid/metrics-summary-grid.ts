@@ -3,11 +3,25 @@ import { Component, computed, input } from '@angular/core';
 import { EvaluationMetrics } from '../../core/models/model-metrics.model';
 import { PercentFormatPipe } from '../../shared/pipes/percent-format.pipe';
 
-interface MetricCardItem {
+interface QualityMetric {
   label: string;
   value: number;
   formula: string;
-  highlight?: 'primary' | 'warning';
+  key?: boolean;
+}
+
+interface ErrorMetric {
+  label: string;
+  value: number;
+  formula: string;
+  caption: string;
+  risk?: boolean;
+}
+
+/** Turns a rate into "≈ 1 in N <subject>" so error rates read as real-world impact. */
+function oneIn(rate: number, subject: string): string {
+  if (!rate || rate <= 0) return `No ${subject}`;
+  return `≈ 1 in ${Math.max(1, Math.round(1 / rate))} ${subject}`;
 }
 
 @Component({
@@ -20,25 +34,32 @@ interface MetricCardItem {
 export class MetricsSummaryGridComponent {
   readonly metrics = input.required<EvaluationMetrics>();
 
-  protected readonly cards = computed<MetricCardItem[]>(() => {
+  protected readonly quality = computed<QualityMetric[]>(() => {
     const m = this.metrics();
     return [
-      { label: 'Accuracy', value: m.accuracy, formula: '(TP + TN) / Total', highlight: 'primary' },
+      { label: 'Accuracy', value: m.accuracy, formula: '(TP + TN) / Total', key: true },
+      { label: 'Recall', value: m.recall, formula: 'TP / (TP + FN)', key: true },
       { label: 'Precision', value: m.precision, formula: 'TP / (TP + FP)' },
-      {
-        label: 'Recall (Sensitivity)',
-        value: m.recall,
-        formula: 'TP / (TP + FN)',
-        highlight: 'primary',
-      },
-      { label: 'F1-Score', value: m.f1Score, formula: '2 * (P * R) / (P + R)' },
+      { label: 'F1-Score', value: m.f1Score, formula: '2PR / (P + R)' },
       { label: 'Specificity', value: m.specificity, formula: 'TN / (TN + FP)' },
-      { label: 'False Positive Rate', value: m.falsePositiveRate, formula: 'FP / (FP + TN)' },
+    ];
+  });
+
+  protected readonly errors = computed<ErrorMetric[]>(() => {
+    const m = this.metrics();
+    return [
+      {
+        label: 'False Positive Rate',
+        value: m.falsePositiveRate,
+        formula: 'FP / (FP + TN)',
+        caption: oneIn(m.falsePositiveRate, 'legitimate sites wrongly flagged'),
+      },
       {
         label: 'False Negative Rate',
         value: m.falseNegativeRate,
         formula: 'FN / (FN + TP)',
-        highlight: 'warning',
+        caption: oneIn(m.falseNegativeRate, 'phishing sites missed'),
+        risk: true,
       },
     ];
   });

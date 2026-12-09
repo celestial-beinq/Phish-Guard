@@ -1,35 +1,47 @@
-<div class="row g-3">
-  @for (card of cards(); track card.label) {
-    <div class="col-6 col-md-4 col-xl-3">
-      <div
-        class="c-card pg-metric-card p-3 h-100 d-flex flex-column justify-content-between"
-        [class.pg-metric-primary]="card.highlight === 'primary'"
-        [class.pg-metric-warning]="card.highlight === 'warning'"
-      >
-        <div>
-          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-            <span class="small text-secondary fw-semibold">{{ card.label }}</span>
-            @if (card.highlight === 'primary') {
-              <span class="c-lilac-pill pg-mini-tag">Key</span>
-            } @else if (card.highlight === 'warning') {
-              <span class="badge rounded-pill text-bg-warning pg-mini-tag">Risk</span>
-            }
-          </div>
-          <div class="h3 fw-bold mb-2">{{ card.value | percentFormat: 2 }}</div>
-        </div>
+<section class="c-card pg-metrics" aria-label="Model evaluation metrics">
+  <header class="pg-metrics-head">
+    <span class="pg-metrics-eyebrow">Detection quality</span>
+    <span class="pg-metrics-hint"><i class="bi bi-arrow-up-short" aria-hidden="true"></i>Higher is better</span>
+  </header>
 
-        <div>
-          <div class="progress pg-metric-bar mb-2">
-            <div
-              class="progress-bar"
-              [class.bg-dark]="card.highlight !== 'warning'"
-              [class.bg-warning]="card.highlight === 'warning'"
-              [style.width.%]="card.value * 100"
-            ></div>
-          </div>
-          <div class="small pg-mono text-secondary">{{ card.formula }}</div>
+  <div class="pg-metrics-grid pg-metrics-grid--quality">
+    @for (item of quality(); track item.label) {
+      <div class="pg-metric" [class.pg-metric--key]="item.key">
+        <div class="pg-metric-label">
+          {{ item.label }}
+          @if (item.key) {
+            <span class="pg-key-dot" title="Key metric" aria-label="Key metric"></span>
+          }
         </div>
+        <div class="pg-metric-value">{{ item.value | percentFormat: 2 }}</div>
+        <div class="pg-meter" aria-hidden="true">
+          <span [style.width.%]="item.value * 100"></span>
+        </div>
+        <div class="pg-metric-formula pg-mono">{{ item.formula }}</div>
       </div>
-    </div>
-  }
-</div>
+    }
+  </div>
+
+  <header class="pg-metrics-head pg-metrics-head--split">
+    <span class="pg-metrics-eyebrow">Error rates</span>
+    <span class="pg-metrics-hint"><i class="bi bi-arrow-down-short" aria-hidden="true"></i>Lower is better</span>
+  </header>
+
+  <div class="pg-metrics-grid pg-metrics-grid--errors">
+    @for (item of errors(); track item.label) {
+      <div class="pg-metric pg-metric--error" [class.pg-metric--risk]="item.risk">
+        <div class="pg-metric-label">
+          {{ item.label }}
+          @if (item.risk) {
+            <span class="pg-risk-chip"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>Risk</span>
+          }
+        </div>
+        <div class="pg-error-row">
+          <div class="pg-metric-value">{{ item.value | percentFormat: 2 }}</div>
+          <div class="pg-error-caption">{{ item.caption }}</div>
+        </div>
+        <div class="pg-metric-formula pg-mono">{{ item.formula }}</div>
+      </div>
+    }
+  </div>
+</section>
