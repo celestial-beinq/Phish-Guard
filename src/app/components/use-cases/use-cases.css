@@ -1,0 +1,247 @@
+:host {
+  display: block;
+}
+
+/* Heading */
+.c-uc-pill {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  background-color: #ffe1e8;
+  color: var(--c-accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.c-uc-title {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Tabs */
+.c-uc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.c-uc-tab {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--c-ink-soft);
+  font-family: var(--pg-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.06);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.c-uc-tab:hover {
+  color: var(--c-ink);
+  border-color: var(--c-border);
+}
+
+.c-uc-tab.is-active {
+  background-color: var(--c-accent);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(255, 26, 38, 0.55);
+}
+
+/* Card */
+.c-uc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  gap: 1.75rem;
+  padding: 0.6rem 1.25rem 0.6rem 0.6rem;
+  border: 1px solid var(--c-border);
+  border-radius: 28px;
+  background-color: #ffffff;
+}
+
+/* Scenario visual */
+.c-uc-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 34rem;
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(28rem 20rem at 20% 0%, rgba(255, 26, 38, 0.45) 0%, rgba(255, 26, 38, 0) 65%),
+    radial-gradient(22rem 16rem at 100% 100%, rgba(255, 109, 65, 0.25) 0%, rgba(255, 109, 65, 0) 70%),
+    #151313;
+}
+
+.c-uc-message {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 1rem 1.1rem;
+  border-radius: 18px 18px 18px 4px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--c-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+.c-uc-channel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.c-uc-link {
+  display: block;
+  font-size: 0.8rem;
+  color: #2563eb;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.c-uc-overlay {
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.c-uc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background-color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.c-uc-quote {
+  font-family: var(--pg-font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.c-uc-caption {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Copy side */
+.c-uc-body {
+  padding: 1.75rem 0 1.25rem;
+}
+
+.c-uc-intro {
+  max-width: 50rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+.c-uc-intro strong {
+  font-weight: 500;
+  color: var(--c-ink);
+}
+
+.c-uc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.c-uc-point {
+  position: relative;
+  min-height: 14rem;
+  padding: 1.25rem 1.25rem 3.25rem;
+  border-radius: 16px;
+  background-color: var(--c-surface);
+}
+
+.c-uc-point-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.c-uc-point-body {
+  margin: 0;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+
+.c-uc-num {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background-color: #efece7;
+  color: var(--c-muted);
+  font-size: 0.72rem;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .c-uc-card {
+    grid-template-columns: 1fr;
+    padding: 0.6rem;
+  }
+
+  .c-uc-visual {
+    min-height: 0;
+  }
+
+  .c-uc-body {
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .c-uc-tabs {
+    gap: 0.5rem;
+  }
+
+  .c-uc-tab {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .c-uc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .c-uc-point {
+    min-height: 0;
+  }
+}
