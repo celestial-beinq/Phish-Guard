@@ -28,6 +28,22 @@ export interface ParsedUrlAnatomy {
   isIpAddress: boolean;
 }
 
+export interface IpGeoLocation {
+  country: string;
+  countryCode: string;
+  city: string | null;
+  lat: number;
+  lon: number;
+}
+
+export interface HostNetworkInfo {
+  host: string;
+  ip: string | null;
+  resolved: boolean;
+  /** Country-level location of the IP (ip-api.com), null when private/unknown. */
+  geo?: IpGeoLocation | null;
+}
+
 export interface PredictResponse {
   url: string;
   normalizedUrl: string;
@@ -39,6 +55,8 @@ export interface PredictResponse {
   message: string;
   cautionNote: string;
   anatomy: ParsedUrlAnatomy;
+  /** DNS lookup of the host (informational only, not a model input). */
+  network?: HostNetworkInfo;
   features: LexicalFeatureItem[];
   matchedKeywords: string[];
   responseTimeMs: number;
