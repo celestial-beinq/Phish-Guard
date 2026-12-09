@@ -1,5 +1,13 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
@@ -48,6 +56,16 @@ export class HomePageComponent implements OnInit {
   protected readonly history = inject(ScanHistoryService);
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Phrases cycled by the hero typewriter. */
+  private readonly typedPhrases = [
+    'steals your password.',
+    'fakes your bank.',
+    'hijacks your login.',
+    'fools your team.',
+  ] as const;
+  protected readonly typedText = signal<string>(this.typedPhrases[0]);
 
   protected readonly prefillUrl = signal<string>('');
   protected readonly isLoading = signal<boolean>(false);
@@ -124,10 +142,59 @@ export class HomePageComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.startTypewriter();
     const queryUrl = this.route.snapshot.queryParamMap.get('url');
     if (queryUrl) {
       this.prefillUrl.set(queryUrl);
     }
+  }
+
+  /** Types each phrase, pauses, deletes it, then moves to the next. */
+  private startTypewriter(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const TYPE_MS = 65;
+    const DELETE_MS = 35;
+    const HOLD_MS = 1800;
+    const GAP_MS = 350;
+
+    let phrase = 0;
+    let chars = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    this.typedText.set('');
+
+    const tick = () => {
+      const target = this.typedPhrases[phrase];
+      let delay: number;
+
+      if (!deleting) {
+        chars++;
+        this.typedText.set(target.slice(0, chars));
+        if (chars === target.length) {
+          deleting = true;
+          delay = HOLD_MS;
+        } else {
+          delay = TYPE_MS;
+        }
+      } else {
+        chars--;
+        this.typedText.set(target.slice(0, chars));
+        if (chars === 0) {
+          deleting = false;
+          phrase = (phrase + 1) % this.typedPhrases.length;
+          delay = GAP_MS;
+        } else {
+          delay = DELETE_MS;
+        }
+      }
+      timer = setTimeout(tick, delay);
+    };
+
+    timer = setTimeout(tick, 500);
+    this.destroyRef.onDestroy(() => clearTimeout(timer));
   }
 
   protected handleUrlSubmitted(url: string): void {

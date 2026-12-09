@@ -24,6 +24,42 @@
   letter-spacing: -0.04em;
 }
 
+/* Typewriter line: reserved height so the layout never jumps while typing */
+.c-typed-line {
+  display: block;
+  min-height: 1.05em;
+  white-space: nowrap;
+}
+
+.c-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background-color: var(--c-accent);
+  animation: c-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes c-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .c-typed-line {
+    min-height: 2.1em;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-caret {
+    animation: none;
+  }
+}
+
 .c-hero-copy {
   max-width: 36rem;
   font-size: 1.12rem;
