@@ -106,7 +106,7 @@
                 the spelling, or try again later if the site may be temporarily down.
               </p>
 
-              <button type="button" class="c-btn-dark" (click)="checkAnother()">
+              <button type="button" class="c-btn-dark" (click)="scrollToScanner()">
                 Check another URL
               </button>
             </div>
@@ -234,6 +234,13 @@
   </div>
 </section>
 
+<!-- Check links from anywhere -->
+<section class="c-section pt-0">
+  <div class="container">
+    <app-check-anywhere (scanRequested)="scrollToScanner()" />
+  </div>
+</section>
+
 <!-- Use cases -->
 <section class="c-section c-section-muted">
   <app-use-cases />
@@ -345,38 +352,12 @@
     <div class="c-cta text-center">
       <h2 class="c-h2 text-white mb-3">Test any suspicious link</h2>
       <p class="c-cta-copy mx-auto mb-4">
-        Paste an unfamiliar address to run a live check against the trained model.
+        Got a link you're not sure about? Check it in seconds before you click.
       </p>
 
-      <form (ngSubmit)="submitBottomScan()" class="mx-auto" style="max-width: 34rem;" novalidate>
-        <label for="bottomUrlInput" class="visually-hidden">Website address (URL)</label>
-        <div class="c-pill-input-bar d-flex align-items-center gap-2">
-          <div class="c-input-field d-flex align-items-center flex-grow-1 gap-2 min-w-0">
-            <i class="bi bi-link-45deg text-secondary fs-5 flex-shrink-0"></i>
-            <input
-              id="bottomUrlInput"
-              type="url"
-              name="bottomUrlInput"
-              class="form-control border-0 bg-transparent pg-mono small shadow-none px-1"
-              placeholder="https://example.com"
-              [ngModel]="bottomUrl()"
-              (ngModelChange)="bottomUrl.set($event)"
-              autocomplete="off"
-            />
-          </div>
-          <button type="submit" class="c-btn-dark flex-shrink-0" [disabled]="isLoading()">
-            @if (isLoading()) {
-              <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-              <span>Scanning...</span>
-            } @else {
-              <span>Scan URL</span>
-            }
-          </button>
-        </div>
-        @if (bottomError()) {
-          <div class="small fw-semibold mt-2" style="color: #fecaca;">{{ bottomError() }}</div>
-        }
-      </form>
+      <button type="button" class="c-cta-btn" (click)="scrollToScanner()">
+        Scan a link now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </button>
 
       <div class="c-cta-note small mt-3">
         <i class="bi bi-lock-fill me-1"></i>Page content is never downloaded &mdash; only a quick headers check

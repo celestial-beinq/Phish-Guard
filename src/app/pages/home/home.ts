@@ -17,6 +17,7 @@ import { ClassificationAlertComponent } from '../../components/classification-al
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
 import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
 import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
+import { CheckAnywhereComponent } from '../../components/check-anywhere/check-anywhere';
 import { UseCasesComponent } from '../../components/use-cases/use-cases';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
@@ -28,7 +29,6 @@ import {
 import { NotFoundResponse, PredictResponse } from '../../core/models/prediction.model';
 import { PhishingApiService } from '../../core/services/phishing-api.service';
 import { ScanHistoryService } from '../../core/services/scan-history.service';
-import { validateWebsiteUrl } from '../../core/utils/url-validator.util';
 
 const MIN_LOADING_MS = 500;
 
@@ -47,6 +47,7 @@ interface WorkflowStep {
   selector: 'app-home-page',
   standalone: true,
   imports: [
+    CheckAnywhereComponent,
     CommonModule,
     FormsModule,
     RouterLink,
@@ -87,8 +88,6 @@ export class HomePageComponent implements OnInit {
 
   protected readonly featureFilter = signal<FeatureCategory>('all');
 
-  protected readonly bottomUrl = signal<string>('');
-  protected readonly bottomError = signal<string | null>(null);
 
   protected readonly workflowSteps: readonly WorkflowStep[] = [
     {
@@ -215,10 +214,9 @@ export class HomePageComponent implements OnInit {
     this.destroyRef.onDestroy(() => clearTimeout(timer));
   }
 
-  protected handleUrlSubmitted(url: string, source: 'hero' | 'bottom' = 'hero'): void {
+  protected handleUrlSubmitted(url: string): void {
     this.isLoading.set(true);
     this.apiError.set(null);
-    this.bottomError.set(null);
 
     // Keep the loading state visible briefly even when the API answers instantly.
     forkJoin([this.api.predictUrl(url), timer(MIN_LOADING_MS)])
@@ -237,11 +235,7 @@ export class HomePageComponent implements OnInit {
           this.scrollToResultAfterRender();
         },
         error: (err: Error) => {
-          if (source === 'bottom') {
-            this.bottomError.set(err.message);
-          } else {
-            this.apiError.set(err.message);
-          }
+          this.apiError.set(err.message);
           this.isLoading.set(false);
         },
       });
@@ -268,8 +262,8 @@ export class HomePageComponent implements OnInit {
     this.notFound.set(null);
   }
 
-  /** Scrolls back to the hero scanner and focuses it for another attempt. */
-  protected checkAnother(): void {
+  /** Scrolls to the hero scanner and focuses it (used by the CTA and the not-found card). */
+  protected scrollToScanner(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     const input = document.getElementById('urlInput') as HTMLInputElement | null;
     input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -289,15 +283,4 @@ export class HomePageComponent implements OnInit {
     }
   }
 
-  protected submitBottomScan(): void {
-    const check = validateWebsiteUrl(this.bottomUrl());
-    if (!check.valid) {
-      this.bottomError.set(check.errorMessage ?? 'Please enter a valid URL.');
-      return;
-    }
-    this.bottomError.set(null);
-    const cleaned = this.bottomUrl().trim();
-    this.prefillUrl.set(cleaned);
-    this.handleUrlSubmitted(cleaned, 'bottom');
-  }
 }

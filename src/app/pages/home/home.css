@@ -377,17 +377,53 @@
   padding: 4rem 1.5rem;
   border-radius: 24px;
   background:
-    radial-gradient(40rem 18rem at 50% 0%, rgba(255, 26, 38, 0.38) 0%, rgba(17, 17, 17, 0) 70%),
-    var(--c-ink);
+    radial-gradient(36rem 18rem at 85% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(135deg, #ff6d41 0%, #ff4b42 45%, #ef1515 100%);
+}
+
+.c-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border: 0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--c-ink);
+  font-family: var(--pg-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgba(120, 0, 0, 0.55);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.c-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(120, 0, 0, 0.6);
+}
+
+.c-cta-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.c-cta-btn i {
+  transition: transform 0.15s ease;
+}
+
+.c-cta-btn:hover i {
+  transform: translateX(3px);
 }
 
 .c-cta-copy {
   max-width: 30rem;
-  color: #c9c9cc;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .c-cta-note {
-  color: #8f9196;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* Network map */
