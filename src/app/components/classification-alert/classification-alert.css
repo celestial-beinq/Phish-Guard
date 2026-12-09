@@ -57,3 +57,54 @@
   background-color: var(--pg-success-soft);
   color: #064e3b;
 }
+
+/* Safe / Unsafe verdict bar */
+.c-verdict-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  color: #ffffff;
+}
+
+.c-verdict-bar.is-safe {
+  background-color: #15803d;
+}
+
+.c-verdict-bar.is-unsafe {
+  background-color: #dc2626;
+}
+
+.c-verdict-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  font-size: 1.6rem;
+}
+
+.c-verdict-word {
+  font-family: var(--pg-font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.c-verdict-advice {
+  font-size: 0.98rem;
+  opacity: 0.95;
+}
+
+@media (max-width: 575.98px) {
+  .c-verdict-word {
+    font-size: 1.5rem;
+  }
+}

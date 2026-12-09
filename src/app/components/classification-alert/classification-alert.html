@@ -3,6 +3,29 @@
   [class.pg-verdict-danger]="isPhishing()"
   [class.pg-verdict-success]="!isPhishing()"
 >
+  <!-- Plain-language verdict -->
+  <div
+    class="c-verdict-bar"
+    [class.is-unsafe]="isPhishing()"
+    [class.is-safe]="!isPhishing()"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="c-verdict-icon" aria-hidden="true">
+      <i class="bi" [class.bi-x-octagon-fill]="isPhishing()" [class.bi-check-circle-fill]="!isPhishing()"></i>
+    </span>
+    <div class="min-w-0">
+      <div class="c-verdict-word">{{ isPhishing() ? 'Unsafe' : 'Safe' }}</div>
+      <div class="c-verdict-advice">
+        @if (isPhishing()) {
+          Do not open this link or enter any details.
+        } @else {
+          Okay to visit. Still double-check before entering passwords or payment details.
+        }
+      </div>
+    </div>
+  </div>
+
   <div class="row g-4 align-items-center">
     <div class="col-lg-8">
       <div class="d-flex align-items-start gap-3">
@@ -22,13 +45,13 @@
           <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
             @if (isPhishing()) {
               <app-status-badge
-                label="Phishing Warning"
+                label="Unsafe"
                 tone="danger"
                 icon="bi-shield-exclamation"
               />
             } @else {
               <app-status-badge
-                label="Appears Legitimate"
+                label="Safe"
                 tone="success"
                 icon="bi-shield-check"
               />
