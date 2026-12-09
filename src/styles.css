@@ -1,29 +1,32 @@
 /*
- * PhishGuard design system — clean SaaS style (white canvas, near-black ink,
- * a single indigo accent, thin borders, generous whitespace).
+ * PhishGuard design system — clean SaaS style modelled on prospeo.io
+ * (white/warm-off-white canvas, #111 ink, a single red brand colour,
+ * General Sans headings over Inter body text, thin borders).
  * Class names are kept stable so every page/component picks up the new look.
  */
 :root {
   --pg-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pg-font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pg-font-display: 'General Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Core palette */
   --c-bg: #ffffff;
-  --c-surface: #f7f7fb;
-  --c-surface-soft: #f1f1f7;
-  --c-ink: #0d0f1c;
-  --c-ink-soft: #2a2d3e;
-  --c-muted: #5d6175;
-  --c-subtle: #9a9db0;
-  --c-border: #e8e8f0;
-  --c-border-strong: #d6d7e3;
+  --c-surface: #f8f7f4;
+  --c-surface-soft: #f4f2ee;
+  --c-ink: #111111;
+  --c-ink-soft: #2b2b2b;
+  --c-muted: #5f6267;
+  --c-subtle: #9b9ea3;
+  --c-border: #e9e8e7;
+  --c-border-strong: #d6d7da;
 
-  /* Single accent */
-  --c-accent: #4f46e5;
-  --c-accent-hover: #4338ca;
-  --c-accent-soft: #eef0ff;
-  --c-accent-border: #d9dcff;
+  /* Brand red */
+  --c-accent: #ff1a26;
+  --c-accent-hover: #ea001d;
+  --c-accent-soft: #fff2f2;
+  --c-accent-border: #ffe1e8;
+  --c-accent-gradient: linear-gradient(168deg, #ff6d41 8%, #ff565d 35%, #ff4b42 65%, #ef1515 94%);
+  --c-accent-ring: rgba(255, 26, 38, 0.14);
 
   /* Legacy aliases (older templates reference these names) */
   --c-lavender: var(--c-surface);
@@ -64,9 +67,12 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 .pg-display {
   font-family: var(--pg-font-display);
-  font-weight: 700;
+  font-weight: 600;
+  text-wrap: balance;
   letter-spacing: -0.03em;
   color: var(--c-ink);
 }
@@ -74,7 +80,7 @@ h4,
 .display-4,
 .display-5,
 .display-6 {
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.035em;
 }
 
@@ -156,7 +162,7 @@ h4,
 
 .c-card-interactive:hover {
   border-color: var(--c-border-strong);
-  box-shadow: 0 8px 24px -12px rgba(13, 15, 28, 0.12);
+  box-shadow: 0 8px 24px -12px rgba(17, 17, 17, 0.12);
 }
 
 /* Pills & badges */
@@ -206,8 +212,10 @@ h4,
   gap: 0.5rem;
   border-radius: 10px;
   background-color: var(--c-accent);
+  background-image: var(--c-accent-gradient);
   color: #ffffff;
-  border: 1px solid var(--c-accent);
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px rgba(239, 21, 21, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   font-weight: 600;
   font-size: 0.92rem;
   padding: 0.68rem 1.3rem;
@@ -216,8 +224,8 @@ h4,
 }
 
 .c-btn-dark:hover:not(:disabled) {
+  background-image: none;
   background-color: var(--c-accent-hover);
-  border-color: var(--c-accent-hover);
   color: #ffffff;
 }
 
@@ -284,13 +292,13 @@ h4,
   border: 1px solid var(--c-border-strong);
   border-radius: 12px;
   padding: 0.35rem 0.35rem 0.35rem 1rem;
-  box-shadow: 0 1px 2px rgba(13, 15, 28, 0.04);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .c-pill-input-bar:focus-within {
   border-color: var(--c-accent);
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 4px var(--c-accent-ring);
 }
 
 /* Segmented filter */
@@ -324,7 +332,7 @@ h4,
   background-color: #ffffff;
   color: var(--c-ink);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(13, 15, 28, 0.1);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.1);
 }
 
 /* Tables */
