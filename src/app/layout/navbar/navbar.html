@@ -1,101 +1,106 @@
-<header class="sticky-top c-navbar-wrap">
-  <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
-    <div class="container">
-      <a class="navbar-brand d-inline-flex align-items-center gap-2 text-decoration-none" routerLink="/" (click)="closeMobile()">
-        <span class="c-logo-mark d-inline-flex align-items-center justify-content-center">
-          <i class="bi bi-shield-check"></i>
-        </span>
+<header class="c-nav-fixed">
+  <nav class="c-nav-bar" [class.is-open]="mobileOpen()" aria-label="Primary navigation">
+    <div class="c-nav-row">
+      <a class="c-brand" routerLink="/" (click)="closeMobile()" aria-label="PhishGuard home">
+        <span class="c-logo-mark"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
         <span class="c-logo-text">PhishGuard</span>
       </a>
 
+      <ul class="c-nav-links">
+        <li>
+          <a
+            class="c-nav-link"
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMobile()"
+          >
+            URL Scanner
+          </a>
+        </li>
+        <li>
+          <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" (click)="closeMobile()">
+            Evaluation
+          </a>
+        </li>
+        <li>
+          <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" (click)="closeMobile()">
+            Methodology
+          </a>
+        </li>
+        <li>
+          <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" (click)="closeMobile()">
+            Scan History
+            @if (scanHistory.totalScans() > 0) {
+              <span class="c-history-pill">{{ scanHistory.totalScans() }}</span>
+            }
+          </a>
+        </li>
+      </ul>
+
+      <div class="c-nav-actions">
+        <button
+          type="button"
+          class="c-status-link"
+          (click)="backendStatus.refresh()"
+          title="Check Flask REST API connection"
+        >
+          <span
+            class="c-status-dot"
+            [class.is-online]="backendStatus.status() === 'online'"
+            [class.is-offline]="backendStatus.status() === 'offline'"
+          ></span>
+          @switch (backendStatus.status()) {
+            @case ('online') {
+              API Online
+            }
+            @case ('offline') {
+              API Offline
+            }
+            @default {
+              Checking...
+            }
+          }
+        </button>
+
+        <button type="button" class="c-nav-cta" (click)="goToScanner()">Get Started</button>
+      </div>
+
       <button
         type="button"
-        class="navbar-toggler border-0 shadow-none"
+        class="c-nav-toggle"
         [attr.aria-expanded]="mobileOpen()"
+        aria-controls="mobileNavPanel"
         aria-label="Toggle navigation"
         (click)="toggleMobile()"
       >
-        <i class="bi" [class.bi-list]="!mobileOpen()" [class.bi-x-lg]="mobileOpen()"></i>
+        <i class="bi" [class.bi-list]="!mobileOpen()" [class.bi-x-lg]="mobileOpen()" aria-hidden="true"></i>
       </button>
+    </div>
 
-      <div class="collapse navbar-collapse" [class.show]="mobileOpen()">
-        <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-3">
-          <li class="nav-item">
-            <a
-              class="nav-link c-nav-link"
-              routerLink="/"
-              routerLinkActive="is-active"
-              [routerLinkActiveOptions]="{ exact: true }"
-              (click)="closeMobile()"
-            >
-              URL Scanner
-            </a>
-          </li>
-          <li class="nav-item">
-            <a
-              class="nav-link c-nav-link"
-              routerLink="/analytics"
-              routerLinkActive="is-active"
-              (click)="closeMobile()"
-            >
-              Evaluation
-            </a>
-          </li>
-          <li class="nav-item">
-            <a
-              class="nav-link c-nav-link"
-              routerLink="/how-it-works"
-              routerLinkActive="is-active"
-              (click)="closeMobile()"
-            >
-              Methodology
-            </a>
-          </li>
-          <li class="nav-item">
-            <a
-              class="nav-link c-nav-link d-inline-flex align-items-center gap-1"
-              routerLink="/history"
-              routerLinkActive="is-active"
-              (click)="closeMobile()"
-            >
-              <span>Scan History</span>
-              @if (scanHistory.totalScans() > 0) {
-                <span class="c-history-pill">{{ scanHistory.totalScans() }}</span>
-              }
-            </a>
-          </li>
-        </ul>
-
-        <div class="d-flex align-items-center gap-3 pt-2 pt-lg-0">
-          <button
-            type="button"
-            class="btn btn-link c-status-link text-decoration-none p-0 d-inline-flex align-items-center gap-2"
-            (click)="backendStatus.refresh()"
-            title="Check Flask REST API connection"
-          >
+    @if (mobileOpen()) {
+      <div id="mobileNavPanel" class="c-nav-panel">
+        <a class="c-nav-link" routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobile()">URL Scanner</a>
+        <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" (click)="closeMobile()">Evaluation</a>
+        <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" (click)="closeMobile()">Methodology</a>
+        <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" (click)="closeMobile()">
+          Scan History
+          @if (scanHistory.totalScans() > 0) {
+            <span class="c-history-pill">{{ scanHistory.totalScans() }}</span>
+          }
+        </a>
+        <div class="c-nav-panel-foot">
+          <button type="button" class="c-status-link" (click)="backendStatus.refresh()">
             <span
               class="c-status-dot"
               [class.is-online]="backendStatus.status() === 'online'"
               [class.is-offline]="backendStatus.status() === 'offline'"
             ></span>
-            @switch (backendStatus.status()) {
-              @case ('online') {
-                <span>API Online</span>
-              }
-              @case ('offline') {
-                <span>API Offline</span>
-              }
-              @default {
-                <span>Checking...</span>
-              }
-            }
+            {{ backendStatus.status() === 'online' ? 'API Online' : backendStatus.status() === 'offline' ? 'API Offline' : 'Checking...' }}
           </button>
-
-          <button type="button" class="c-btn-dark c-nav-cta" (click)="goToScanner()">
-            Scan a URL
-          </button>
+          <button type="button" class="c-nav-cta" (click)="goToScanner()">Get Started</button>
         </div>
       </div>
-    </div>
+    }
   </nav>
 </header>
