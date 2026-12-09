@@ -100,37 +100,44 @@
     </div>
   </div>
 
-  <div class="mt-4">
-    @if (isPhishing()) {
-      <div class="alert alert-danger border-0 pg-banner-danger mb-3" role="alert">
-        <div class="fw-bold mb-1">
-          <i class="bi bi-exclamation-octagon-fill me-2"></i>Security Alert (FR6)
-        </div>
-        <p class="mb-0">{{ result().message }}</p>
-      </div>
-    } @else {
-      <div class="alert alert-success border-0 pg-banner-success mb-3" role="status">
-        <div class="fw-bold mb-1">
-          <i class="bi bi-check-circle-fill me-2"></i>Assessment Notice
-        </div>
-        <p class="mb-0">{{ result().message }}</p>
-      </div>
-    }
+  <div class="pg-notice-wrap">
+    <div
+      class="pg-notice"
+      [class.is-danger]="isPhishing()"
+      [class.is-safe]="!isPhishing()"
+      [attr.role]="isPhishing() ? 'alert' : 'status'"
+    >
+      <span class="pg-notice-icon" aria-hidden="true">
+        <i
+          class="bi"
+          [class.bi-exclamation-triangle-fill]="isPhishing()"
+          [class.bi-shield-check]="!isPhishing()"
+        ></i>
+      </span>
 
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-body-secondary">
-      <div class="d-flex align-items-center gap-1">
-        <i class="bi bi-info-circle-fill text-primary"></i>
-        <span>{{ result().cautionNote }}</span>
-      </div>
-
-      @if (result().matchedKeywords.length > 0) {
-        <div class="d-flex flex-wrap align-items-center gap-1">
-          <span class="fw-semibold text-body me-1">Suspicious terms found:</span>
-          @for (word of result().matchedKeywords; track word) {
-            <span class="badge text-bg-warning pg-mono">{{ word }}</span>
+      <div class="pg-notice-body">
+        <div class="pg-notice-head">
+          <span class="pg-notice-title">{{ isPhishing() ? 'Security alert' : 'Assessment' }}</span>
+          @if (isPhishing()) {
+            <span class="pg-notice-ref pg-mono">FR6</span>
           }
         </div>
-      }
+        <p class="pg-notice-text">{{ result().message }}</p>
+
+        @if (result().matchedKeywords.length > 0) {
+          <div class="pg-notice-terms">
+            <span class="pg-notice-terms-label">Suspicious terms</span>
+            @for (word of result().matchedKeywords; track word) {
+              <span class="pg-term pg-mono">{{ word }}</span>
+            }
+          </div>
+        }
+      </div>
     </div>
+
+    <p class="pg-disclaimer">
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      <span>{{ result().cautionNote }}</span>
+    </p>
   </div>
 </div>
