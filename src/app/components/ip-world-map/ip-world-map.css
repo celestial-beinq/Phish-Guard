@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.c-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.c-map-grid line {
+  stroke: rgba(255, 26, 38, 0.07);
+  stroke-width: 1;
+}
+
+.c-map-land {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.2);
+  stroke-linecap: round;
+}
+
+/* Arcs */
+.c-arc path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.c-arc-base {
+  stroke: rgba(17, 17, 17, 0.45);
+  stroke-width: 1.6;
+}
+
+.c-arc-flow {
+  stroke: var(--c-ink, #111111);
+  stroke-width: 2.6;
+  stroke-dasharray: 10 600;
+  animation: c-arc-flow 2.6s linear infinite;
+}
+
+.c-arc.is-phish .c-arc-base {
+  stroke: rgba(255, 26, 38, 0.7);
+  stroke-width: 2;
+}
+
+.c-arc.is-phish .c-arc-flow {
+  stroke: var(--c-accent, #ff1a26);
+}
+
+@keyframes c-arc-flow {
+  from {
+    stroke-dashoffset: 610;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Markers */
+.c-pin-dot {
+  fill: var(--c-ink, #111111);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.c-pin.is-phish .c-pin-dot,
+.c-origin-dot {
+  fill: var(--c-accent, #ff1a26);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.c-pin-pulse {
+  fill: rgba(17, 17, 17, 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: c-pin-pulse 2.2s ease-out infinite;
+}
+
+.c-pin.is-phish .c-pin-pulse,
+.c-origin .c-pin-pulse {
+  fill: rgba(255, 26, 38, 0.22);
+}
+
+@keyframes c-pin-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Labels */
+.c-pin-label {
+  paint-order: stroke;
+  stroke: #f8f7f4;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.c-pin-title {
+  font-family: var(--pg-font-display, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--c-ink, #111111);
+}
+
+.c-pin-detail {
+  font-family: var(--pg-font-mono, monospace);
+  font-size: 12px;
+  fill: var(--c-muted, #5f6267);
+}
+
+.c-pin.is-phish .c-pin-detail {
+  fill: var(--c-accent-hover, #ea001d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-arc-flow,
+  .c-pin-pulse {
+    animation: none;
+  }
+
+  .c-arc-flow {
+    display: none;
+  }
+
+  .c-pin-pulse {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,48 @@
+<svg
+  class="c-map"
+  [attr.viewBox]="'0 0 ' + width + ' ' + height"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  [attr.aria-label]="ariaLabel()"
+>
+  <!-- Graticule -->
+  <g class="c-map-grid">
+    @for (l of gridLines; track $index) {
+      <line [attr.x1]="l.x1" [attr.y1]="l.y1" [attr.x2]="l.x2" [attr.y2]="l.y2" />
+    }
+  </g>
+
+  <!-- Land dots -->
+  <path class="c-map-land" [attr.d]="landPath" [attr.stroke-width]="dotSize" />
+
+  <!-- Arcs -->
+  @for (arc of arcs(); track arc.id) {
+    <g class="c-arc" [class.is-phish]="arc.phishing">
+      <path class="c-arc-base" [attr.d]="arc.d" />
+      <path class="c-arc-flow" pathLength="600" [attr.d]="arc.d" [style.animation-delay]="arc.delay" />
+    </g>
+  }
+
+  <!-- Destination markers -->
+  @for (ep of endpoints(); track ep.key) {
+    <g class="c-pin" [class.is-phish]="ep.phishing">
+      <circle class="c-pin-pulse" [attr.cx]="ep.x" [attr.cy]="ep.y" r="9" />
+      <circle class="c-pin-dot" [attr.cx]="ep.x" [attr.cy]="ep.y" r="4.5" />
+      <text class="c-pin-label" [attr.x]="ep.labelX" [attr.y]="ep.labelY" [attr.text-anchor]="ep.anchor">
+        <tspan class="c-pin-title">{{ ep.title }}</tspan>
+        <tspan class="c-pin-detail" [attr.x]="ep.labelX" dy="15">{{ ep.detail }}</tspan>
+      </text>
+    </g>
+  }
+
+  <!-- Viewer origin -->
+  @if (originPoint(); as o) {
+    <g class="c-origin">
+      <circle class="c-pin-pulse" [attr.cx]="o.x" [attr.cy]="o.y" r="11" />
+      <circle class="c-origin-dot" [attr.cx]="o.x" [attr.cy]="o.y" r="5.5" />
+      <text class="c-pin-label" [attr.x]="o.x" [attr.y]="o.y + 24" text-anchor="middle">
+        <tspan class="c-pin-title">You &middot; {{ origin?.country }}</tspan>
+      </text>
+    </g>
+  }
+</svg>
