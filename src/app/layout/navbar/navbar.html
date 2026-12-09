@@ -11,7 +11,7 @@
           <a
             class="c-nav-link"
             routerLink="/"
-            routerLinkActive="is-active"
+            routerLinkActive="is-active" ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: true }"
             (click)="closeMobile()"
           >
@@ -19,17 +19,17 @@
           </a>
         </li>
         <li>
-          <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" (click)="closeMobile()">
+          <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
             Evaluation
           </a>
         </li>
         <li>
-          <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" (click)="closeMobile()">
+          <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
             Methodology
           </a>
         </li>
         <li>
-          <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" (click)="closeMobile()">
+          <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
             Scan History
             @if (scanHistory.totalScans() > 0) {
               <span class="c-history-pill">{{ scanHistory.totalScans() }}</span>
@@ -80,10 +80,10 @@
 
     @if (mobileOpen()) {
       <div id="mobileNavPanel" class="c-nav-panel">
-        <a class="c-nav-link" routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobile()">URL Scanner</a>
-        <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" (click)="closeMobile()">Evaluation</a>
-        <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" (click)="closeMobile()">Methodology</a>
-        <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" (click)="closeMobile()">
+        <a class="c-nav-link" routerLink="/" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobile()">URL Scanner</a>
+        <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Evaluation</a>
+        <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Methodology</a>
+        <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
           Scan History
           @if (scanHistory.totalScans() > 0) {
             <span class="c-history-pill">{{ scanHistory.totalScans() }}</span>

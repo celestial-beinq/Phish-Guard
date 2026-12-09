@@ -5,35 +5,33 @@
   left: 0;
   right: 0;
   z-index: 1030;
-  padding: 1rem 1.5rem 0;
+  padding: 1.35rem 1.5rem 0;
   pointer-events: none;
 }
 
 .c-nav-bar {
   pointer-events: auto;
-  max-width: 1360px;
+  max-width: 1010px;
   margin: 0 auto;
   background-color: #ffffff;
-  border: 1px solid rgba(17, 17, 17, 0.06);
-  border-radius: 12px;
-  box-shadow:
-    0 1px 2px rgba(17, 17, 17, 0.04),
-    0 8px 24px -12px rgba(17, 17, 17, 0.12);
+  border: 1px solid rgba(17, 17, 17, 0.04);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px -4px rgba(17, 17, 17, 0.08);
 }
 
 .c-nav-row {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  height: 4.25rem;
-  padding: 0 0.75rem 0 1.25rem;
+  gap: 1rem;
+  height: 3.75rem;
+  padding: 0 0.6rem 0 0.9rem;
 }
 
 /* Brand */
 .c-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -42,19 +40,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 8px;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 6px;
   background-color: var(--c-accent);
   color: #ffffff;
-  font-size: 1.3rem;
+  font-size: 1rem;
 }
 
 .c-logo-text {
   font-family: var(--pg-font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: var(--c-accent);
 }
@@ -63,7 +61,7 @@
 .c-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.6rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -72,11 +70,11 @@
 .c-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
   font-family: var(--pg-font-display);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--c-ink);
   text-decoration: none;
@@ -91,7 +89,8 @@
 }
 
 .c-nav-link.is-active {
-  color: var(--c-accent);
+  color: var(--c-ink);
+  font-weight: 600;
 }
 
 .c-history-pill {
@@ -108,7 +107,7 @@
 .c-nav-actions {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
   flex-shrink: 0;
 }
 
@@ -120,7 +119,7 @@
   border: 0;
   background: none;
   font-family: var(--pg-font-display);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--c-ink);
   white-space: nowrap;
@@ -150,15 +149,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 3rem;
-  padding: 0 1.4rem;
+  height: 2.5rem;
+  padding: 0 1.05rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background-color: var(--c-accent);
   color: #ffffff;
   font-family: var(--pg-font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -173,8 +172,8 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.4rem;
+  height: 2.4rem;
   margin-left: auto;
   border: 1px solid var(--c-border);
   border-radius: 8px;
@@ -205,23 +204,7 @@
   border-top: 1px solid var(--c-border);
 }
 
-@media (max-width: 1279.98px) {
-  .c-nav-link,
-  .c-status-link,
-  .c-nav-cta {
-    font-size: 1rem;
-  }
-
-  .c-nav-link {
-    padding: 0.5rem 0.7rem;
-  }
-
-  .c-nav-actions {
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 1099.98px) {
+@media (max-width: 1039.98px) {
   .c-nav-links,
   .c-nav-actions {
     display: none;
@@ -238,17 +221,7 @@
   }
 
   .c-nav-row {
-    height: 3.75rem;
-    padding: 0 0.6rem 0 0.75rem;
-  }
-
-  .c-logo-mark {
-    width: 2.2rem;
-    height: 2.2rem;
-    font-size: 1.1rem;
-  }
-
-  .c-logo-text {
-    font-size: 1.45rem;
+    height: 3.5rem;
+    padding: 0 0.5rem 0 0.75rem;
   }
 }
