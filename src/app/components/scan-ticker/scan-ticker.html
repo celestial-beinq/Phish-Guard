@@ -1,0 +1,58 @@
+<section class="c-ticker" aria-label="Recent URL checks">
+  <div class="c-ticker-viewport">
+    <div
+      class="c-ticker-track"
+      [class.is-paused]="paused()"
+      [style.animation-duration]="duration()"
+    >
+      @for (copy of [0, 1]; track copy) {
+        <ul class="c-ticker-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+          <li class="c-ticker-label">
+            <span class="c-ticker-plus" aria-hidden="true">+</span>
+            <span class="pg-mono">Recent checks on this device</span>
+          </li>
+
+          @for (item of items(); track item.id) {
+            <li class="c-ticker-item">
+              <div class="c-ticker-line">
+                <span class="c-ticker-icon" [class.is-phish]="item.phishing">
+                  <i
+                    class="bi"
+                    [class.bi-shield-exclamation]="item.phishing"
+                    [class.bi-shield-check]="!item.phishing"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+                <span class="c-ticker-action">{{ item.action }}</span>
+                @if (item.subject) {
+                  <span class="c-ticker-muted">{{ item.connector }}</span>
+                  <span class="c-ticker-action">{{ item.subject }}</span>
+                }
+              </div>
+              <div class="c-ticker-meta">
+                <span class="c-ticker-host">{{ item.host }}</span>
+                <span class="c-ticker-muted">&middot;</span>
+                @if (item.sample) {
+                  <span class="c-ticker-sample">sample</span>
+                } @else {
+                  <span class="c-ticker-muted">{{ item.when }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="c-ticker-toggle"
+    [attr.aria-pressed]="paused()"
+    [attr.aria-label]="paused() ? 'Resume scrolling' : 'Pause scrolling'"
+    [title]="paused() ? 'Resume' : 'Pause'"
+    (click)="togglePaused()"
+  >
+    <i class="bi" [class.bi-pause-fill]="!paused()" [class.bi-play-fill]="paused()" aria-hidden="true"></i>
+  </button>
+</section>
