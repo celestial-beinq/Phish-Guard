@@ -195,7 +195,7 @@
 
 .c-ip-row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1.4fr) 9rem minmax(0, 1fr) auto;
+  grid-template-columns: 0.5rem minmax(0, 1.4fr) 9rem minmax(0, 1fr) 5.5rem;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
@@ -234,6 +234,7 @@
 }
 
 .c-ip-tag {
+  justify-self: end;
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.12rem 0.5rem;
@@ -274,7 +275,7 @@
   }
 
   .c-ip-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: 0.5rem minmax(0, 1fr) auto;
     row-gap: 0.15rem;
   }
 
