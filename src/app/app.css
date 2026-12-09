@@ -4,7 +4,7 @@
 
 /* Room for the fixed navbar (1rem top gap + 4.25rem bar + breathing space). */
 .pg-main {
-  padding-top: 6.5rem;
+  padding-top: 7rem;
 }
 
 @media (max-width: 575.98px) {
