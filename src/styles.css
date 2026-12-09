@@ -105,6 +105,11 @@ h6,
   outline-offset: 2px;
 }
 
+/* Keep in-page anchors clear of the fixed navbar */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 /* Sections */
 .c-section {
   padding-top: 5rem;
