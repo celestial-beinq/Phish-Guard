@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
+import { GlobeNode, IpGlobeComponent } from '../../components/ip-globe/ip-globe';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
 import { UrlInputFormComponent } from '../../components/url-input-form/url-input-form';
@@ -37,13 +38,14 @@ interface WorkflowStep {
     ProbabilityGaugeComponent,
     UrlAnatomyViewerComponent,
     FeatureBreakdownComponent,
+    IpGlobeComponent,
   ],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class HomePageComponent implements OnInit {
   private readonly api = inject(PhishingApiService);
-  private readonly history = inject(ScanHistoryService);
+  protected readonly history = inject(ScanHistoryService);
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -53,7 +55,6 @@ export class HomePageComponent implements OnInit {
   protected readonly result = signal<PredictResponse | null>(null);
 
   protected readonly featureFilter = signal<FeatureCategory>('all');
-  protected readonly activeStepIndex = signal<number>(0);
 
   protected readonly bottomUrl = signal<string>('');
   protected readonly bottomError = signal<string | null>(null);
@@ -89,8 +90,17 @@ export class HomePageComponent implements OnInit {
     },
   ];
 
-  protected readonly activeStep = computed(
-    () => this.workflowSteps[this.activeStepIndex()] ?? this.workflowSteps[0],
+  /** Most recent scans plotted on the network globe. */
+  protected readonly globeNodes = computed<GlobeNode[]>(() =>
+    this.history
+      .entries()
+      .slice(0, 6)
+      .map((entry) => ({
+        id: entry.id,
+        host: entry.host ?? this.hostOf(entry.normalizedUrl),
+        ip: entry.ip ?? null,
+        phishing: entry.predictedLabel === 1,
+      })),
   );
 
   protected readonly filteredFeatures = computed<readonly LexicalFeatureDefinition[]>(() => {
@@ -142,8 +152,12 @@ export class HomePageComponent implements OnInit {
     this.featureFilter.set(category);
   }
 
-  protected selectStep(index: number): void {
-    this.activeStepIndex.set(index);
+  private hostOf(url: string): string {
+    try {
+      return new URL(url).hostname;
+    } catch {
+      return url;
+    }
   }
 
   protected submitBottomScan(): void {

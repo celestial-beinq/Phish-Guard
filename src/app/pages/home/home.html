@@ -1,128 +1,61 @@
-<!-- Split Carely-style White Hero -->
-<section class="bg-white py-4 py-lg-5">
-  <div class="container py-2 py-lg-3">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-6">
-        <div class="c-trust-pill mb-3">
-          <span class="c-trust-icon"><i class="bi bi-star-fill"></i></span>
-          <span>92.61% Test Accuracy on PhiUSIIL</span>
-        </div>
+<!-- Hero -->
+<section class="c-hero">
+  <div class="container text-center">
+    <div class="c-trust-pill mb-4">
+      <span class="c-trust-icon">92.61%</span>
+      <span>test accuracy on the PhiUSIIL dataset</span>
+    </div>
 
-        <h1 class="display-4 fw-bold mb-3 c-hero-title">
-          Detect Phishing Links Before You Click
-        </h1>
+    <h1 class="c-hero-title mx-auto mb-3">
+      Spot phishing links <span class="c-accent-text">before you click</span>
+    </h1>
 
-        <p class="text-secondary mb-4 c-hero-copy">
-          Check any unfamiliar website address in milliseconds using 9 lexical URL properties and a
-          logistic regression model trained by manual batch gradient descent.
-        </p>
+    <p class="c-hero-copy text-secondary mx-auto mb-4">
+      Paste any website address and get an instant verdict from 9 lexical URL signals and a
+      transparent logistic regression model.
+    </p>
 
-        <div class="mb-4">
-          <app-url-input-form
-            [isLoading]="isLoading()"
-            [apiError]="apiError()"
-            [initialUrl]="prefillUrl()"
-            (submittedUrl)="handleUrlSubmitted($event)"
-            (cleared)="handleCleared()"
-          />
-        </div>
+    <div class="c-hero-form mx-auto">
+      <app-url-input-form
+        [isLoading]="isLoading()"
+        [apiError]="apiError()"
+        [initialUrl]="prefillUrl()"
+        (submittedUrl)="handleUrlSubmitted($event)"
+        (cleared)="handleCleared()"
+      />
+    </div>
 
-        <div class="d-flex flex-wrap align-items-center gap-3 small text-secondary fw-medium">
-          <span class="d-inline-flex align-items-center gap-1">
-            <i class="bi bi-shield-check text-dark"></i>URL-Only
-          </span>
-          <span class="text-black-50">|</span>
-          <span class="d-inline-flex align-items-center gap-1">
-            <i class="bi bi-lock text-dark"></i>Zero Page Fetching
-          </span>
-          <span class="text-black-50">|</span>
-          <span class="d-inline-flex align-items-center gap-1">
-            <i class="bi bi-cpu text-dark"></i>Manual NumPy GD
-          </span>
-        </div>
+    <ul class="c-check-row list-unstyled d-flex flex-wrap justify-content-center gap-3 gap-md-4 mt-4 mb-0">
+      <li><i class="bi bi-check-circle-fill"></i>URL-only analysis</li>
+      <li><i class="bi bi-check-circle-fill"></i>No page fetching</li>
+      <li><i class="bi bi-check-circle-fill"></i>Results in milliseconds</li>
+    </ul>
+
+    <!-- Stats strip -->
+    <div class="c-stats row g-0 mx-auto mt-5">
+      <div class="col-6 col-md-3 c-stat">
+        <div class="c-stat-value">235k</div>
+        <div class="c-stat-label">URLs in dataset</div>
       </div>
-
-      <!-- Right Hero Telemetry Showcase (Carely floating cards aesthetic) -->
-      <div class="col-lg-6">
-        <div class="c-hero-stage position-relative mx-auto">
-          <!-- Floating Top-Right Pill (Image 1/6 style) -->
-          <div class="c-float-badge c-float-top d-inline-flex align-items-center gap-2 shadow-sm">
-            <span class="c-lilac-dot"><i class="bi bi-cpu-fill"></i></span>
-            <span class="fw-semibold small text-dark">GD Converged</span>
-            <span class="c-dark-check"><i class="bi bi-check"></i></span>
-          </div>
-
-          <!-- Center Dashboard Card (Image 1/7 style) -->
-          <div class="c-card p-4 c-stage-main">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <div>
-                <div class="fw-bold text-dark">PhishGuard Telemetry</div>
-                <div class="small text-secondary">Logistic regression evaluation overview</div>
-              </div>
-              <span class="badge rounded-pill text-bg-dark px-3 py-2">4,723 Epochs</span>
-            </div>
-
-            <div class="row g-3 mb-3">
-              <div class="col-6">
-                <div class="p-3 rounded-4 c-mini-stat">
-                  <div class="h3 fw-bold mb-0">95.91%</div>
-                  <div class="small text-secondary d-flex align-items-center gap-1">
-                    <span class="c-stat-dot bg-success"></span>Precision
-                  </div>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="p-3 rounded-4 c-mini-stat">
-                  <div class="h3 fw-bold mb-0">86.38%</div>
-                  <div class="small text-secondary d-flex align-items-center gap-1">
-                    <span class="c-stat-dot" style="background-color: var(--c-lilac);"></span>Recall
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Clean Mini Cost Curve Sparkline -->
-            <div class="c-spark-box p-3 rounded-4">
-              <div class="d-flex justify-content-between small text-secondary mb-2">
-                <span>Cross-Entropy Convergence</span>
-                <span class="pg-mono fw-semibold text-dark">J: 0.693 &rarr; 0.200</span>
-              </div>
-              <svg viewBox="0 0 300 72" class="w-100 d-block" aria-hidden="true">
-                <polyline
-                  fill="none"
-                  stroke="#0f766e"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  points="6,10 38,24 72,38 115,49 165,57 225,62 294,65"
-                />
-                <circle cx="6" cy="10" r="3.5" fill="#161618" />
-                <circle cx="294" cy="65" r="4" fill="#0f766e" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Floating Bottom-Left Card (Image 1/2 style) -->
-          <div class="c-float-card c-float-bottom d-flex align-items-center justify-content-between gap-3 shadow-sm">
-            <div class="d-flex align-items-center gap-2">
-              <span class="c-lilac-square"><i class="bi bi-shield-lock-fill"></i></span>
-              <div>
-                <div class="fw-bold small text-dark">Threshold &tau; = 0.50</div>
-                <div class="c-micro-sub text-secondary">9 lexical signals &bull; 235k URLs</div>
-              </div>
-            </div>
-            <a routerLink="/analytics" class="c-btn-dark c-mini-pill-btn text-decoration-none">
-              Metrics
-            </a>
-          </div>
-        </div>
+      <div class="col-6 col-md-3 c-stat">
+        <div class="c-stat-value">95.91%</div>
+        <div class="c-stat-label">Precision</div>
+      </div>
+      <div class="col-6 col-md-3 c-stat">
+        <div class="c-stat-value">86.38%</div>
+        <div class="c-stat-label">Recall</div>
+      </div>
+      <div class="col-6 col-md-3 c-stat">
+        <div class="c-stat-value">9</div>
+        <div class="c-stat-label">Lexical signals</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Live Classification Result Section (renders immediately upon scan) -->
+<!-- Live classification result -->
 @if (result(); as res) {
-  <section id="scanResultSection" class="py-4 bg-white">
+  <section id="scanResultSection" class="pb-5">
     <div class="container d-flex flex-column gap-4">
       <app-classification-alert [result]="res" />
 
@@ -144,85 +77,110 @@
   </section>
 }
 
-<!-- Soft Lavender Bento Band (Image 6 style) -->
-<section class="py-4 py-lg-5">
+<!-- Network map -->
+<section class="c-section c-section-muted">
   <div class="container">
-    <div class="c-lavender-band p-4 p-md-5">
-      <div class="text-center mx-auto mb-4 mb-lg-5" style="max-width: 38rem;">
-        <h2 class="display-6 fw-bold mb-2">Everything you need to verify suspicious links</h2>
-        <p class="text-secondary mb-0">
-          Inspect lexical URL patterns, review gradient descent weights, and track recent URL checks
-          &mdash; all in one transparent platform.
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="c-eyebrow">Network map</span>
+        <h2 class="c-h2 mb-3">Every scan, traced to its IP</h2>
+        <p class="text-secondary mb-4">
+          Each host is resolved by DNS only (the page is never loaded) and linked back to
+          PhishGuard. Red links were flagged as phishing.
+        </p>
+
+        @if (globeNodes().length > 0) {
+          <ul class="c-ip-list list-unstyled mb-0">
+            @for (node of globeNodes(); track node.id) {
+              <li class="c-ip-row">
+                <span class="c-ip-dot" [class.is-phish]="node.phishing"></span>
+                <span class="c-ip-host text-truncate">{{ node.host }}</span>
+                <span class="c-ip-addr pg-mono">{{ node.ip ?? 'unresolved' }}</span>
+                <span class="c-ip-tag" [class.is-phish]="node.phishing">
+                  {{ node.phishing ? 'Phishing' : 'Safe' }}
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="c-ip-empty">
+            <i class="bi bi-globe2"></i>
+            <span>Scan a URL above and its IP address will appear on the globe.</span>
+          </div>
+        }
+
+        <p class="c-globe-note small mt-3 mb-0">
+          Dot positions are fixed per IP for display only &mdash; they are not geolocation.
         </p>
       </div>
 
-      <div class="row g-4">
-        <div class="col-md-4">
-          <a routerLink="/how-it-works" class="c-card-lilac c-card-interactive p-4 d-flex flex-column justify-content-between h-100 text-decoration-none">
-            <div>
-              <div class="d-flex justify-content-between align-items-start mb-3">
-                <h3 class="h4 fw-bold mb-0">Lexical<br />Feature Engine</h3>
-                <i class="bi bi-arrow-up-right fs-5"></i>
-              </div>
-              <p class="small mb-4" style="color: #27272a;">
-                Computes 9 deterministic signals directly from URL characters without opening the
-                site.
-              </p>
-            </div>
-            <div class="c-bento-preview p-3 rounded-4 bg-white text-dark small pg-mono">
-              x = [54, 4, 1, 3, 0, 0, 3, 0, 2]
-            </div>
-          </a>
-        </div>
-
-        <div class="col-md-4">
-          <a routerLink="/analytics" class="c-card-dark c-card-interactive p-4 d-flex flex-column justify-content-between h-100 text-decoration-none">
-            <div>
-              <div class="d-flex justify-content-between align-items-start mb-3">
-                <h3 class="h4 fw-bold text-white mb-0">Manual<br />Gradient Descent</h3>
-                <i class="bi bi-arrow-up-right text-white fs-5"></i>
-              </div>
-              <p class="small mb-4" style="color: #d4d4d8;">
-                Hand-written NumPy batch optimization across 188,296 training URLs with full weight
-                visibility.
-              </p>
-            </div>
-            <div class="c-bento-preview p-3 rounded-4 small pg-mono" style="background: rgba(255,255,255,0.08); color: #f4f4f5;">
-              w := w &minus; &alpha;&nabla;<sub>w</sub>J &bull; 4,723 epochs
-            </div>
-          </a>
-        </div>
-
-        <div class="col-md-4">
-          <a routerLink="/history" class="c-card c-card-interactive p-4 d-flex flex-column justify-content-between h-100 text-decoration-none">
-            <div>
-              <div class="d-flex justify-content-between align-items-start mb-3">
-                <h3 class="h4 fw-bold mb-0">Instant<br />Alert System</h3>
-                <i class="bi bi-arrow-up-right fs-5 text-dark"></i>
-              </div>
-              <p class="small text-secondary mb-4">
-                Raises clear phishing warnings before credentials are entered and logs checks for
-                audit.
-              </p>
-            </div>
-            <div class="c-bento-preview p-3 rounded-4 small pg-mono" style="background: var(--c-surface); color: var(--c-ink);">
-              &sigma;(z) &ge; 0.5 &rarr; Phishing Warning
-            </div>
-          </a>
-        </div>
+      <div class="col-lg-7">
+        <app-ip-globe class="c-globe mx-auto" [nodes]="globeNodes()" />
       </div>
     </div>
   </div>
 </section>
 
-<!-- Filter Pill Bar + Lexical Features Grid (Images 2 & 5 style) -->
-<section class="py-5 bg-white">
+<!-- Value props -->
+<section class="c-section">
   <div class="container">
-    <div class="text-center mx-auto mb-4" style="max-width: 38rem;">
-      <span class="c-lilac-pill mb-3">9 Lexical Signals</span>
-      <h2 class="display-6 fw-bold mb-2">See Our Range of Features</h2>
+    <div class="c-section-head text-center mx-auto">
+      <span class="c-eyebrow">Why PhishGuard</span>
+      <h2 class="c-h2 mb-3">Everything you need to verify a suspicious link</h2>
+      <p class="text-secondary mb-0">
+        Inspect URL patterns, review the learned weights, and keep a log of every check &mdash; in
+        one transparent tool.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a routerLink="/how-it-works" class="c-card c-card-interactive c-value-card h-100">
+          <span class="c-icon-tile mb-4"><i class="bi bi-sliders"></i></span>
+          <h3 class="h5 mb-2">Lexical feature engine</h3>
+          <p class="text-secondary small mb-4">
+            Computes 9 deterministic signals directly from the URL's characters, without ever
+            opening the site.
+          </p>
+          <span class="c-link">See the method <i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a routerLink="/analytics" class="c-card c-card-interactive c-value-card h-100">
+          <span class="c-icon-tile mb-4"><i class="bi bi-graph-down"></i></span>
+          <h3 class="h5 mb-2">Manual gradient descent</h3>
+          <p class="text-secondary small mb-4">
+            Hand-written NumPy batch optimisation over 188,296 training URLs, with every weight
+            visible.
+          </p>
+          <span class="c-link">View evaluation <i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a routerLink="/history" class="c-card c-card-interactive c-value-card h-100">
+          <span class="c-icon-tile mb-4"><i class="bi bi-bell"></i></span>
+          <h3 class="h5 mb-2">Instant alerts</h3>
+          <p class="text-secondary small mb-4">
+            Raises a clear warning before credentials are entered, and logs each check for later
+            review.
+          </p>
+          <span class="c-link">Open history <i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="c-section c-section-muted">
+  <div class="container">
+    <div class="c-section-head text-center mx-auto">
+      <span class="c-eyebrow">9 lexical signals</span>
+      <h2 class="c-h2 mb-3">What the model looks at</h2>
       <p class="text-secondary mb-4">
-        Every feature in Table 2.1 contributes directly to the logistic regression log-odds score.
+        Every feature feeds directly into the logistic regression log-odds score.
       </p>
 
       <div class="c-filter-track" role="tablist" aria-label="Filter lexical features">
@@ -232,7 +190,7 @@
           [class.is-active]="featureFilter() === 'all'"
           (click)="setFeatureFilter('all')"
         >
-          View All
+          All
         </button>
         <button
           type="button"
@@ -248,7 +206,7 @@
           [class.is-active]="featureFilter() === 'protocol'"
           (click)="setFeatureFilter('protocol')"
         >
-          Host &amp; Protocol
+          Host &amp; protocol
         </button>
         <button
           type="button"
@@ -256,38 +214,23 @@
           [class.is-active]="featureFilter() === 'content'"
           (click)="setFeatureFilter('content')"
         >
-          Keywords &amp; Symbols
+          Keywords &amp; symbols
         </button>
       </div>
     </div>
 
-    <div class="row g-4 mt-2">
+    <div class="row g-4">
       @for (feat of filteredFeatures(); track feat.symbol) {
         <div class="col-md-6 col-lg-4">
-          <div class="c-feature-card h-100 d-flex flex-column overflow-hidden">
-            <div class="c-feature-top p-4 flex-grow-1">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="pg-mono fw-bold fs-4 text-dark">{{ feat.notation }}</span>
-                <span class="badge rounded-pill text-bg-light border text-secondary">
-                  {{ feat.valueType === 'binary' ? 'Binary (0/1)' : 'Count' }}
-                </span>
-              </div>
-              <p class="small text-secondary mb-2">{{ feat.definition }}</p>
-              <p class="small fw-medium text-dark mb-0">{{ feat.rationale }}</p>
+          <div class="c-card c-feature-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="c-feature-symbol pg-mono">{{ feat.notation }}</span>
+              <span class="c-feature-type">
+                {{ feat.valueType === 'binary' ? 'Binary' : 'Count' }}
+              </span>
             </div>
-            <div class="c-feature-bottom px-4 py-3 d-flex align-items-center justify-content-between gap-2">
-              <div>
-                <div class="fw-bold text-white">{{ feat.name }}</div>
-                <div class="small" style="color: #a1a1aa;">Algorithm 3.2</div>
-              </div>
-              <a
-                routerLink="/analytics"
-                class="c-plus-circle text-decoration-none"
-                title="View learned weight in analytics"
-              >
-                <i class="bi bi-plus-lg"></i>
-              </a>
-            </div>
+            <h3 class="h6 fw-semibold mb-2">{{ feat.name }}</h3>
+            <p class="small text-secondary mb-0">{{ feat.definition }}</p>
           </div>
         </div>
       }
@@ -295,100 +238,64 @@
   </div>
 </section>
 
-<!-- Interactive "How it Works" Split Section (Image 4 style) -->
-<section class="py-5 bg-white">
+<!-- How it works -->
+<section class="c-section">
   <div class="container">
-    <div class="mb-4" style="max-width: 34rem;">
-      <h2 class="display-6 fw-bold mb-2">How it Works</h2>
+    <div class="c-section-head text-center mx-auto">
+      <span class="c-eyebrow">How it works</span>
+      <h2 class="c-h2 mb-3">From raw URL to verdict in four steps</h2>
       <p class="text-secondary mb-0">
-        Four transparent stages convert any raw URL into an interpretable probability and warning.
+        Each stage is transparent, so you can see exactly why a link was flagged.
       </p>
     </div>
 
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-5">
-        <div class="c-how-visual p-4 d-flex flex-column justify-content-between">
-          <div class="d-flex justify-content-between align-items-center text-white-50 small pg-mono">
-            <span>ALGORITHM 3.6</span>
-            <span>&tau; = 0.50</span>
-          </div>
-
-          <div class="my-4 text-center text-white">
-            <i [class]="'bi ' + activeStep().icon + ' c-how-big-icon'"></i>
-          </div>
-
-          <div class="c-how-overlay p-3 rounded-4 d-flex align-items-start gap-3">
-            <span class="c-step-badge flex-shrink-0">{{ activeStep().number }}</span>
-            <div>
-              <div class="fw-bold text-dark mb-1">{{ activeStep().title }}</div>
-              <p class="small text-secondary mb-0">{{ activeStep().description }}</p>
-            </div>
+    <div class="row g-4">
+      @for (step of workflowSteps; track step.number) {
+        <div class="col-md-6 col-lg-3">
+          <div class="c-step h-100">
+            <span class="c-step-num pg-mono">{{ step.number }}</span>
+            <h3 class="h6 fw-semibold mt-3 mb-2">{{ step.title }}</h3>
+            <p class="small text-secondary mb-0">{{ step.description }}</p>
           </div>
         </div>
-      </div>
-
-      <div class="col-lg-7">
-        <div class="progress c-steps-progress mb-4">
-          <div
-            class="progress-bar bg-dark"
-            [style.width.%]="((activeStepIndex() + 1) / workflowSteps.length) * 100"
-          ></div>
-        </div>
-
-        <div class="d-flex flex-column gap-3">
-          @for (step of workflowSteps; track step.number; let i = $index) {
-            <button
-              type="button"
-              class="c-step-row text-start p-3 rounded-4 d-flex align-items-start gap-3"
-              [class.is-selected]="activeStepIndex() === i"
-              (click)="selectStep(i)"
-            >
-              <span class="c-step-tile" [class.is-active]="activeStepIndex() === i">
-                <i [class]="'bi ' + step.icon"></i>
-              </span>
-              <div>
-                <div class="fw-bold text-dark mb-1">{{ step.title }}</div>
-                <p class="small text-secondary mb-0">{{ step.description }}</p>
-              </div>
-            </button>
-          }
-        </div>
-      </div>
+      }
     </div>
   </div>
 </section>
 
-<!-- Curved Lilac Bottom Quick-Scan Band (Image 1 style) -->
-<section class="c-lilac-curved-band py-5 mt-4">
-  <div class="container py-3 py-md-4 text-center">
-    <span class="c-lilac-pill mb-3">Stay Protected</span>
-    <h2 class="display-5 fw-bold mb-2">Test Any Suspicious Link</h2>
-    <p class="mb-4 mx-auto" style="color: #27272a; max-width: 32rem;">
-      Paste any unfamiliar address to run a live lexical check against our trained logistic
-      regression model.
-    </p>
+<!-- Final CTA -->
+<section class="c-section">
+  <div class="container">
+    <div class="c-cta text-center">
+      <h2 class="c-h2 text-white mb-3">Test any suspicious link</h2>
+      <p class="c-cta-copy mx-auto mb-4">
+        Paste an unfamiliar address to run a live check against the trained model.
+      </p>
 
-    <form (ngSubmit)="submitBottomScan()" class="mx-auto" style="max-width: 36rem;" novalidate>
-      <div class="c-pill-input-bar d-flex align-items-center gap-2">
-        <i class="bi bi-link-45deg text-secondary fs-5 flex-shrink-0"></i>
-        <input
-          type="url"
-          name="bottomUrlInput"
-          class="form-control border-0 bg-transparent pg-mono small shadow-none px-1"
-          placeholder="Enter a URL to inspect..."
-          [ngModel]="bottomUrl()"
-          (ngModelChange)="bottomUrl.set($event)"
-          autocomplete="off"
-        />
-        <button type="submit" class="c-btn-dark flex-shrink-0">Scan URL</button>
+      <form (ngSubmit)="submitBottomScan()" class="mx-auto" style="max-width: 34rem;" novalidate>
+        <label for="bottomUrlInput" class="visually-hidden">Website address (URL)</label>
+        <div class="c-pill-input-bar d-flex align-items-center gap-2">
+          <i class="bi bi-link-45deg text-secondary fs-5 flex-shrink-0"></i>
+          <input
+            id="bottomUrlInput"
+            type="url"
+            name="bottomUrlInput"
+            class="form-control border-0 bg-transparent pg-mono small shadow-none px-1"
+            placeholder="https://example.com"
+            [ngModel]="bottomUrl()"
+            (ngModelChange)="bottomUrl.set($event)"
+            autocomplete="off"
+          />
+          <button type="submit" class="c-btn-dark flex-shrink-0">Scan URL</button>
+        </div>
+        @if (bottomError()) {
+          <div class="small fw-semibold mt-2" style="color: #fecaca;">{{ bottomError() }}</div>
+        }
+      </form>
+
+      <div class="c-cta-note small mt-3">
+        <i class="bi bi-lock-fill me-1"></i>URL-only analysis &mdash; page content is never loaded
       </div>
-      @if (bottomError()) {
-        <div class="small fw-semibold text-danger mt-2">{{ bottomError() }}</div>
-      }
-    </form>
-
-    <div class="small mt-3 fw-medium" style="color: #27272a;">
-      <i class="bi bi-lock-fill me-1"></i>URL-only analysis &mdash; no page content is ever loaded
     </div>
   </div>
 </section>
