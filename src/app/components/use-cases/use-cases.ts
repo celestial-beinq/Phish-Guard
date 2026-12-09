@@ -1,4 +1,6 @@
-import { Component, computed, ElementRef, signal, viewChildren } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 
 interface UseCasePoint {
   title: string;
@@ -165,6 +167,16 @@ export class UseCasesComponent {
   protected readonly active = computed(() => this.cases[this.activeIndex()]);
 
   private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
+
+  constructor() {
+    // Footer links open a specific tab via ?case=<id>.
+    inject(ActivatedRoute)
+      .queryParamMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const index = this.cases.findIndex((c) => c.id === params.get('case'));
+        if (index >= 0) this.activeIndex.set(index);
+      });
+  }
 
   protected select(index: number): void {
     this.activeIndex.set(index);

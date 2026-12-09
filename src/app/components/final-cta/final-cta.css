@@ -107,20 +107,20 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem 2rem;
+  gap: 0.6rem 1.5rem;
 }
 
 .c-fcta-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.35rem;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
   border: 0;
   border-radius: 8px;
   background-color: var(--c-accent);
   color: #ffffff;
   font-family: var(--pg-font-display);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   font-weight: 500;
   transition: background-color 0.15s ease;
 }
@@ -130,22 +130,22 @@
 }
 
 .c-fcta-primary i {
-  font-size: 1.15rem;
+  font-size: 0.95rem;
 }
 
 .c-fcta-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   color: var(--c-ink);
   font-family: var(--pg-font-display);
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
 }
 
 .c-fcta-secondary i {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   transition: transform 0.15s ease;
 }
 
