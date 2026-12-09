@@ -78,8 +78,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  min-height: 26rem;
-  padding: 1rem;
+  min-height: 23rem;
+  padding: 0.9rem;
   border-radius: 22px;
   overflow: hidden;
   color: #ffffff;
@@ -92,11 +92,11 @@
 .c-uc-message {
   align-self: flex-start;
   max-width: 92%;
-  padding: 1rem 1.1rem;
-  border-radius: 18px 18px 18px 4px;
+  padding: 0.9rem 1rem;
+  border-radius: 16px 16px 16px 4px;
   background-color: rgba(255, 255, 255, 0.95);
   color: var(--c-ink);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
 }
@@ -106,7 +106,7 @@
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 0.45rem;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -115,14 +115,14 @@
 
 .c-uc-link {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: #2563eb;
   text-decoration: underline;
   word-break: break-all;
 }
 
 .c-uc-overlay {
-  padding: 1.25rem;
+  padding: 1.1rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   background-color: rgba(255, 255, 255, 0.08);
@@ -137,7 +137,7 @@
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
   background-color: #dc2626;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -145,25 +145,25 @@
 
 .c-uc-quote {
   font-family: var(--pg-font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.4;
 }
 
 .c-uc-caption {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.6);
 }
 
 /* Copy side */
 .c-uc-body {
-  padding: 1.5rem 0 1rem;
+  padding: 1.25rem 0 0.75rem;
 }
 
 .c-uc-intro {
   max-width: 50rem;
-  margin-bottom: 1.25rem;
-  font-size: 1.1rem;
+  margin-bottom: 1.1rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--c-muted);
 }
@@ -181,34 +181,35 @@
 
 .c-uc-point {
   position: relative;
-  min-height: 10.5rem;
-  padding: 1.25rem 1.25rem 2.75rem;
+  min-height: 9.5rem;
+  padding: 1.1rem 1.1rem 2.5rem;
   border-radius: 16px;
   background-color: var(--c-surface);
 }
 
 .c-uc-point-title {
-  margin-bottom: 0.5rem;
-  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .c-uc-point-body {
   margin: 0;
+  font-size: 0.9rem;
   color: var(--c-muted);
   line-height: 1.6;
 }
 
 .c-uc-num {
   position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  padding: 0.35rem 0.5rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.3rem 0.45rem;
   border-radius: 8px;
   background-color: #efece7;
   color: var(--c-muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
 }
 
 /* Responsive */
