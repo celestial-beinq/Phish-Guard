@@ -165,10 +165,32 @@
   box-shadow: 0 6px 0 #d8c9b4;
   color: var(--c-accent);
   font-size: 1.3rem;
+  /* Tilt and resting offset live in their own properties so the bounce can animate translate alone */
+  --y: 0rem;
+  rotate: var(--tilt, -6deg);
+  translate: 0 var(--y);
 }
 
-.sh-keys li:nth-child(odd) { transform: rotate(-6deg); }
-.sh-keys li:nth-child(even) { transform: rotate(5deg) translateY(0.4rem); }
+.sh-keys li:nth-child(odd) { --tilt: -6deg; }
+.sh-keys li:nth-child(even) { --tilt: 5deg; --y: 0.4rem; }
+
+.sh-keys li:hover {
+  animation: sh-key-bounce 0.6s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes sh-key-bounce {
+  0%   { translate: 0 var(--y); }
+  30%  { translate: 0 calc(var(--y) - 0.75rem); }
+  50%  { translate: 0 var(--y); box-shadow: 0 2px 0 #d8c9b4; }
+  70%  { translate: 0 calc(var(--y) - 0.3rem); box-shadow: 0 6px 0 #d8c9b4; }
+  100% { translate: 0 var(--y); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-keys li:hover {
+    animation: none;
+  }
+}
 
 @media (max-width: 991.98px) {
   .sh-grid {
