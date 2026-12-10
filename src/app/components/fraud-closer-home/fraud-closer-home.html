@@ -1,0 +1,62 @@
+<section class="c-section ch-bg">
+  <div class="container">
+    <div class="ch-head">
+      <div>
+        <h2 class="fn-h2">Fraud is coming closer to home</h2>
+        <p class="fn-intro-lead">Nigerians are increasingly becoming targets, too.</p>
+      </div>
+      <div class="fn-intro-copy">
+        <p class="mb-2">
+          For years, much of the conversation around cybercrime focused on fraudsters targeting
+          people overseas. But as digital payments and online services become a bigger part of
+          everyday life, domestic fraud is growing.
+        </p>
+        <p class="mb-0 ch-strong">
+          Nigerians are now dealing with scams that target bank accounts, mobile numbers, digital
+          identities and local businesses.
+        </p>
+      </div>
+      <div class="ch-paper" aria-hidden="true">
+        <span class="ch-paper-mast">The Daily Alert</span>
+        <span class="ch-paper-head">Fake alert, real loss</span>
+        <span class="ch-paper-lines"></span>
+      </div>
+    </div>
+
+    <div class="ch-cards">
+      <article class="fn-note ch-card is-yellow">
+        <span class="fn-tape is-soft" aria-hidden="true"></span>
+        <p class="ch-kicker">Domestic fraud losses</p>
+        <p class="ch-value">₦52.26bn</p>
+        <p class="ch-note">Losses reported by Nigerian financial institutions in 2024; a 195.8% increase from 2023.</p>
+      </article>
+
+      <article class="fn-note ch-card">
+        <span class="fn-tape is-soft" aria-hidden="true"></span>
+        <p class="ch-title">Weekly attempted cyber intrusions per organisation in Nigeria</p>
+        <div class="ch-bar">
+          <span class="ch-bar-label">Nigeria</span><strong class="is-accent">{{ nigeria.toLocaleString('en') }}</strong>
+          <span class="ch-track"><span class="is-accent" [style.width.%]="(nigeria / max) * 100"></span></span>
+        </div>
+        <div class="ch-bar">
+          <span class="ch-bar-label">African average</span><strong>{{ africa.toLocaleString('en') }}</strong>
+          <span class="ch-track"><span [style.width.%]="(africa / max) * 100"></span></span>
+        </div>
+        <p class="ch-note mb-0">Compared with the African average of 3,153.</p>
+      </article>
+
+      <article class="fn-note ch-card is-pink">
+        <span class="fn-tape is-soft" aria-hidden="true"></span>
+        <p class="ch-kicker">Identity fraud rate</p>
+        <p class="ch-value">5.91%</p>
+        <p class="ch-note">Nigeria's identity fraud rate in 2024, as cited in the report.</p>
+      </article>
+
+      <article class="fn-note ch-card is-green">
+        <span class="fn-tape is-soft" aria-hidden="true"></span>
+        <p class="ch-kicker">Peak fraud attempts in digital bank verifications</p>
+        <p class="ch-value">35%</p>
+      </article>
+    </div>
+  </div>
+</section>
