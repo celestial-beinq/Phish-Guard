@@ -4,7 +4,7 @@ from pathlib import Path
 from flask import Flask
 from flask_cors import CORS
 
-from app.config import MODEL_ARTIFACTS_PATH
+from app.config import CORS_ALLOWED_ORIGINS, MODEL_ARTIFACTS_PATH
 from app.routes.model_routes import model_bp
 from app.routes.predict_routes import predict_bp
 from app.schemas.response_builder import error_response
@@ -13,7 +13,7 @@ from app.services.prediction_service import PredictionService
 
 def create_app(artifacts_path: Path = MODEL_ARTIFACTS_PATH) -> Flask:
     app = Flask(__name__)
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    CORS(app, resources={r"/api/*": {"origins": list(CORS_ALLOWED_ORIGINS)}})
 
     prediction_service = PredictionService(artifacts_path=artifacts_path)
     app.extensions["prediction_service"] = prediction_service

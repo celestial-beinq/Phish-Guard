@@ -11,11 +11,7 @@
       </div>
 
       @if (historyService.totalScans() > 0) {
-        <button
-          type="button"
-          class="c-btn-soft"
-          (click)="historyService.clearHistory()"
-        >
+        <button type="button" class="c-btn-soft" (click)="historyService.clearHistory()">
           <i class="bi bi-trash"></i>Clear History
         </button>
       }
@@ -28,118 +24,166 @@
         description="Once you inspect URLs from the scanner page, their classification results and probabilities will appear here."
       />
     } @else {
-      <!-- Summary: total | unsafe | safe -->
-      <div class="row g-3 mb-4">
-        <div class="col-sm-4">
-          <div class="c-card-muted p-4">
-            <div class="small text-secondary fw-semibold mb-1">Total Checks</div>
-            <div class="h2 fw-bold mb-0">{{ historyService.totalScans() }}</div>
+      <!-- Summary strip -->
+      <div class="h-summary" aria-label="Scan summary">
+        <div class="h-summary-cells">
+          <div class="h-summary-cell">
+            <span class="h-summary-label">Total checks</span>
+            <span class="h-summary-value">{{ historyService.totalScans() }}</span>
+            <span class="h-summary-meta">Last 50 kept in this browser</span>
           </div>
-        </div>
-        <div class="col-sm-4">
-          <div class="c-summary c-summary-unsafe p-4">
-            <div class="small fw-semibold mb-1">
-              <i class="bi bi-x-octagon-fill me-1" aria-hidden="true"></i>Unsafe
+          @for (s of summary(); track s.key) {
+            <div class="h-summary-cell">
+              <span class="h-summary-label"><span class="h-dot is-{{ s.key }}"></span>{{ s.label }}</span>
+              <span class="h-summary-value is-{{ s.key }}">{{ s.count }}</span>
+              <span class="h-summary-meta">{{ s.share }}% of checks</span>
             </div>
-            <div class="h2 fw-bold mb-0">{{ historyService.phishingCount() }}</div>
-          </div>
+          }
         </div>
-        <div class="col-sm-4">
-          <div class="c-summary c-summary-safe p-4">
-            <div class="small fw-semibold mb-1">
-              <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>Safe
-            </div>
-            <div class="h2 fw-bold mb-0">{{ historyService.legitimateCount() }}</div>
-          </div>
+
+        <!-- Distribution bar -->
+        <div class="h-distribution" aria-hidden="true">
+          @for (s of summary(); track s.key) {
+            @if (s.count > 0) {
+              <span class="is-{{ s.key }}" [style.flex-grow]="s.count"></span>
+            }
+          }
         </div>
       </div>
 
-      <div class="c-filter-track mb-4" role="group" aria-label="Filter scan history">
-        <button
-          type="button"
-          class="c-filter-btn"
-          [class.is-active]="activeFilter() === 'all'"
-          (click)="setFilter('all')"
-        >
-          All ({{ historyService.totalScans() }})
-        </button>
-        <button
-          type="button"
-          class="c-filter-btn"
-          [class.is-active]="activeFilter() === 'phishing'"
-          (click)="setFilter('phishing')"
-        >
-          Unsafe ({{ historyService.phishingCount() }})
-        </button>
-        <button
-          type="button"
-          class="c-filter-btn"
-          [class.is-active]="activeFilter() === 'legitimate'"
-          (click)="setFilter('legitimate')"
-        >
-          Safe ({{ historyService.legitimateCount() }})
-        </button>
-      </div>
+      <!-- Table card -->
+      <div class="h-table-card">
+        <div class="h-toolbar">
+          <div class="c-filter-track" role="group" aria-label="Filter scan history">
+            @for (f of filters(); track f.key) {
+              <button
+                type="button"
+                class="c-filter-btn"
+                [class.is-active]="activeFilter() === f.key"
+                [attr.aria-pressed]="activeFilter() === f.key"
+                (click)="setFilter(f.key)"
+              >
+                {{ f.label }} <span class="h-filter-count">{{ f.count }}</span>
+              </button>
+            }
+          </div>
+        </div>
 
-      <div class="c-card overflow-hidden">
-        <div class="table-responsive">
-          <table class="table pg-table-clean table-hover align-middle mb-0 small">
-            <thead>
-              <tr>
-                <th scope="col">Status</th>
-                <th scope="col">URL</th>
-                <th scope="col" class="text-end">Probability</th>
-                <th scope="col">Checked At</th>
-                <th scope="col" class="text-end">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (entry of filteredEntries(); track entry.id) {
+        @if (filteredEntries().length === 0) {
+          <p class="h-empty">No checks match this filter.</p>
+        } @else {
+          <div class="table-responsive">
+            <table class="h-table">
+              <thead>
                 <tr>
-                  <td>
-                    @if (entry.outcome === 'not_found') {
-                      <app-status-badge label="Not found" tone="warning" icon="bi-globe2" />
-                    } @else if (entry.predictedLabel === 1) {
-                      <app-status-badge label="Unsafe" tone="danger" icon="bi-shield-exclamation" />
-                    } @else {
-                      <app-status-badge label="Safe" tone="success" icon="bi-shield-check" />
-                    }
-                  </td>
-                  <td class="pg-mono text-break" style="max-width: 24rem;">
-                    {{ entry.normalizedUrl }}
-                  </td>
-                  <td class="text-end pg-mono fw-semibold">
-                    @if (entry.probability !== null) {
-                      {{ entry.probability | percentFormat: 2 }}
-                    } @else {
-                      <span class="text-secondary fw-normal">&mdash;</span>
-                    }
-                  </td>
-                  <td class="text-secondary">{{ entry.checkedAt | date: 'medium' }}</td>
-                  <td class="text-end">
-                    <div class="d-inline-flex gap-2">
-                      <button
-                        type="button"
-                        class="c-btn-soft"
-                        (click)="rescan(entry.url)"
-                      >
-                        <i class="bi bi-arrow-repeat"></i>Re-scan
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-sm btn-outline-secondary rounded-pill"
-                        (click)="historyService.removeEntry(entry.id)"
-                        title="Remove entry"
-                      >
-                        <i class="bi bi-x"></i>
-                      </button>
-                    </div>
-                  </td>
+                  <th scope="col">Status</th>
+                  <th scope="col">URL</th>
+                  <th scope="col" class="text-end">Probability</th>
+                  <th scope="col" class="h-col-date">Checked</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
                 </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                @for (entry of pageEntries(); track entry.id) {
+                  @let status = statusOf(entry);
+                  <tr>
+                    <td>
+                      <span class="h-status is-{{ status }}">
+                        <span class="h-dot is-{{ status }}"></span>
+                        {{ status === 'unsafe' ? 'Unsafe' : status === 'safe' ? 'Safe' : 'Not found' }}
+                      </span>
+                    </td>
+                    <td class="h-col-url">
+                      <span class="h-url pg-mono" [title]="entry.normalizedUrl">{{ entry.normalizedUrl }}</span>
+                    </td>
+                    <td class="text-end">
+                      @if (entry.probability !== null) {
+                        <span class="h-prob">
+                          <span class="h-prob-bar" aria-hidden="true">
+                            <span class="is-{{ status }}" [style.width.%]="entry.probability * 100"></span>
+                          </span>
+                          <span class="h-prob-value">{{ entry.probability | percentFormat: 1 }}</span>
+                        </span>
+                      } @else {
+                        <span class="h-muted">&mdash;</span>
+                      }
+                    </td>
+                    <td class="h-col-date h-muted">
+                      <time [attr.datetime]="entry.checkedAt" [title]="entry.checkedAt | date: 'medium'">
+                        {{ entry.checkedAt | date: 'MMM d, h:mm a' }}
+                      </time>
+                    </td>
+                    <td class="text-end">
+                      <div class="h-actions">
+                        <button
+                          type="button"
+                          class="h-icon-btn"
+                          (click)="rescan(entry.url)"
+                          title="Re-scan"
+                          [attr.aria-label]="'Re-scan ' + entry.normalizedUrl"
+                        >
+                          <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="h-icon-btn is-danger"
+                          (click)="historyService.removeEntry(entry.id)"
+                          title="Remove"
+                          [attr.aria-label]="'Remove ' + entry.normalizedUrl + ' from history'"
+                        >
+                          <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav class="h-pager" aria-label="Scan history pages">
+            <span class="h-pager-info">
+              Showing <strong>{{ rangeStart() }}–{{ rangeEnd() }}</strong> of
+              <strong>{{ filteredEntries().length }}</strong>
+            </span>
+
+            @if (totalPages() > 1) {
+              <div class="h-pager-controls">
+                <button
+                  type="button"
+                  class="h-page-btn"
+                  [disabled]="page() === 1"
+                  (click)="goToPage(page() - 1)"
+                  aria-label="Previous page"
+                >
+                  <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                @for (n of pageNumbers(); track n) {
+                  <button
+                    type="button"
+                    class="h-page-btn"
+                    [class.is-active]="n === page()"
+                    [attr.aria-current]="n === page() ? 'page' : null"
+                    (click)="goToPage(n)"
+                    [attr.aria-label]="'Page ' + n"
+                  >
+                    {{ n }}
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="h-page-btn"
+                  [disabled]="page() === totalPages()"
+                  (click)="goToPage(page() + 1)"
+                  aria-label="Next page"
+                >
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            }
+          </nav>
+        }
       </div>
     }
   </div>

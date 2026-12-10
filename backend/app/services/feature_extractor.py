@@ -20,7 +20,9 @@ def extract_url_details(raw_url: str) -> ExtractedUrlDetails:
     """
     Compute the 9 lexical URL features from Table 2.1 / Algorithm 3.2.
 
-    x1: URL length
+    x1: Domain (host) length; path and query are excluded because the training
+        set's legitimate URLs never have paths, which made full-URL length a proxy
+        for "has a path" and flagged ordinary article links
     x2: Number of dots
     x3: Number of hyphens
     x4: Number of subdomains (0 if numeric IP host, else max(0, labels - 2))
@@ -53,7 +55,7 @@ def extract_url_details(raw_url: str) -> ExtractedUrlDetails:
         query = ""
         fragment = ""
 
-    x1 = len(u)
+    x1 = len(host)
     x2 = u.count(".")
     x3 = u.count("-")
 

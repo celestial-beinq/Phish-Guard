@@ -59,10 +59,10 @@ export const LEXICAL_FEATURE_DEFINITIONS: readonly LexicalFeatureDefinition[] = 
   {
     symbol: 'x1',
     notation: 'x₁',
-    key: 'url_length',
-    name: 'URL length',
-    definition: 'Total number of characters in the URL',
-    rationale: 'Phishing URLs are often padded with extra words and folders',
+    key: 'host_length',
+    name: 'Domain length',
+    definition: 'Number of characters in the domain (host), excluding the path',
+    rationale: 'Phishing domains are often padded with brand names and extra words',
     valueType: 'count',
   },
   {

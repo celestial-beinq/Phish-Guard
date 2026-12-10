@@ -1,5 +1,6 @@
 """Configuration and domain constants for PhishGuard backend and ML pipeline."""
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -10,6 +11,16 @@ ARTIFACTS_DIR = BASE_DIR / "artifacts"
 DEFAULT_DATASET_PATH = DATA_RAW_DIR / "PhiUSIIL_Phishing_URL_Dataset.csv"
 CLEANED_DATASET_PATH = DATA_PROCESSED_DIR / "cleaned_urls.csv"
 MODEL_ARTIFACTS_PATH = ARTIFACTS_DIR / "model_artifacts.json"
+
+# Browser origins allowed to call the API (comma-separated). Defaults to the
+# Angular dev server; set PHISHGUARD_CORS_ORIGINS to your frontend URL in production.
+CORS_ALLOWED_ORIGINS = tuple(
+    origin.strip()
+    for origin in os.environ.get(
+        "PHISHGUARD_CORS_ORIGINS", "http://localhost:4200,http://127.0.0.1:4200"
+    ).split(",")
+    if origin.strip()
+)
 
 DECISION_THRESHOLD = 0.5
 TRAIN_RATIO = 0.8
@@ -52,7 +63,7 @@ SHORTENING_HOSTS = frozenset(
 SPECIAL_CHARACTERS = ("@", "?", "=", "%", "&")
 
 FEATURE_METADATA = (
-    ("x1", "url_length", "URL length"),
+    ("x1", "host_length", "Domain length"),
     ("x2", "dot_count", "Number of dots"),
     ("x3", "hyphen_count", "Number of hyphens"),
     ("x4", "subdomain_count", "Number of subdomains"),

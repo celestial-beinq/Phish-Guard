@@ -104,7 +104,7 @@ export class HomePageComponent implements OnInit {
       number: '02',
       title: 'Extract 9 lexical signals',
       description:
-        'Computes URL length, dots, hyphens, subdomains, IPv4 host, HTTPS, suspicious keywords, shorteners, and special characters.',
+        'Computes domain length, dots, hyphens, subdomains, IPv4 host, HTTPS, suspicious keywords, shorteners, and special characters.',
       icon: 'bi-sliders',
       output: 'x ∈ ℝ⁹',
     },
