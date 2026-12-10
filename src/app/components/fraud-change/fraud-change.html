@@ -1,0 +1,32 @@
+<section class="c-section cg-dots">
+  <div class="container">
+    <h2 class="fn-h2">What needs to change?</h2>
+    <div class="fn-intro">
+      <p class="fn-intro-lead">We cannot arrest our way out of a belief system.</p>
+      <div>
+        <p class="fn-intro-copy mb-3">
+          Nigeria's fraud problem is bigger than individual decisions. It is tied to the
+          opportunities young people can access, the people they look up to, the communities they
+          grow up in and the systems they believe will reward their efforts.
+        </p>
+        <p class="cg-sticky">
+          Changing that requires more than enforcement.
+          <strong>It requires a different set of possibilities.</strong>
+        </p>
+      </div>
+    </div>
+
+    <ul class="cg-folders">
+      @for (a of actions; track a.title) {
+        <li class="cg-folder is-{{ a.tone }}">
+          <span class="cg-tab" aria-hidden="true"></span>
+          <span class="cg-sheet" aria-hidden="true"><i class="bi {{ a.icon }}"></i></span>
+          <div class="cg-front">
+            <h3 class="cg-title">{{ a.title }}</h3>
+            <p class="cg-body">{{ a.body }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

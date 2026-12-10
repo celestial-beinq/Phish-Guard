@@ -1,0 +1,104 @@
+.cg-dots {
+  background-color: #fcfaf7;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.cg-sticky {
+  display: inline-block;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background-color: #fde68a;
+  box-shadow: 0 16px 30px -20px rgba(17, 17, 17, 0.4);
+  font-size: 0.9rem;
+  transform: rotate(-1.5deg);
+}
+
+.cg-sticky strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--pg-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.cg-folders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Folder: coloured back with a tab, a white sheet peeking out, coloured front */
+.cg-folder {
+  --tone: #bbf7d0;
+  --tone-dark: #86efac;
+  position: relative;
+  padding-top: 1.1rem;
+}
+
+.cg-folder.is-yellow { --tone: #fde68a; --tone-dark: #facc15; }
+.cg-folder.is-pink { --tone: #fbcfe8; --tone-dark: #f472b6; }
+.cg-folder.is-red { --tone: #fecdd3; --tone-dark: #ff6d8a; }
+
+.cg-folder:nth-child(odd) { transform: rotate(-1.5deg); }
+.cg-folder:nth-child(even) { transform: rotate(1.2deg); }
+
+.cg-tab {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  width: 40%;
+  height: 1.6rem;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--tone-dark);
+}
+
+.cg-sheet {
+  display: grid;
+  place-items: center;
+  height: 7rem;
+  margin: 0 0.5rem;
+  border: 0.6rem solid var(--tone-dark);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background-color: #ffffff;
+  color: var(--c-ink);
+  font-size: 2.75rem;
+}
+
+.cg-front {
+  position: relative;
+  margin-top: -1.75rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border-radius: 6px;
+  background-color: var(--tone);
+  box-shadow: 0 16px 30px -20px rgba(17, 17, 17, 0.45);
+}
+
+.cg-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cg-body {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--c-ink-soft);
+}
+
+@media (max-width: 991.98px) {
+  .cg-folders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cg-folders {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
