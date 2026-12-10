@@ -11,7 +11,7 @@
 
 .c-nav-bar {
   pointer-events: auto;
-  max-width: 1010px;
+  max-width: 1120px;
   margin: 0 auto;
   background-color: #ffffff;
   border: 1px solid rgba(17, 17, 17, 0.04);
@@ -204,7 +204,7 @@
   border-top: 1px solid var(--c-border);
 }
 
-@media (max-width: 1039.98px) {
+@media (max-width: 1179.98px) {
   .c-nav-links,
   .c-nav-actions {
     display: none;
