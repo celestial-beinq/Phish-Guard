@@ -1,0 +1,121 @@
+<!-- Hero -->
+<section class="fn-hero">
+  <div class="fn-grid" aria-hidden="true"></div>
+  <span class="fn-sticker fn-s1" aria-hidden="true"><i class="bi bi-laptop"></i></span>
+  <span class="fn-sticker fn-s2" aria-hidden="true"><i class="bi bi-exclamation-lg"></i></span>
+  <span class="fn-sticker fn-s3" aria-hidden="true"><i class="bi bi-coin"></i></span>
+  <span class="fn-sticker fn-s4" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
+
+  <div class="container position-relative text-center">
+    <span class="fn-pill"><span class="fn-pill-dot"></span>Context · Findings from Selar's Smart Hustle report, 2026</span>
+    <h1 class="fn-title">
+      Understanding <span class="fn-accent">fraud culture</span> in Nigeria
+    </h1>
+    <p class="fn-lead">The systems and infrastructure that drive cybercrime in Nigeria.</p>
+    <p class="fn-copy">
+      The history, networks and social and economic conditions that sustain cybercrime, and what it
+      will take to make legitimate success a more attainable path.
+    </p>
+
+    <div class="fn-terminal" aria-label="Key question">
+      <span class="fn-terminal-bar"><span></span><span></span><span></span></span>
+      <span class="fn-terminal-tag pg-mono">phishguard.exe</span>
+      <p class="fn-terminal-text">
+        Why has fraud become so normalised, and <mark>what would it take</mark> to change that?
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- The scale of the problem -->
+<section class="c-section">
+  <div class="container">
+    <h2 class="fn-h2">The scale of the problem</h2>
+    <div class="fn-intro">
+      <p class="fn-intro-lead">Fraud is no longer happening at the margins.</p>
+      <p class="fn-intro-copy">
+        It has become part of everyday life for many Nigerians. From phishing links and fake
+        investment schemes to romance scams and account takeovers, cybercrime affects individuals,
+        businesses and institutions.
+      </p>
+    </div>
+    <p class="fn-hand">The numbers tell a bigger story <i class="bi bi-arrow-right" aria-hidden="true"></i></p>
+
+    <div class="fn-stats">
+      @for (s of stats; track s.value; let i = $index) {
+        <article class="fn-note" [class.is-lead]="i === 0">
+          <span class="fn-tape" aria-hidden="true"></span>
+          <p class="fn-stat-value">{{ s.value }}</p>
+          <p class="fn-stat-label">{{ s.label }}</p>
+          @if (s.note) {
+            <p class="fn-stat-note">{{ s.note }}</p>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="fn-band">
+      <p class="fn-band-title">The problem isn't only financial.</p>
+      <p class="fn-band-copy">
+        Behind these figures are people losing savings, businesses dealing with fraudulent
+        transactions, and young people being drawn into an economy built on deception.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- It starts earlier -->
+<section class="c-section c-section-muted">
+  <div class="container">
+    <h2 class="fn-h2">The problem starts earlier than we think</h2>
+    <div class="fn-intro">
+      <p class="fn-intro-lead">Children as young as 12 are being drawn into fraud networks.</p>
+      <p class="fn-intro-copy">
+        For many young Nigerians, the introduction to fraud happens earlier than we might think. It
+        comes through someone they already know: a friend, an older sibling, a neighbour or a
+        relative.
+      </p>
+    </div>
+
+    <ol class="fn-stages">
+      @for (st of stages; track st.title) {
+        <li class="fn-note">
+          <span class="fn-tape is-soft" aria-hidden="true"></span>
+          <span class="fn-step">{{ st.step }}</span>
+          <h3 class="fn-stage-title">{{ st.title }}</h3>
+          <p class="fn-stage-body">{{ st.body }}</p>
+        </li>
+      }
+    </ol>
+
+    <blockquote class="fn-note fn-quote">
+      <span class="fn-tape" aria-hidden="true"></span>
+      The report found that children as young as 12 are being recruited into informal fraud training
+      communities. By 16, some already identify with the fraud economy.
+    </blockquote>
+  </div>
+</section>
+
+<!-- Where PhishGuard fits -->
+<section class="c-section">
+  <div class="container">
+    <div class="fn-cta">
+      <div>
+        <h2 class="fn-cta-title">A phishing link is often the first step.</h2>
+        <p class="fn-cta-copy">
+          Many of these schemes start with a message and a link. Checking it before you click is a
+          small habit that protects your savings, your accounts and the people around you.
+        </p>
+      </div>
+      <div class="fn-cta-actions">
+        <a class="c-btn-dark" routerLink="/"><i class="bi bi-shield-check" aria-hidden="true"></i>Scan a link</a>
+        <a class="fn-link" routerLink="/how-it-works">How PhishGuard decides ›</a>
+      </div>
+    </div>
+
+    <p class="fn-source">
+      Figures and findings: Selar, <cite>Understanding Fraud Culture in Nigeria</cite> (Smart Hustle
+      initiative, 2026). PhishGuard is an independent project and is not affiliated with Selar.
+    </p>
+  </div>
+</section>

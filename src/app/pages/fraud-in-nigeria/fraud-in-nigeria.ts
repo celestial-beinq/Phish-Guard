@@ -1,0 +1,54 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+interface FraudStat {
+  value: string;
+  label: string;
+  note?: string;
+}
+
+interface Stage {
+  step: string;
+  title: string;
+  body: string;
+}
+
+/** Context page: fraud culture in Nigeria (figures from Selar's Smart Hustle report, 2026). */
+@Component({
+  selector: 'app-fraud-in-nigeria-page',
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: './fraud-in-nigeria.html',
+  styleUrl: './fraud-in-nigeria.css',
+})
+export class FraudInNigeriaPageComponent {
+  protected readonly stats: readonly FraudStat[] = [
+    {
+      value: '₦1.1 trillion',
+      label: 'Lost to cybercrime in Nigeria between 2017 and 2023.',
+      note: 'Across banks, telecommunications companies and government agencies.',
+    },
+    {
+      value: '₦52.26 billion',
+      label: 'Lost by Nigerian financial institutions to domestic fraud in 2024.',
+    },
+  ];
+
+  protected readonly stages: readonly Stage[] = [
+    {
+      step: 'First',
+      title: '12 years old',
+      body: 'Children can be introduced to informal fraud networks and training communities.',
+    },
+    {
+      step: 'Then',
+      title: 'Trusted relationships',
+      body: 'Friends, older siblings and neighbourhood contacts can become entry points.',
+    },
+    {
+      step: 'Later',
+      title: 'By 16 years old',
+      body: 'Some young people have already begun to see fraud as part of their identity.',
+    },
+  ];
+}
