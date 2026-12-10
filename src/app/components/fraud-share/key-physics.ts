@@ -226,38 +226,41 @@ export class KeySounds {
     this.ctx = null;
   }
 
-  private ready(): this is { ctx: AudioContext; noise: AudioBuffer; out: GainNode } {
-    return !!this.ctx && !!this.noise && !!this.out && this.ctx.state === 'running';
+  private graph(): { ctx: AudioContext; noise: AudioBuffer; out: GainNode } | null {
+    const { ctx, noise, out } = this;
+    return ctx && noise && out && ctx.state === 'running' ? { ctx, noise, out } : null;
   }
 
   private burst(freq: number, q: number, vol: number, dur: number): void {
-    if (!this.ready()) return;
-    const t = this.ctx.currentTime;
-    const src = this.ctx.createBufferSource();
-    const band = this.ctx.createBiquadFilter();
-    const gain = this.ctx.createGain();
-    src.buffer = this.noise;
+    const g = this.graph();
+    if (!g) return;
+    const t = g.ctx.currentTime;
+    const src = g.ctx.createBufferSource();
+    const band = g.ctx.createBiquadFilter();
+    const gain = g.ctx.createGain();
+    src.buffer = g.noise;
     band.type = 'bandpass';
     band.frequency.value = freq;
     band.Q.value = q;
     gain.gain.setValueAtTime(vol, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(band).connect(gain).connect(this.out);
+    src.connect(band).connect(gain).connect(g.out);
     src.start(t);
     src.stop(t + dur + 0.02);
   }
 
   private tone(freq: number, vol: number, dur: number, type: OscillatorType): void {
-    if (!this.ready()) return;
-    const t = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    const g = this.graph();
+    if (!g) return;
+    const t = g.ctx.currentTime;
+    const osc = g.ctx.createOscillator();
+    const gain = g.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, t);
     osc.frequency.exponentialRampToValueAtTime(freq * 0.6, t + dur);
     gain.gain.setValueAtTime(vol, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain).connect(this.out);
+    osc.connect(gain).connect(g.out);
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
