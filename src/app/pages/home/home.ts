@@ -19,6 +19,7 @@ import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/
 import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
 import { CheckAnywhereComponent } from '../../components/check-anywhere/check-anywhere';
 import { UseCasesComponent } from '../../components/use-cases/use-cases';
+import { DeepScanPanelComponent } from '../../components/deep-scan-panel/deep-scan-panel';
 import { FinalCtaComponent } from '../../components/final-cta/final-cta';
 import { ProbabilityGaugeComponent } from '../../components/probability-gauge/probability-gauge';
 import { UrlAnatomyViewerComponent } from '../../components/url-anatomy-viewer/url-anatomy-viewer';
@@ -48,6 +49,7 @@ interface WorkflowStep {
   selector: 'app-home-page',
   standalone: true,
   imports: [
+    DeepScanPanelComponent,
     CheckAnywhereComponent,
     CommonModule,
     FormsModule,
@@ -85,6 +87,8 @@ export class HomePageComponent implements OnInit {
   protected readonly prefillUrl = signal<string>('');
   protected readonly isLoading = signal<boolean>(false);
   protected readonly apiError = signal<string | null>(null);
+  protected readonly deepScanLoading = signal<boolean>(false);
+  protected readonly deepScanError = signal<string | null>(null);
   protected readonly result = signal<PredictResponse | null>(null);
   protected readonly notFound = signal<NotFoundResponse | null>(null);
 
@@ -219,6 +223,7 @@ export class HomePageComponent implements OnInit {
   protected handleUrlSubmitted(url: string): void {
     this.isLoading.set(true);
     this.apiError.set(null);
+    this.deepScanError.set(null);
 
     // Keep the loading state visible briefly even when the API answers instantly.
     forkJoin([this.api.predictUrl(url), timer(MIN_LOADING_MS)])
@@ -243,6 +248,31 @@ export class HomePageComponent implements OnInit {
       });
   }
 
+  /** Opt-in: downloads the page and asks Claude; may turn the verdict to Unsafe. */
+  protected runDeepScan(): void {
+    const current = this.result();
+    if (!current || this.deepScanLoading()) return;
+    this.deepScanLoading.set(true);
+    this.deepScanError.set(null);
+
+    this.api.deepScanUrl(current.url).subscribe({
+      next: (response) => {
+        if (response.outcome === 'not_found') {
+          this.result.set(null);
+          this.notFound.set(response);
+        } else {
+          this.result.set(response);
+        }
+        this.history.recordDeepScan(response);
+        this.deepScanLoading.set(false);
+      },
+      error: (err: Error) => {
+        this.deepScanError.set(err.message);
+        this.deepScanLoading.set(false);
+      },
+    });
+  }
+
   /** Scrolls once the result section has actually been rendered. */
   private scrollToResultAfterRender(): void {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -260,6 +290,7 @@ export class HomePageComponent implements OnInit {
 
   protected handleCleared(): void {
     this.apiError.set(null);
+    this.deepScanError.set(null);
     this.result.set(null);
     this.notFound.set(null);
   }

@@ -119,6 +119,13 @@
     <div class="container d-flex flex-column gap-4">
       <app-classification-alert [result]="res" />
 
+      <app-deep-scan-panel
+        [deepScan]="res.deepScan"
+        [loading]="deepScanLoading()"
+        [error]="deepScanError()"
+        (scanRequested)="runDeepScan()"
+      />
+
       <div class="row g-4">
         <div class="col-lg-5">
           <app-probability-gauge
