@@ -9,12 +9,6 @@
           quickly.
         </p>
       </div>
-
-      @if (historyService.totalScans() > 0) {
-        <button type="button" class="c-btn-soft" (click)="historyService.clearHistory()">
-          <i class="bi bi-trash"></i>Clear History
-        </button>
-      }
     </div>
 
     @if (historyService.totalScans() === 0) {
@@ -123,15 +117,6 @@
                           [attr.aria-label]="'Re-scan ' + entry.normalizedUrl"
                         >
                           <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-                        </button>
-                        <button
-                          type="button"
-                          class="h-icon-btn is-danger"
-                          (click)="historyService.removeEntry(entry.id)"
-                          title="Remove"
-                          [attr.aria-label]="'Remove ' + entry.normalizedUrl + ' from history'"
-                        >
-                          <i class="bi bi-x-lg" aria-hidden="true"></i>
                         </button>
                       </div>
                     </td>
