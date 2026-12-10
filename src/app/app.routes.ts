@@ -19,6 +19,14 @@ export const routes: Routes = [
       import('./pages/how-it-works/how-it-works').then((m) => m.HowItWorksPageComponent),
   },
   {
+    path: 'fraud-in-nigeria',
+    title: 'PhishGuard | Fraud in Nigeria',
+    loadComponent: () =>
+      import('./pages/fraud-in-nigeria/fraud-in-nigeria').then(
+        (m) => m.FraudInNigeriaPageComponent,
+      ),
+  },
+  {
     path: 'history',
     title: 'PhishGuard | Scan History',
     loadComponent: () =>
