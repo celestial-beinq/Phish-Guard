@@ -54,7 +54,7 @@ export class FooterComponent {
   ];
 
   protected readonly stats: readonly { value: string; label: string }[] = [
-    { value: '92.61%', label: 'Test accuracy' },
+    { value: '90.76%', label: 'Test accuracy' },
     { value: '188,296', label: 'Training URLs' },
     { value: '9', label: 'Lexical signals' },
   ];
