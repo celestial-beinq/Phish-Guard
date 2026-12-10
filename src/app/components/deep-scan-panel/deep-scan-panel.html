@@ -1,0 +1,90 @@
+<section class="ds-card" aria-labelledby="dsTitle">
+  <div class="ds-head">
+    <span class="ds-mark" aria-hidden="true"><i class="bi bi-stars"></i></span>
+    <div class="min-w-0">
+      <h3 id="dsTitle" class="ds-title">AI deep scan</h3>
+      <p class="ds-sub">Download this page and let Claude read it for phishing signs.</p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="ds-state" role="status" aria-live="polite">
+      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+      Downloading the page and asking Claude. This takes about 10 seconds.
+    </div>
+  } @else if (deepScan(); as ds) {
+    @if (ds.status === 'page_unavailable') {
+      <div class="ds-state is-muted">
+        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+        <span>Couldn't inspect the page: {{ ds.message }} The verdict above is from the URL check only.</span>
+      </div>
+    } @else if (ai(); as a) {
+      <div class="ds-verdict" [class]="'ds-verdict is-' + a.verdict" role="status" aria-live="polite">
+        <span class="ds-chip">{{ verdictLabel() }}</span>
+        @if (a.riskScore !== null) {
+          <span class="ds-risk">Risk {{ a.riskScore }}/100</span>
+        }
+        @if (a.impersonatedBrand) {
+          <span class="ds-brand">Pretends to be <strong>{{ a.impersonatedBrand }}</strong></span>
+        }
+      </div>
+      <p class="ds-summary">{{ a.summary }}</p>
+      <ul class="ds-reasons">
+        @for (reason of a.reasons; track $index) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    }
+
+    <dl class="ds-facts">
+      @if (redirected()) {
+        <div><dt>Ended up at</dt><dd class="pg-mono text-break">{{ ds.page.finalUrl }}</dd></div>
+      }
+      @if (ds.page.title) {
+        <div><dt>Page title</dt><dd>{{ ds.page.title }}</dd></div>
+      }
+      @if (ds.page.hasPasswordField !== undefined) {
+        <div>
+          <dt>Password field</dt>
+          <dd>{{ ds.page.hasPasswordField ? 'Yes, the page asks for a password' : 'No' }}</dd>
+        </div>
+      }
+      @if (externalForms().length > 0) {
+        <div>
+          <dt>Sends form data to</dt>
+          <dd class="pg-mono">
+            @for (f of externalForms(); track $index) {
+              {{ f.actionHost }}@if (!$last) {, }
+            }
+          </dd>
+        </div>
+      }
+      @if (ds.page.certificateValid === false) {
+        <div><dt>Certificate</dt><dd>Invalid HTTPS certificate</dd></div>
+      }
+    </dl>
+
+    <p class="ds-foot">
+      @if (ai(); as a) {
+        Analysed by {{ a.model }}.
+      }
+      The result is Unsafe if either the URL check or the page analysis flags it.
+    </p>
+  } @else {
+    @if (error(); as err) {
+      <div class="ds-state is-error" role="alert">
+        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+        <span>{{ err }}</span>
+      </div>
+    }
+    <p class="ds-note">
+      The page's HTML is downloaded by the PhishGuard server (its scripts are never run) and the
+      URL plus page text are sent to Anthropic's Claude for analysis. Visiting a link can use up
+      one-time links such as password resets.
+    </p>
+    <button type="button" class="c-btn-dark ds-btn" (click)="scanRequested.emit()">
+      <i class="bi bi-stars" aria-hidden="true"></i>
+      {{ error() ? 'Try deep scan again' : 'Run deep scan' }}
+    </button>
+  }
+</section>

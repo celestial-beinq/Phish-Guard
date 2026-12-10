@@ -59,6 +59,52 @@ export interface TrustedDomainInfo {
   source: string;
 }
 
+export interface DeepScanForm {
+  action: string;
+  actionHost: string;
+  method: string;
+  hasPassword: boolean;
+  sensitiveFields: string[];
+  /** True when the form sends data to a different domain than the page. */
+  external: boolean;
+}
+
+export interface DeepScanPage {
+  requestedUrl: string;
+  finalUrl: string;
+  redirects: string[];
+  httpStatus: number | null;
+  certificateValid: boolean | null;
+  truncated: boolean;
+  title?: string;
+  textLength?: number;
+  forms?: DeepScanForm[];
+  hasPasswordField?: boolean;
+  linkCount?: number;
+  externalLinkHosts?: string[];
+  iframeCount?: number;
+  scriptCount?: number;
+  metaRefresh?: string | null;
+}
+
+export interface DeepScanAi {
+  verdict: 'phishing' | 'suspicious' | 'legitimate' | 'inconclusive';
+  riskScore: number | null;
+  impersonatedBrand: string | null;
+  reasons: string[];
+  summary: string;
+  model: string;
+}
+
+/** Result of the opt-in AI deep scan (page download + Claude analysis). */
+export interface DeepScanInfo {
+  status: 'analyzed' | 'page_unavailable';
+  message: string;
+  page: DeepScanPage;
+  ai: DeepScanAi | null;
+  flaggedBy: ('url_model' | 'ai_page_analysis')[];
+}
+
 export interface PredictResponse {
   outcome: 'classified';
   url: string;
@@ -75,10 +121,12 @@ export interface PredictResponse {
   network?: HostNetworkInfo;
   siteCheck?: SiteCheckInfo;
   /** 'trusted_domain' when the verdict comes from the known-websites list, not the model. */
-  verdictSource?: 'model' | 'trusted_domain';
+  verdictSource?: 'model' | 'trusted_domain' | 'ai_page_analysis';
   trustedDomain?: TrustedDomainInfo | null;
   /** The model's own verdict, kept for reference when the known-websites list overrides it. */
   modelPredictedClass?: PredictionClass;
+  /** Present only on /deep-scan responses. */
+  deepScan?: DeepScanInfo;
   features: LexicalFeatureItem[];
   matchedKeywords: string[];
   responseTimeMs: number;

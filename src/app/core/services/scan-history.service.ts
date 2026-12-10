@@ -64,6 +64,40 @@ export class ScanHistoryService {
     this.persist(next);
   }
 
+  /** Updates the latest entry for this URL with the deep-scan verdict (or adds one). */
+  recordDeepScan(result: ScanResponse): void {
+    if (result.outcome !== 'classified') {
+      this.recordPrediction(result);
+      return;
+    }
+    const [latest, ...rest] = this.entriesSignal();
+    if (!latest || latest.normalizedUrl !== result.normalizedUrl) {
+      this.recordPrediction(result);
+      this.markLatestDeepScanned();
+      return;
+    }
+    const next = [
+      {
+        ...latest,
+        predictedClass: result.predictedClass,
+        predictedLabel: result.predictedLabel,
+        message: result.message,
+        deepScanned: true,
+      },
+      ...rest,
+    ];
+    this.entriesSignal.set(next);
+    this.persist(next);
+  }
+
+  private markLatestDeepScanned(): void {
+    const [latest, ...rest] = this.entriesSignal();
+    if (!latest) return;
+    const next = [{ ...latest, deepScanned: true }, ...rest];
+    this.entriesSignal.set(next);
+    this.persist(next);
+  }
+
   removeEntry(id: string): void {
     const next = this.entriesSignal().filter((item) => item.id !== id);
     this.entriesSignal.set(next);

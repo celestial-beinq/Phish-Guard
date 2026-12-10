@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+
+.ds-card {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.ds-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ds-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  background-color: var(--c-accent-soft);
+  color: var(--c-accent);
+}
+
+.ds-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ds-sub,
+.ds-note,
+.ds-foot {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+.ds-note {
+  margin-bottom: 1rem;
+  max-width: 62ch;
+}
+
+.ds-foot {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.ds-btn {
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.ds-state {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--c-surface);
+  font-size: 0.9rem;
+}
+
+.ds-state.is-error {
+  background-color: var(--c-accent-soft);
+  color: #b91c1c;
+}
+
+.ds-state.is-muted {
+  color: var(--c-ink-soft);
+}
+
+.ds-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.ds-chip {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #6b7280;
+}
+
+.is-phishing .ds-chip {
+  background-color: #dc2626;
+}
+
+.is-suspicious .ds-chip {
+  background-color: #b45309;
+}
+
+.is-legitimate .ds-chip {
+  background-color: #15803d;
+}
+
+.ds-risk {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-summary {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+
+.ds-reasons {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--c-ink-soft);
+}
+
+.ds-reasons li + li {
+  margin-top: 0.25rem;
+}
+
+.ds-facts {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--c-border);
+  font-size: 0.85rem;
+}
+
+.ds-facts > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.ds-facts dt {
+  font-weight: 500;
+  color: var(--c-muted);
+}
+
+.ds-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .ds-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

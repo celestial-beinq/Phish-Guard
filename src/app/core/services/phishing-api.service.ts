@@ -23,6 +23,12 @@ export class PhishingApiService {
     return this.http.post<ScanResponse>(`${this.baseUrl}/predict`, payload);
   }
 
+  /** URL model + page download + AI analysis; either one flagging it makes it Unsafe. */
+  deepScanUrl(url: string): Observable<ScanResponse> {
+    const payload: PredictRequest = { url };
+    return this.http.post<ScanResponse>(`${this.baseUrl}/deep-scan`, payload);
+  }
+
   getHealth(): Observable<HealthResponse> {
     return this.http.get<HealthResponse>(`${this.baseUrl}/health`);
   }
