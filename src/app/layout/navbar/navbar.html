@@ -79,7 +79,9 @@
         aria-label="Toggle navigation"
         (click)="toggleMobile()"
       >
-        <i class="bi" [class.bi-list]="!mobileOpen()" [class.bi-x-lg]="mobileOpen()" aria-hidden="true"></i>
+        <span class="c-burger" [class.is-open]="mobileOpen()" aria-hidden="true">
+          <span></span><span></span>
+        </span>
       </button>
     </div>
 

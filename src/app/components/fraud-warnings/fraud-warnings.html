@@ -1,10 +1,10 @@
 <section class="c-section c-section-muted">
   <div class="container">
-    <h2 class="fn-h2">Why warnings alone aren't enough</h2>
-    <div class="fn-intro">
+    <h2 class="fn-h2" pgReveal="wipe">Why warnings alone aren't enough</h2>
+    <div class="fn-intro" pgReveal [revealDelay]="0.1">
       <div>
         <p class="fn-intro-lead">Young people need more than reasons not to commit fraud.</p>
-        <p class="fn-script wn-script">They need reasons to choose something else.</p>
+        <p class="fn-script wn-script" pgReveal="type" [revealDelay]="0.3">They need reasons to choose something else.</p>
       </div>
       <div class="fn-intro-copy">
         <p class="mb-2">
@@ -19,7 +19,7 @@
       </div>
     </div>
 
-    <div class="wn-panel">
+    <div class="wn-panel" pgReveal>
       <span class="fn-tape is-soft wn-tape" aria-hidden="true"></span>
       <p class="wn-title">
         School outreach programmes work on this through direct engagement with secondary school
@@ -27,8 +27,8 @@
       </p>
       <p class="wn-kicker">Programme survey findings</p>
       <ul class="wn-rings">
-        @for (f of findings; track f.label) {
-          <li class="wn-ring is-{{ f.tone }}">
+        @for (f of findings; track f.label; let i = $index) {
+          <li class="wn-ring is-{{ f.tone }}" pgReveal="pop" [revealDelay]="0.2 + i * 0.12" (pointerenter)="sound.rustle()">
             <svg viewBox="0 0 100 100" aria-hidden="true">
               <circle cx="50" cy="50" r="42" class="wn-ring-bg" />
               <circle
@@ -37,7 +37,7 @@
                 [attr.stroke-dasharray]="dash(f.value)"
                 transform="rotate(-90 50 50)"
               />
-              <text x="50" y="56" text-anchor="middle">{{ f.value }}%</text>
+              <text x="50" y="56" text-anchor="middle" [pgCountUp]="f.value + '%'"></text>
             </svg>
             <span>{{ f.label }}</span>
           </li>

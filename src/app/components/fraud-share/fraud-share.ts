@@ -10,18 +10,21 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { KeyPhysics, KeySounds } from './key-physics';
+import { SoundService } from '../../core/services/sound.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { KeyPhysics } from './key-physics';
 
 /** Closing panel: share the page, or go scan a link. */
 @Component({
   selector: 'app-fraud-share',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, RevealDirective],
   templateUrl: './fraud-share.html',
   styleUrl: './fraud-share.css',
 })
 export class FraudShareComponent {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly sounds = inject(SoundService);
   protected readonly copied = signal(false);
 
   private readonly keyRow = viewChild<ElementRef<HTMLElement>>('keyRow');
@@ -53,20 +56,14 @@ export class FraudShareComponent {
 
       // Throwable keys (skipped for reduced motion).
       if (reduceMotion) return;
-      const sounds = new KeySounds();
       const ceiling = () => {
         const nav = document.querySelector('.c-nav-fixed');
         return nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
       };
-      this.physics = new KeyPhysics(sounds, ceiling);
-      const unlockEvents = ['pointerdown', 'keydown'] as const;
-      unlockEvents.forEach((ev) => window.addEventListener(ev, sounds.unlock, { capture: true }));
-
+      this.physics = new KeyPhysics(this.sounds, ceiling);
       destroyRef.onDestroy(() => {
-        unlockEvents.forEach((ev) => window.removeEventListener(ev, sounds.unlock, { capture: true }));
         this.physics?.destroy();
         this.physics = null;
-        sounds.close();
       });
     });
   }
@@ -100,6 +97,7 @@ export class FraudShareComponent {
     try {
       await navigator.clipboard.writeText(data.url);
       this.copied.set(true);
+      this.sounds.pop();
       setTimeout(() => this.copied.set(false), 2500);
     } catch {
       // Clipboard blocked; nothing else to do.

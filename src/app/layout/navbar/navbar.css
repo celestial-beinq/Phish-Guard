@@ -175,11 +175,66 @@
   width: 2.4rem;
   height: 2.4rem;
   margin-left: auto;
-  border: 1px solid var(--c-border);
+  padding: 0;
+  border: 0;
   border-radius: 8px;
-  background: #ffffff;
+  background: transparent;
   color: var(--c-ink);
-  font-size: 1.35rem;
+}
+
+.c-nav-toggle:hover {
+  background-color: var(--c-surface);
+}
+
+.c-nav-toggle:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* Two-line menu icon (short lower line) that turns into an X when open */
+.c-burger {
+  position: relative;
+  display: block;
+  width: 1.35rem;
+  height: 0.8rem;
+}
+
+.c-burger span {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, width 0.2s ease, top 0.2s ease;
+}
+
+.c-burger span:first-child {
+  top: 0;
+  width: 100%;
+}
+
+.c-burger span:last-child {
+  top: calc(100% - 2px);
+  width: 65%;
+}
+
+.c-burger.is-open span {
+  top: calc(50% - 1px);
+  width: 100%;
+}
+
+.c-burger.is-open span:first-child {
+  transform: rotate(45deg);
+}
+
+.c-burger.is-open span:last-child {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-burger span {
+    transition: none;
+  }
 }
 
 .c-nav-panel {

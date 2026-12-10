@@ -74,6 +74,12 @@
   fill: none;
   stroke-width: 9;
   stroke-linecap: round;
+  transition: stroke-dasharray 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+/* Rings draw themselves once revealed */
+.wn-ring[data-rv]:not(.in) .wn-ring-fg {
+  stroke-dasharray: 0 999;
 }
 
 .wn-ring text {

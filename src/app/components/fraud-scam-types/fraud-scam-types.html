@@ -1,7 +1,7 @@
 <section class="c-section c-section-muted st-grid">
   <div class="container">
-    <h2 class="fn-h2">The scams have evolved</h2>
-    <div class="fn-intro">
+    <h2 class="fn-h2" pgReveal="wipe">The scams have evolved</h2>
+    <div class="fn-intro" pgReveal [revealDelay]="0.1">
       <p class="fn-intro-lead">Different methods. The same human cost.</p>
       <div class="fn-intro-copy">
         <p class="mb-2">
@@ -16,10 +16,10 @@
       </div>
     </div>
 
-    <p class="fn-script mb-4">Also covered in the report</p>
+    <p class="fn-script mb-4" pgReveal="type">Also covered in the report</p>
     <ul class="st-cards">
-      @for (t of types; track t.label) {
-        <li class="fn-note st-card" [class.is-phishing]="t.label === 'Phishing links'">
+      @for (t of types; track t.label; let i = $index) {
+        <li pgReveal="pop" [revealDelay]="i * 0.06" (pointerenter)="sound.rustle()" class="fn-note st-card" [class.is-phishing]="t.label === 'Phishing links'">
           <span class="fn-tape is-soft" aria-hidden="true"></span>
           <span class="st-icon" aria-hidden="true"><i class="bi {{ t.icon }}"></i></span>
           <span class="st-label">{{ t.label }}</span>

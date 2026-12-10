@@ -3,18 +3,18 @@
   <div class="container position-relative">
     <div class="sh-grid">
       <div>
-        <p class="sh-eyebrow">Start the conversation</p>
-        <h2 class="sh-title">
+        <p class="sh-eyebrow" pgReveal="type">Start the conversation</p>
+        <h2 class="sh-title" pgReveal [revealDelay]="0.1">
           Know the signs.
           <span>Start the conversation.</span>
         </h2>
-        <p class="sh-lead">Understanding fraud culture is the first step towards changing it.</p>
-        <p class="sh-copy">
+        <p class="sh-lead" pgReveal [revealDelay]="0.2">Understanding fraud culture is the first step towards changing it.</p>
+        <p class="sh-copy" pgReveal [revealDelay]="0.3">
           Share this page with a parent, teacher, policymaker, young person or anyone interested in
           building a better future for Nigeria. And before you click a link you weren't expecting,
           check it.
         </p>
-        <div class="sh-actions">
+        <div class="sh-actions" pgReveal [revealDelay]="0.4">
           <button type="button" class="sh-btn" (click)="share()">
             <i class="bi bi-share-fill" aria-hidden="true"></i>Share this page
           </button>
@@ -27,7 +27,7 @@
         </div>
       </div>
 
-      <div class="sh-monitor" aria-hidden="true">
+      <div class="sh-monitor" aria-hidden="true" pgReveal="pop" [revealDelay]="0.3">
         <div class="sh-screen">
           <span class="sh-window">
             <i class="bi bi-shield-fill-check"></i>

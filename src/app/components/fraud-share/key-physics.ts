@@ -22,6 +22,13 @@ interface KeyState {
   raf: number;
 }
 
+/** The sounds the physics needs (SoundService provides them). */
+export interface KeySoundKit {
+  pop(): void;
+  bump(strength: number): void;
+  thunk(): void;
+}
+
 const COOLDOWN = 450;
 const GRAVITY = 0.0045;
 const HOME_MS = 750;
@@ -33,7 +40,7 @@ export class KeyPhysics {
   private readonly cooldowns = new WeakMap<HTMLElement, number>();
 
   constructor(
-    private readonly sounds: KeySounds,
+    private readonly sounds: KeySoundKit,
     /** Height of anything pinned to the top of the viewport (the navbar). */
     private readonly ceiling: () => number,
   ) {}
@@ -169,99 +176,5 @@ export class KeyPhysics {
       document.body.appendChild(this.layer);
     }
     return this.layer;
-  }
-}
-
-/**
- * Small Web Audio synth for the pop / bump / thunk sounds. Browsers only allow audio
- * after a click or key press, so `unlock` runs on the first one. Off on touch devices,
- * where page audio can pause the reader's music.
- */
-export class KeySounds {
-  private ctx: AudioContext | null = null;
-  private noise: AudioBuffer | null = null;
-  private out: GainNode | null = null;
-  private readonly enabled = !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-
-  readonly unlock = (): void => {
-    if (!this.enabled) return;
-    try {
-      if (!this.ctx) {
-        const ctx = new AudioContext();
-        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.06), ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
-        const out = ctx.createGain();
-        out.gain.value = 0.5;
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -18;
-        out.connect(comp).connect(ctx.destination);
-        this.ctx = ctx;
-        this.noise = buf;
-        this.out = out;
-      }
-      if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => undefined);
-    } catch {
-      // Audio unavailable: stay silent.
-    }
-  };
-
-  pop(): void {
-    this.tone(600, 0.06, 0.09, 'triangle');
-    this.burst(2400, 2, 0.12, 0.03);
-  }
-
-  bump(v: number): void {
-    this.burst(420 + v * 600, 1.4, 0.12 + 0.3 * v, 0.07);
-    this.tone(120 + v * 60, 0.05 + 0.06 * v, 0.09, 'sine');
-  }
-
-  thunk(): void {
-    this.tone(95, 0.12, 0.2, 'sine');
-    this.burst(700, 1, 0.18, 0.08);
-  }
-
-  close(): void {
-    void this.ctx?.close().catch(() => undefined);
-    this.ctx = null;
-  }
-
-  private graph(): { ctx: AudioContext; noise: AudioBuffer; out: GainNode } | null {
-    const { ctx, noise, out } = this;
-    return ctx && noise && out && ctx.state === 'running' ? { ctx, noise, out } : null;
-  }
-
-  private burst(freq: number, q: number, vol: number, dur: number): void {
-    const g = this.graph();
-    if (!g) return;
-    const t = g.ctx.currentTime;
-    const src = g.ctx.createBufferSource();
-    const band = g.ctx.createBiquadFilter();
-    const gain = g.ctx.createGain();
-    src.buffer = g.noise;
-    band.type = 'bandpass';
-    band.frequency.value = freq;
-    band.Q.value = q;
-    gain.gain.setValueAtTime(vol, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(band).connect(gain).connect(g.out);
-    src.start(t);
-    src.stop(t + dur + 0.02);
-  }
-
-  private tone(freq: number, vol: number, dur: number, type: OscillatorType): void {
-    const g = this.graph();
-    if (!g) return;
-    const t = g.ctx.currentTime;
-    const osc = g.ctx.createOscillator();
-    const gain = g.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.6, t + dur);
-    gain.gain.setValueAtTime(vol, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain).connect(g.out);
-    osc.start(t);
-    osc.stop(t + dur + 0.02);
   }
 }

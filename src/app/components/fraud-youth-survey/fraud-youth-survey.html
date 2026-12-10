@@ -1,8 +1,8 @@
 <section class="c-section ys-paper">
   <div class="container">
     <div class="fn-section-head">
-      <h2 class="fn-h2">What young Nigerians know about fraud</h2>
-      <div class="fn-intro">
+      <h2 class="fn-h2" pgReveal="wipe">What young Nigerians know about fraud</h2>
+      <div class="fn-intro" pgReveal [revealDelay]="0.1">
         <p class="fn-intro-lead">Fraud is already part of the conversation in many communities.</p>
         <div class="fn-intro-copy">
           <p class="mb-2">
@@ -17,7 +17,7 @@
       </div>
     </div>
 
-    <div class="fn-note ys-card">
+    <div class="fn-note ys-card" pgReveal>
       <div class="ys-options" role="tablist" aria-label="Survey findings">
         @for (s of stats; track s.value; let i = $index) {
           <button
@@ -26,10 +26,10 @@
             class="ys-option"
             [class.is-active]="active() === i"
             [attr.aria-selected]="active() === i"
-            (click)="active.set(i)"
+            (click)="active.set(i); sound.rustle()"
           >
             <i class="bi" [class.bi-check-square-fill]="active() === i" [class.bi-square]="active() !== i" aria-hidden="true"></i>
-            <strong>{{ s.value }}%</strong>
+            <strong [pgCountUp]="s.value + '%'"></strong>
             <span>{{ s.label }}</span>
           </button>
         }
@@ -38,31 +38,31 @@
       @let c = current();
       <div class="ys-chart" role="tabpanel" [attr.aria-label]="c.value + '% ' + c.label">
         <div class="ys-big">
-          <span class="ys-big-value">{{ c.value }}%</span>
+          <span class="ys-big-value" [pgCountUp]="c.value + '%'"></span>
           <span class="ys-big-label">{{ c.label }}</span>
         </div>
         <div class="ys-dots" aria-hidden="true">
           @for (d of dots; track d) {
-            <span class="ys-dot" [class.is-on]="d < c.value"></span>
+            <span class="ys-dot" [class.is-on]="d < c.value" [style.--i]="d"></span>
           }
         </div>
       </div>
     </div>
-    <p class="ys-caption">
+    <p class="ys-caption" pgReveal>
       Survey of secondary school students in Lagos State. The 16% figure represents
       awareness/recognition, not participation in fraud.
     </p>
 
     <div class="ys-money">
       <div>
-        <h3 class="ys-money-title">Fraud is also one of the money-making options students know about.</h3>
-        <p class="ys-money-copy">
+        <h3 class="ys-money-title" pgReveal>Fraud is also one of the money-making options students know about.</h3>
+        <p class="ys-money-copy" pgReveal [revealDelay]="0.1">
           When asked which online money-making methods they were familiar with, 16% of students named
           Yahoo Yahoo, alongside legitimate options such as selling digital products, offering tech
           services and social media influencing.
         </p>
       </div>
-      <div class="ys-sticky">
+      <div class="ys-sticky" pgReveal="stick" [revealDelay]="0.2" (pointerenter)="sound.rustle()">
         <span class="fn-tape" aria-hidden="true"></span>
         <ul class="ys-list">
         @for (o of options; track o.text) {
@@ -71,7 +71,7 @@
             @if (o.legit) {
               {{ o.text }}
             } @else {
-              <s>{{ o.text }}</s>&ngsp;<span class="ys-pct">16%</span>
+              <s>{{ o.text }}</s>&ngsp;<span class="ys-pct" [pgCountUp]="'16%'"></span>
             }
           </li>
         }

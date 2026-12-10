@@ -1,26 +1,26 @@
 <!-- Hero -->
 <section class="fn-hero">
   <div class="fn-grid" aria-hidden="true"></div>
-  <span class="fn-sticker fn-s1" aria-hidden="true"><i class="bi bi-laptop"></i></span>
-  <span class="fn-sticker fn-s2" aria-hidden="true"><i class="bi bi-exclamation-lg"></i></span>
-  <span class="fn-sticker fn-s3" aria-hidden="true"><i class="bi bi-coin"></i></span>
-  <span class="fn-sticker fn-s4" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
+  <span class="fn-sticker fn-s1" aria-hidden="true" pgReveal="pop" [revealDelay]="0.5" (pointerenter)="sound.rustle()"><i class="bi bi-laptop"></i></span>
+  <span class="fn-sticker fn-s2" aria-hidden="true" pgReveal="pop" [revealDelay]="0.62" (pointerenter)="sound.rustle()"><i class="bi bi-exclamation-lg"></i></span>
+  <span class="fn-sticker fn-s3" aria-hidden="true" pgReveal="pop" [revealDelay]="0.74" (pointerenter)="sound.rustle()"><i class="bi bi-coin"></i></span>
+  <span class="fn-sticker fn-s4" aria-hidden="true" pgReveal="pop" [revealDelay]="0.86" (pointerenter)="sound.rustle()"><i class="bi bi-lightning-charge-fill"></i></span>
 
   <div class="container position-relative text-center">
-    <span class="fn-pill"><span class="fn-pill-dot"></span>Context · Fraud in Nigeria, 2026</span>
-    <h1 class="fn-title">
+    <span class="fn-pill" pgReveal="drop"><span class="fn-pill-dot"></span>Context · Fraud in Nigeria, 2026</span>
+    <h1 class="fn-title" pgReveal [revealDelay]="0.1">
       Understanding <span class="fn-accent">fraud culture</span> in Nigeria
     </h1>
-    <p class="fn-lead">The systems and infrastructure that drive cybercrime in Nigeria.</p>
-    <p class="fn-copy">
+    <p class="fn-lead" pgReveal [revealDelay]="0.2">The systems and infrastructure that drive cybercrime in Nigeria.</p>
+    <p class="fn-copy" pgReveal [revealDelay]="0.3">
       The history, networks and social and economic conditions that sustain cybercrime, and what it
       will take to make legitimate success a more attainable path.
     </p>
 
-    <div class="fn-terminal" aria-label="Key question">
+    <div class="fn-terminal" aria-label="Key question" pgReveal="stick" [revealDelay]="0.4">
       <span class="fn-terminal-bar"><span></span><span></span><span></span></span>
       <span class="fn-terminal-tag pg-mono">phishguard.exe</span>
-      <p class="fn-terminal-text">
+      <p class="fn-terminal-text" pgReveal="type" [revealDelay]="0.9">
         Why has fraud become so normalised, and <mark>what would it take</mark> to change that?
       </p>
     </div>
@@ -30,8 +30,8 @@
 <!-- The scale of the problem -->
 <section class="c-section">
   <div class="container">
-    <h2 class="fn-h2">The scale of the problem</h2>
-    <div class="fn-intro">
+    <h2 class="fn-h2" pgReveal="wipe">The scale of the problem</h2>
+    <div class="fn-intro" pgReveal [revealDelay]="0.1">
       <p class="fn-intro-lead">Fraud is no longer happening at the margins.</p>
       <p class="fn-intro-copy">
         It has become part of everyday life for many Nigerians. From phishing links and fake
@@ -39,13 +39,13 @@
         businesses and institutions.
       </p>
     </div>
-    <p class="fn-hand">The numbers tell a bigger story <i class="bi bi-arrow-right" aria-hidden="true"></i></p>
+    <p class="fn-hand" pgReveal="type">The numbers tell a bigger story <i class="bi bi-arrow-right" aria-hidden="true"></i></p>
 
     <div class="fn-stats">
       @for (s of stats; track s.value; let i = $index) {
-        <article class="fn-note" [class.is-lead]="i === 0">
+        <article class="fn-note" [class.is-lead]="i === 0" pgReveal="drop" [revealDelay]="i * 0.14" (pointerenter)="sound.rustle()">
           <span class="fn-tape" aria-hidden="true"></span>
-          <p class="fn-stat-value">{{ s.value }}</p>
+          <p class="fn-stat-value" [pgCountUp]="s.value"></p>
           <p class="fn-stat-label">{{ s.label }}</p>
           @if (s.note) {
             <p class="fn-stat-note">{{ s.note }}</p>
@@ -54,7 +54,7 @@
       }
     </div>
 
-    <div class="fn-band">
+    <div class="fn-band" pgReveal>
       <p class="fn-band-title">The problem isn't only financial.</p>
       <p class="fn-band-copy">
         Behind these figures are people losing savings, businesses dealing with fraudulent
@@ -67,8 +67,8 @@
 <!-- It starts earlier -->
 <section class="c-section c-section-muted">
   <div class="container">
-    <h2 class="fn-h2">The problem starts earlier than we think</h2>
-    <div class="fn-intro">
+    <h2 class="fn-h2" pgReveal="wipe">The problem starts earlier than we think</h2>
+    <div class="fn-intro" pgReveal [revealDelay]="0.1">
       <p class="fn-intro-lead">Children as young as 12 are being drawn into fraud networks.</p>
       <p class="fn-intro-copy">
         For many young Nigerians, the introduction to fraud happens earlier than we might think. It
@@ -78,8 +78,8 @@
     </div>
 
     <ol class="fn-stages">
-      @for (st of stages; track st.title) {
-        <li class="fn-note">
+      @for (st of stages; track st.title; let i = $index) {
+        <li class="fn-note" pgReveal="dropl" [revealDelay]="i * 0.14" (pointerenter)="sound.rustle()">
           <span class="fn-tape is-soft" aria-hidden="true"></span>
           <span class="fn-step">{{ st.step }}</span>
           <h3 class="fn-stage-title">{{ st.title }}</h3>
@@ -88,7 +88,7 @@
       }
     </ol>
 
-    <blockquote class="fn-note fn-quote">
+    <blockquote class="fn-note fn-quote" pgReveal="stamp" (pointerenter)="sound.rustle()">
       <span class="fn-tape" aria-hidden="true"></span>
       The report found that children as young as 12 are being recruited into informal fraud training
       communities. By 16, some already identify with the fraud economy.
@@ -102,6 +102,8 @@
 <app-fraud-warnings />
 
 <app-fraud-change />
+
+<app-sound-toggle />
 
 <div class="pb-5">
   <app-fraud-share />

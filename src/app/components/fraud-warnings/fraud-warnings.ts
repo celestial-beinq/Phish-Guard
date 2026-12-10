@@ -1,13 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SoundService } from '../../core/services/sound.service';
+import { CountUpDirective } from '../../shared/directives/count-up.directive';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 /** "Why warnings alone aren't enough": outreach programme survey findings as rings. */
 @Component({
   selector: 'app-fraud-warnings',
+  imports: [RevealDirective, CountUpDirective],
   standalone: true,
   templateUrl: './fraud-warnings.html',
   styleUrl: './fraud-warnings.css',
 })
 export class FraudWarningsComponent {
+  protected readonly sound = inject(SoundService);
+
   /** Ring circumference for r = 42 (2πr). */
   protected readonly circumference = 2 * Math.PI * 42;
 

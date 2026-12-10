@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FraudChangeComponent } from '../../components/fraud-change/fraud-change';
 import { FraudCloserHomeComponent } from '../../components/fraud-closer-home/fraud-closer-home';
 import { FraudScamTypesComponent } from '../../components/fraud-scam-types/fraud-scam-types';
 import { FraudShareComponent } from '../../components/fraud-share/fraud-share';
 import { FraudWarningsComponent } from '../../components/fraud-warnings/fraud-warnings';
 import { FraudYouthSurveyComponent } from '../../components/fraud-youth-survey/fraud-youth-survey';
+import { SoundService } from '../../core/services/sound.service';
+import { SoundToggleComponent } from '../../shared/components/sound-toggle/sound-toggle';
+import { CountUpDirective } from '../../shared/directives/count-up.directive';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface FraudStat {
   value: string;
@@ -29,11 +33,16 @@ interface Stage {
     FraudWarningsComponent,
     FraudChangeComponent,
     FraudShareComponent,
+    RevealDirective,
+    CountUpDirective,
+    SoundToggleComponent,
   ],
   templateUrl: './fraud-in-nigeria.html',
   styleUrl: './fraud-in-nigeria.css',
 })
 export class FraudInNigeriaPageComponent {
+  protected readonly sound = inject(SoundService);
+
   protected readonly stats: readonly FraudStat[] = [
     {
       value: '₦1.1 trillion',

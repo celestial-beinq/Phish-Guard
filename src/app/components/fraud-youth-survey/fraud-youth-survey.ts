@@ -1,4 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { SoundService } from '../../core/services/sound.service';
+import { CountUpDirective } from '../../shared/directives/count-up.directive';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface SurveyStat {
   value: number;
@@ -8,11 +11,14 @@ interface SurveyStat {
 /** "What young Nigerians know about fraud": survey stats with a 100-dot chart. */
 @Component({
   selector: 'app-fraud-youth-survey',
+  imports: [RevealDirective, CountUpDirective],
   standalone: true,
   templateUrl: './fraud-youth-survey.html',
   styleUrl: './fraud-youth-survey.css',
 })
 export class FraudYouthSurveyComponent {
+  protected readonly sound = inject(SoundService);
+
   protected readonly stats: readonly SurveyStat[] = [
     { value: 97, label: 'Know that significant fraud happens online' },
     { value: 95, label: 'Hear fraud actively discussed in their communities' },
