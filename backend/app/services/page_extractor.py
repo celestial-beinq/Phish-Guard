@@ -1,4 +1,4 @@
-"""Turn raw HTML into the compact, structured signals the AI analyser reads."""
+"""Turn raw HTML into the compact, structured signals the deep-scan rules engine reads."""
 
 from __future__ import annotations
 

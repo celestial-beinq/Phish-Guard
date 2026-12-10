@@ -7,9 +7,9 @@ from urllib.parse import urlsplit
 from flask import Blueprint, current_app, jsonify, request
 
 from app.schemas.response_builder import error_response
-from app.services.ai_page_analyzer import AiUnavailableError, analyze_page
 from app.services.host_resolver import resolve_host
 from app.services.page_extractor import extract_page_signals
+from app.services.page_analyzer import analyze_page
 from app.services.page_fetcher import fetch_page
 from app.services.site_checker import check_site
 from app.services.trusted_domains import find_trusted_domain
@@ -85,7 +85,7 @@ def predict_url():
 
 @predict_bp.post("/deep-scan")
 def deep_scan_url():
-    """URL model + page download + AI analysis. Either one flagging it makes it Unsafe."""
+    """URL model + page download + free rules-based page analysis. Either flag makes it Unsafe."""
     started = time.perf_counter()
     result, early = _classify_request()
     if early is not None:
@@ -110,27 +110,25 @@ def deep_scan_url():
             "message": page.error
             or "The page returned no readable content (it may need JavaScript or block scanners).",
             "page": page_info,
-            "ai": None,
+            "analysis": None,
             "flaggedBy": ["url_model"] if result["predictedLabel"] == 1 else [],
         }
         result["responseTimeMs"] = round((time.perf_counter() - started) * 1000, 3)
         return jsonify(result), 200
 
-    try:
-        ai = analyze_page(result["normalizedUrl"], page, signals)
-    except AiUnavailableError as exc:
-        return error_response(str(exc), 503, code="AI_UNAVAILABLE")
+    analysis = analyze_page(result["normalizedUrl"], page, signals)
 
     flagged_by = []
     if result["predictedLabel"] == 1:
         flagged_by.append("url_model")
-    if ai["verdict"] == "phishing":
-        flagged_by.append("ai_page_analysis")
+    if analysis["verdict"] == "phishing":
+        flagged_by.append("page_analysis")
         if result["predictedLabel"] == 0:
             result["predictedClass"] = "Phishing"
             result["predictedLabel"] = 1
-            result["verdictSource"] = "ai_page_analysis"
-            brand = f" pretending to be {ai['impersonatedBrand']}" if ai["impersonatedBrand"] else ""
+            result["verdictSource"] = "page_analysis"
+            brand = analysis["impersonatedBrand"]
+            brand = f" pretending to be {brand}" if brand else ""
             result["message"] = (
                 f"Warning: the page itself looks like a phishing page{brand}. "
                 "Do not enter credentials, card details, or one-time passwords."
@@ -138,9 +136,9 @@ def deep_scan_url():
 
     result["deepScan"] = {
         "status": "analyzed",
-        "message": ai["summary"],
+        "message": analysis["summary"],
         "page": page_info,
-        "ai": ai,
+        "analysis": analysis,
         "flaggedBy": flagged_by,
     }
     result["responseTimeMs"] = round((time.perf_counter() - started) * 1000, 3)

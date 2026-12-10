@@ -4,7 +4,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Load backend/.env (e.g. ANTHROPIC_API_KEY for the AI deep scan) before config is read.
+# Load optional settings from backend/.env (e.g. PHISHGUARD_CORS_ORIGINS) before config is read.
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from flask import Flask  # noqa: E402
