@@ -1,7 +1,13 @@
 """Flask application factory for Tier 2 (Application Tier)."""
 
 from pathlib import Path
-from flask import Flask
+
+from dotenv import load_dotenv
+
+# Load backend/.env (e.g. ANTHROPIC_API_KEY for the AI deep scan) before config is read.
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
+from flask import Flask  # noqa: E402
 from flask_cors import CORS
 
 from app.config import CORS_ALLOWED_ORIGINS, MODEL_ARTIFACTS_PATH

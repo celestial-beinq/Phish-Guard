@@ -23,6 +23,20 @@ def _lookup(host: str) -> str | None:
     return infos[0][4][0] if infos else None
 
 
+def lookup_ipv4(host: str | None) -> str | None:
+    """DNS lookup only (no geolocation), bounded by the same timeout."""
+    host = (host or "").strip().lower()
+    if not host:
+        return None
+    if is_ipv4_address(host):
+        return host
+    future = _executor.submit(_lookup, host)
+    try:
+        return future.result(timeout=DNS_TIMEOUT_SECONDS)
+    except (FutureTimeout, OSError, UnicodeError):
+        return None
+
+
 def resolve_host(host: str | None) -> dict:
     """Return {"host", "ip", "resolved", "geo"} for the given host name."""
     host = (host or "").strip().lower()
