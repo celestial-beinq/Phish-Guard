@@ -1,0 +1,98 @@
+.wn-script {
+  margin: 0.75rem 0 0;
+  font-size: 1.4rem;
+}
+
+.wn-strong {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.wn-panel {
+  position: relative;
+  margin-top: 1rem;
+  padding: 2.25rem 2.25rem 2rem;
+  border-radius: 8px;
+  background-color: #1a0b0d;
+  color: #ffffff;
+  box-shadow: 0 24px 50px -28px rgba(17, 17, 17, 0.6);
+}
+
+.wn-tape {
+  left: 4rem;
+}
+
+.wn-title {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  font-family: var(--pg-font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wn-kicker {
+  margin: 0 0 1rem;
+  font-family: var(--pg-font-display);
+  font-style: italic;
+  color: #fbbf24;
+}
+
+.wn-rings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wn-ring {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #2b1316;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wn-ring svg {
+  flex-shrink: 0;
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.wn-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 9;
+}
+
+.wn-ring-fg {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.wn-ring text {
+  fill: #ffffff;
+  font-family: var(--pg-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.is-gold .wn-ring-fg { stroke: #fbbf24; }
+.is-pink .wn-ring-fg { stroke: #ff6d8a; }
+.is-green .wn-ring-fg { stroke: #22c55e; }
+
+@media (max-width: 991.98px) {
+  .wn-rings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wn-panel {
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+}

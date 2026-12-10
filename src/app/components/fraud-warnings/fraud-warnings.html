@@ -1,0 +1,48 @@
+<section class="c-section c-section-muted">
+  <div class="container">
+    <h2 class="fn-h2">Why warnings alone aren't enough</h2>
+    <div class="fn-intro">
+      <div>
+        <p class="fn-intro-lead">Young people need more than reasons not to commit fraud.</p>
+        <p class="fn-script wn-script">They need reasons to choose something else.</p>
+      </div>
+      <div class="fn-intro-copy">
+        <p class="mb-2">
+          The report argues that cybercrime cannot be addressed through arrests and warnings alone.
+          When legitimate opportunities feel out of reach, the promise of quick money can be
+          difficult to ignore.
+        </p>
+        <p class="mb-0 wn-strong">
+          Young people need access to skills, guidance, financial support and visible examples of
+          legitimate success.
+        </p>
+      </div>
+    </div>
+
+    <div class="wn-panel">
+      <span class="fn-tape is-soft wn-tape" aria-hidden="true"></span>
+      <p class="wn-title">
+        Selar's Smart Hustle school outreach programme works on this through direct engagement with
+        secondary school students.
+      </p>
+      <p class="wn-kicker">Programme survey findings</p>
+      <ul class="wn-rings">
+        @for (f of findings; track f.label) {
+          <li class="wn-ring is-{{ f.tone }}">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" class="wn-ring-bg" />
+              <circle
+                cx="50" cy="50" r="42"
+                class="wn-ring-fg"
+                [attr.stroke-dasharray]="dash(f.value)"
+                transform="rotate(-90 50 50)"
+              />
+              <text x="50" y="56" text-anchor="middle">{{ f.value }}%</text>
+            </svg>
+            <span>{{ f.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
