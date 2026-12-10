@@ -1,0 +1,47 @@
+<section class="sh-panel">
+  <div class="sh-glow" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="sh-grid">
+      <div>
+        <p class="sh-eyebrow">Start the conversation</p>
+        <h2 class="sh-title">
+          Know the signs.
+          <span>Start the conversation.</span>
+        </h2>
+        <p class="sh-lead">Understanding fraud culture is the first step towards changing it.</p>
+        <p class="sh-copy">
+          Share this page with a parent, teacher, policymaker, young person or anyone interested in
+          building a better future for Nigeria. And before you click a link you weren't expecting,
+          check it.
+        </p>
+        <div class="sh-actions">
+          <button type="button" class="sh-btn" (click)="share()">
+            <i class="bi bi-share-fill" aria-hidden="true"></i>Share this page
+          </button>
+          <a class="sh-link" routerLink="/">Scan a link ›</a>
+          <span class="sh-copied" role="status" aria-live="polite">
+            @if (copied()) {
+              Link copied
+            }
+          </span>
+        </div>
+      </div>
+
+      <div class="sh-monitor" aria-hidden="true">
+        <div class="sh-screen">
+          <span class="sh-window">
+            <i class="bi bi-shield-fill-check"></i>
+            <span class="sh-lines"></span>
+          </span>
+        </div>
+        <span class="sh-stand"></span>
+      </div>
+    </div>
+
+    <ul class="sh-keys" aria-hidden="true">
+      @for (k of keys; track k) {
+        <li><i class="bi {{ k }}"></i></li>
+      }
+    </ul>
+  </div>
+</section>

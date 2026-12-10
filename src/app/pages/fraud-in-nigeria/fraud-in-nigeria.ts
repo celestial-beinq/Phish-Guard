@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { FraudChangeComponent } from '../../components/fraud-change/fraud-change';
 import { FraudCloserHomeComponent } from '../../components/fraud-closer-home/fraud-closer-home';
 import { FraudScamTypesComponent } from '../../components/fraud-scam-types/fraud-scam-types';
+import { FraudShareComponent } from '../../components/fraud-share/fraud-share';
 import { FraudWarningsComponent } from '../../components/fraud-warnings/fraud-warnings';
 import { FraudYouthSurveyComponent } from '../../components/fraud-youth-survey/fraud-youth-survey';
 
@@ -22,11 +23,12 @@ interface Stage {
   selector: 'app-fraud-in-nigeria-page',
   standalone: true,
   imports: [
-    RouterLink,
     FraudYouthSurveyComponent,
     FraudScamTypesComponent,
     FraudCloserHomeComponent,
     FraudWarningsComponent,
+    FraudChangeComponent,
+    FraudShareComponent,
   ],
   templateUrl: './fraud-in-nigeria.html',
   styleUrl: './fraud-in-nigeria.css',

@@ -58,7 +58,9 @@
 
 .cg-sheet {
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-items: start;
+  padding-top: 0.9rem;
   height: 7rem;
   margin: 0 0.5rem;
   border: 0.6rem solid var(--tone-dark);
