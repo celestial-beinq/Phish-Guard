@@ -65,7 +65,9 @@
           </div>
 
           <h3 class="h4 fw-bold mb-2">
-            @if (isPhishing()) {
+            @if (aiFlagged()) {
+              High Risk: The Page Looks Like Phishing
+            } @else if (isPhishing()) {
               High Risk: Potential Phishing Website Detected
             } @else if (trusted()) {
               Known Website: Listed Among the Most Visited Sites
@@ -88,7 +90,9 @@
         [class.pg-score-success]="!isPhishing()"
       >
         <div class="small text-uppercase fw-bold text-body-secondary mb-1">
-          @if (trusted()) {
+          @if (aiFlagged()) {
+            URL Model Score
+          } @else if (trusted()) {
             Model Score (not used)
           } @else {
             Phishing Probability (&ycirc;)
@@ -105,7 +109,11 @@
         <div class="small pg-mono text-body-secondary">
           Linear score z = {{ result().linearScore | number: '1.3-3' }}
         </div>
-        @if (trusted()) {
+        @if (aiFlagged()) {
+          <div class="pg-override-note">
+            The link looked fine, but the AI deep scan found a phishing page.
+          </div>
+        } @else if (trusted()) {
           <div class="pg-override-note">
             Known websites skip the URL model, which can over-flag long links.
           </div>

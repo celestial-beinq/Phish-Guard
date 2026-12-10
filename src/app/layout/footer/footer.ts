@@ -48,7 +48,7 @@ export class FooterComponent {
 
   protected readonly privacy: readonly string[] = [
     'URL-only analysis',
-    'Pages are never downloaded',
+    'Pages downloaded only on deep scan',
     'History stays in your browser',
     'IP country lookup via ip-api.com',
   ];

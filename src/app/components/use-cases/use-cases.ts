@@ -53,7 +53,7 @@ const USE_CASES: readonly UseCase[] = [
       },
       {
         title: 'Private by design',
-        body: 'Page content is never downloaded, and your scan history stays in your own browser.',
+        body: 'The quick check never downloads the page, and your scan history stays in your own browser.',
       },
     ],
   },

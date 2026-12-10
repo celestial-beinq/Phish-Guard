@@ -16,4 +16,7 @@ export class ClassificationAlertComponent {
 
   protected readonly isPhishing = computed(() => this.result().predictedLabel === 1);
   protected readonly trusted = computed(() => this.result().trustedDomain ?? null);
+  protected readonly aiFlagged = computed(
+    () => this.result().verdictSource === 'ai_page_analysis',
+  );
 }
