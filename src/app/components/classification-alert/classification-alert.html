@@ -65,7 +65,7 @@
           </div>
 
           <h3 class="h4 fw-bold mb-2">
-            @if (aiFlagged()) {
+            @if (pageFlagged()) {
               High Risk: The Page Looks Like Phishing
             } @else if (isPhishing()) {
               High Risk: Potential Phishing Website Detected
@@ -90,7 +90,7 @@
         [class.pg-score-success]="!isPhishing()"
       >
         <div class="small text-uppercase fw-bold text-body-secondary mb-1">
-          @if (aiFlagged()) {
+          @if (pageFlagged()) {
             URL Model Score
           } @else if (trusted()) {
             Model Score (not used)
@@ -109,9 +109,9 @@
         <div class="small pg-mono text-body-secondary">
           Linear score z = {{ result().linearScore | number: '1.3-3' }}
         </div>
-        @if (aiFlagged()) {
+        @if (pageFlagged()) {
           <div class="pg-override-note">
-            The link looked fine, but the AI deep scan found a phishing page.
+            The link looked fine, but the deep scan found a phishing page.
           </div>
         } @else if (trusted()) {
           <div class="pg-override-note">

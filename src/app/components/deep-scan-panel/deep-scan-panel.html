@@ -2,15 +2,15 @@
   <div class="ds-head">
     <span class="ds-mark" aria-hidden="true"><i class="bi bi-stars"></i></span>
     <div class="min-w-0">
-      <h3 id="dsTitle" class="ds-title">AI deep scan</h3>
-      <p class="ds-sub">Download this page and let Claude read it for phishing signs.</p>
+      <h3 id="dsTitle" class="ds-title">Deep scan</h3>
+      <p class="ds-sub">Download this page and check it for phishing signs. Free.</p>
     </div>
   </div>
 
   @if (loading()) {
     <div class="ds-state" role="status" aria-live="polite">
       <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-      Downloading the page and asking Claude. This takes about 10 seconds.
+      Downloading the page and checking it for phishing signs…
     </div>
   } @else if (deepScan(); as ds) {
     @if (ds.status === 'page_unavailable') {
@@ -18,7 +18,7 @@
         <i class="bi bi-eye-slash" aria-hidden="true"></i>
         <span>Couldn't inspect the page: {{ ds.message }} The verdict above is from the URL check only.</span>
       </div>
-    } @else if (ai(); as a) {
+    } @else if (analysis(); as a) {
       <div class="ds-verdict" [class]="'ds-verdict is-' + a.verdict" role="status" aria-live="polite">
         <span class="ds-chip">{{ verdictLabel() }}</span>
         @if (a.riskScore !== null) {
@@ -65,10 +65,10 @@
     </dl>
 
     <p class="ds-foot">
-      @if (ai(); as a) {
-        Analysed by {{ a.model }}.
+      @if (analysis(); as a) {
+        Checked by {{ a.engine }}.
       }
-      The result is Unsafe if either the URL check or the page analysis flags it.
+      The result is Unsafe if either the URL check or the page check flags it.
     </p>
   } @else {
     @if (error(); as err) {
@@ -78,8 +78,9 @@
       </div>
     }
     <p class="ds-note">
-      The page's HTML is downloaded by the PhishGuard server (its scripts are never run) and the
-      URL plus page text are sent to Anthropic's Claude for analysis. Visiting a link can use up
+      The PhishGuard server downloads the page's HTML (its scripts are never run) and looks for
+      brand impersonation, password forms, forms that send data to other sites, pressure tactics
+      and bad certificates. Nothing is sent to outside services. Visiting a link can use up
       one-time links such as password resets.
     </p>
     <button type="button" class="c-btn-dark ds-btn" (click)="scanRequested.emit()">

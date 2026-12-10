@@ -54,9 +54,11 @@
           All nine features are computed purely from the characters of the URL. Before
           classifying, PhishGuard separately confirms the website exists (a DNS lookup and a
           headers-only connection check, never downloading page content); nothing from that check
-          feeds the model. An optional AI deep scan, run only when the user asks, downloads the
-          page's HTML (scripts are never run) and has Claude analyse it; if either the URL model
-          or the AI flags the link, it is reported as unsafe. Websites on the Tranco list of the 50,000 most visited sites are
+          feeds the model. An optional deep scan, run only when the user asks, downloads the
+          page's HTML (scripts are never run) and scores it with transparent rules (brand
+          impersonation, credential forms posting elsewhere, urgent wording, invalid certificates,
+          cross-site redirects); if either the URL model or the page check flags the link, it is
+          reported as unsafe. Websites on the Tranco list of the 50,000 most visited sites are
           reported as safe without relying on the model, except hosts where anyone can publish
           pages (free site builders, file sharing, URL shorteners).
         </p>

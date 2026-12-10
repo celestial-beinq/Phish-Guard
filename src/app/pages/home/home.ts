@@ -248,7 +248,7 @@ export class HomePageComponent implements OnInit {
       });
   }
 
-  /** Opt-in: downloads the page and asks Claude; may turn the verdict to Unsafe. */
+  /** Opt-in: downloads the page and checks it for phishing signs; may turn the verdict to Unsafe. */
   protected runDeepScan(): void {
     const current = this.result();
     if (!current || this.deepScanLoading()) return;

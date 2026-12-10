@@ -8,7 +8,7 @@ const VERDICT_LABELS = {
   inconclusive: 'Inconclusive',
 } as const;
 
-/** Opt-in AI deep scan: offers the scan, shows progress, then Claude's page verdict. */
+/** Opt-in deep scan: offers the scan, shows progress, then the page analysis verdict. */
 @Component({
   selector: 'app-deep-scan-panel',
   standalone: true,
@@ -21,10 +21,10 @@ export class DeepScanPanelComponent {
   readonly error = input<string | null>(null);
   readonly scanRequested = output<void>();
 
-  protected readonly ai = computed(() => this.deepScan()?.ai ?? null);
+  protected readonly analysis = computed(() => this.deepScan()?.analysis ?? null);
   protected readonly verdictLabel = computed(() => {
-    const ai = this.ai();
-    return ai ? VERDICT_LABELS[ai.verdict] : '';
+    const a = this.analysis();
+    return a ? VERDICT_LABELS[a.verdict] : '';
   });
   protected readonly externalForms = computed(
     () => this.deepScan()?.page.forms?.filter((f) => f.external) ?? [],

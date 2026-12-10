@@ -87,22 +87,23 @@ export interface DeepScanPage {
   metaRefresh?: string | null;
 }
 
-export interface DeepScanAi {
+export interface DeepScanAnalysis {
   verdict: 'phishing' | 'suspicious' | 'legitimate' | 'inconclusive';
   riskScore: number | null;
   impersonatedBrand: string | null;
   reasons: string[];
   summary: string;
-  model: string;
+  /** Name of the free, rules-based analysis engine. */
+  engine: string;
 }
 
-/** Result of the opt-in AI deep scan (page download + Claude analysis). */
+/** Result of the opt-in deep scan (page download + free rules-based analysis). */
 export interface DeepScanInfo {
   status: 'analyzed' | 'page_unavailable';
   message: string;
   page: DeepScanPage;
-  ai: DeepScanAi | null;
-  flaggedBy: ('url_model' | 'ai_page_analysis')[];
+  analysis: DeepScanAnalysis | null;
+  flaggedBy: ('url_model' | 'page_analysis')[];
 }
 
 export interface PredictResponse {
@@ -121,7 +122,7 @@ export interface PredictResponse {
   network?: HostNetworkInfo;
   siteCheck?: SiteCheckInfo;
   /** 'trusted_domain' when the verdict comes from the known-websites list, not the model. */
-  verdictSource?: 'model' | 'trusted_domain' | 'ai_page_analysis';
+  verdictSource?: 'model' | 'trusted_domain' | 'page_analysis';
   trustedDomain?: TrustedDomainInfo | null;
   /** The model's own verdict, kept for reference when the known-websites list overrides it. */
   modelPredictedClass?: PredictionClass;

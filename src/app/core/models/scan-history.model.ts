@@ -15,6 +15,6 @@ export interface ScanHistoryEntry {
   ip?: string | null;
   geo?: IpGeoLocation | null;
   features: LexicalFeatureItem[];
-  /** True once the page itself was analysed by the AI deep scan. */
+  /** True once the page itself was checked by the deep scan. */
   deepScanned?: boolean;
 }
