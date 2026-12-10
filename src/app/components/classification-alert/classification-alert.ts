@@ -15,4 +15,5 @@ export class ClassificationAlertComponent {
   readonly result = input.required<PredictResponse>();
 
   protected readonly isPhishing = computed(() => this.result().predictedLabel === 1);
+  protected readonly trusted = computed(() => this.result().trustedDomain ?? null);
 }

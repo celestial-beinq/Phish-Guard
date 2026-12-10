@@ -9,6 +9,7 @@ from flask import Blueprint, current_app, jsonify, request
 from app.schemas.response_builder import error_response
 from app.services.host_resolver import resolve_host
 from app.services.site_checker import check_site
+from app.services.trusted_domains import find_trusted_domain
 from app.services.url_validator import validate_url
 
 predict_bp = Blueprint("predict", __name__, url_prefix="/api")
@@ -59,6 +60,25 @@ def predict_url():
 
     result = prediction_service.predict(payload["url"], validation.normalized_url)
     result["outcome"] = "classified"
+    _apply_trusted_domain(result, host)
     result["siteCheck"] = site.to_dict()
     result["network"] = network
     return jsonify(result), 200
+
+
+def _apply_trusted_domain(result: dict, host: str) -> None:
+    """Mark well-known websites as safe, keeping the model's own score for reference."""
+    match = find_trusted_domain(host)
+    result["modelPredictedClass"] = result["predictedClass"]
+    result["trustedDomain"] = match.to_dict() if match else None
+    result["verdictSource"] = "trusted_domain" if match else "model"
+    if match is None:
+        return
+
+    result["predictedClass"] = "Legitimate"
+    result["predictedLabel"] = 0
+    result["message"] = (
+        f"{match.domain} is a well-known website (#{match.rank:,} on the Tranco list of the "
+        "world's most visited sites), so it is treated as safe. Still check the spelling of "
+        "the domain carefully: look-alike addresses are a common phishing trick."
+    )

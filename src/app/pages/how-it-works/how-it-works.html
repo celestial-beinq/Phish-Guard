@@ -54,7 +54,9 @@
           All nine features are computed purely from the characters of the URL. Before
           classifying, PhishGuard separately confirms the website exists (a DNS lookup and a
           headers-only connection check, never downloading page content); nothing from that check
-          feeds the model.
+          feeds the model. Websites on the Tranco list of the 50,000 most visited sites are
+          reported as safe without relying on the model, except hosts where anyone can publish
+          pages (free site builders, file sharing, URL shorteners).
         </p>
       </div>
 

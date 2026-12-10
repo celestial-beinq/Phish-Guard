@@ -116,3 +116,30 @@ def test_predict_stops_when_site_does_not_exist(tmp_path: Path, monkeypatch):
     assert body["siteCheck"]["reason"] == "dns_failed"
     assert "predictedClass" not in body
     assert "features" not in body
+
+
+@pytest.fixture
+def client(tmp_path: Path):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    return create_app(artifacts_path=artifact_file).test_client()
+
+
+def test_predict_trusts_well_known_domain_with_long_path(client):
+    url = "https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files"
+    response = client.post("/api/predict", json={"url": url})
+    assert response.status_code == 200
+    body = response.get_json()
+    assert body["predictedClass"] == "Legitimate"
+    assert body["predictedLabel"] == 0
+    assert body["verdictSource"] == "trusted_domain"
+    assert body["trustedDomain"]["domain"] == "github.com"
+    assert body["modelPredictedClass"] in {"Phishing", "Legitimate"}
+
+
+def test_predict_does_not_trust_lookalike_domain(client):
+    url = "http://paypal.com.secure-verify-login.example/update"
+    body = client.post("/api/predict", json={"url": url}).get_json()
+    assert body["verdictSource"] == "model"
+    assert body["trustedDomain"] is None
+    assert body["predictedClass"] == body["modelPredictedClass"]

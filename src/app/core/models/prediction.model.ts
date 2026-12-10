@@ -52,6 +52,13 @@ export interface SiteCheckInfo {
   httpStatus: number | null;
 }
 
+/** Set when the domain is on the known-websites (Tranco top sites) list. */
+export interface TrustedDomainInfo {
+  domain: string;
+  rank: number;
+  source: string;
+}
+
 export interface PredictResponse {
   outcome: 'classified';
   url: string;
@@ -67,6 +74,11 @@ export interface PredictResponse {
   /** DNS lookup of the host (informational only, not a model input). */
   network?: HostNetworkInfo;
   siteCheck?: SiteCheckInfo;
+  /** 'trusted_domain' when the verdict comes from the known-websites list, not the model. */
+  verdictSource?: 'model' | 'trusted_domain';
+  trustedDomain?: TrustedDomainInfo | null;
+  /** The model's own verdict, kept for reference when the known-websites list overrides it. */
+  modelPredictedClass?: PredictionClass;
   features: LexicalFeatureItem[];
   matchedKeywords: string[];
   responseTimeMs: number;

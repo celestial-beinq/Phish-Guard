@@ -5,10 +5,11 @@ from app.services.feature_extractor import extract_features_vector
 
 
 def test_section_3_6_3_illustration_url():
-    # Exact illustration vector from page 28 of the specification
+    # Illustration URL from page 28 of the specification. x1 is now the domain
+    # length (35 for "secure-login.paypal.com.example.net"), not the full URL length (54).
     url = "http://secure-login.paypal.com.example.net/verify?id=1"
     vec = extract_features_vector(url)
-    expected = np.array([54, 4, 1, 3, 0, 0, 3, 0, 2], dtype=np.float64)
+    expected = np.array([35, 4, 1, 3, 0, 0, 3, 0, 2], dtype=np.float64)
     assert np.array_equal(vec, expected)
 
 
@@ -27,3 +28,9 @@ def test_shortening_service_detection():
     vec = extract_features_vector(url)
     assert vec[5] == 1  # HTTPS
     assert vec[7] == 1  # Shortening host
+
+
+def test_domain_length_ignores_path_and_query():
+    short = extract_features_vector("https://en.wikipedia.org")
+    long = extract_features_vector("https://en.wikipedia.org/wiki/Logistic_regression?x=1")
+    assert short[0] == long[0] == len("en.wikipedia.org")

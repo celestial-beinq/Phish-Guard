@@ -1,22 +1,22 @@
 {
   "model": {
     "weights": [
-      9.520152573558045,
-      2.7199606313126705,
-      2.13909313235604,
-      -2.7263121899291183,
-      -0.014370388598186967,
-      -4.789241333105461,
-      0.4680041016711467,
-      0.46299730986943555,
-      1.306986932414701
+      1.3308726644206903,
+      5.651865498211675,
+      2.419268437276447,
+      -4.6591091298469705,
+      -0.04677832146061811,
+      -4.546624036992347,
+      0.5835663886462739,
+      0.48801524907316995,
+      4.436630130501914
     ],
-    "bias": 2.450949181176755,
+    "bias": 1.9299864404550784,
     "threshold": 0.5
   },
   "scaler": {
     "mean": [
-      35.39097484811148,
+      21.44938819730637,
       2.257297021710498,
       0.35024110974210815,
       1.1592333347495434,
@@ -27,7 +27,7 @@
       0.1658558864766113
     ],
     "stdDev": [
-      41.35322528565664,
+      9.125011507526258,
       0.9466323975763079,
       1.6292591016633649,
       0.6020506503422915,
@@ -45,28 +45,28 @@
     "testRecords": 47074,
     "threshold": 0.5,
     "confusionMatrix": {
-      "tp": 17366,
-      "fp": 740,
-      "fn": 2738,
-      "tn": 26230,
+      "tp": 16458,
+      "fp": 705,
+      "fn": 3646,
+      "tn": 26265,
       "total": 47074
     },
     "metrics": {
-      "accuracy": 0.926116,
-      "precision": 0.95913,
-      "recall": 0.863808,
-      "f1Score": 0.908977,
-      "specificity": 0.972562,
-      "falsePositiveRate": 0.027438,
-      "falseNegativeRate": 0.136192
+      "accuracy": 0.907571,
+      "precision": 0.958923,
+      "recall": 0.818643,
+      "f1Score": 0.883248,
+      "specificity": 0.97386,
+      "falsePositiveRate": 0.02614,
+      "falseNegativeRate": 0.181357
     },
-    "trainedAt": "2026-12-05T21:21:32.610224+00:00"
+    "trainedAt": "2026-12-10T09:38:05.018055+00:00"
   },
   "parametersSummary": {
-    "bias": 2.450949,
+    "bias": 1.929986,
     "learningRate": 1.0,
     "maxEpochs": 5000,
-    "epochsCompleted": 4723,
+    "epochsCompleted": 5000,
     "tolerance": 1e-07,
     "trainSize": 188296,
     "testSize": 47074,
@@ -74,18 +74,18 @@
     "parameters": [
       {
         "symbol": "x1",
-        "key": "url_length",
-        "name": "URL length",
-        "weight": 9.520153,
-        "mean": 35.390975,
-        "stdDev": 41.353225,
+        "key": "host_length",
+        "name": "Domain length",
+        "weight": 1.330873,
+        "mean": 21.449388,
+        "stdDev": 9.125012,
         "direction": "phishing"
       },
       {
         "symbol": "x2",
         "key": "dot_count",
         "name": "Number of dots",
-        "weight": 2.719961,
+        "weight": 5.651865,
         "mean": 2.257297,
         "stdDev": 0.946632,
         "direction": "phishing"
@@ -94,7 +94,7 @@
         "symbol": "x3",
         "key": "hyphen_count",
         "name": "Number of hyphens",
-        "weight": 2.139093,
+        "weight": 2.419268,
         "mean": 0.350241,
         "stdDev": 1.629259,
         "direction": "phishing"
@@ -103,7 +103,7 @@
         "symbol": "x4",
         "key": "subdomain_count",
         "name": "Number of subdomains",
-        "weight": -2.726312,
+        "weight": -4.659109,
         "mean": 1.159233,
         "stdDev": 0.602051,
         "direction": "legitimate"
@@ -112,7 +112,7 @@
         "symbol": "x5",
         "key": "has_ip_in_host",
         "name": "IP address in host",
-        "weight": -0.01437,
+        "weight": -0.046778,
         "mean": 0.002581,
         "stdDev": 0.050738,
         "direction": "legitimate"
@@ -121,7 +121,7 @@
         "symbol": "x6",
         "key": "uses_https",
         "name": "Use of HTTPS",
-        "weight": -4.789241,
+        "weight": -4.546624,
         "mean": 0.780978,
         "stdDev": 0.413584,
         "direction": "legitimate"
@@ -130,7 +130,7 @@
         "symbol": "x7",
         "key": "suspicious_keyword_count",
         "name": "Suspicious keywords",
-        "weight": 0.468004,
+        "weight": 0.583566,
         "mean": 0.037122,
         "stdDev": 0.225613,
         "direction": "phishing"
@@ -139,7 +139,7 @@
         "symbol": "x8",
         "key": "is_shortening_service",
         "name": "Shortening service",
-        "weight": 0.462997,
+        "weight": 0.488015,
         "mean": 0.002432,
         "stdDev": 0.049259,
         "direction": "phishing"
@@ -148,7 +148,7 @@
         "symbol": "x9",
         "key": "special_char_count",
         "name": "Special characters",
-        "weight": 1.306987,
+        "weight": 4.43663,
         "mean": 0.165856,
         "stdDev": 2.10892,
         "direction": "phishing"
@@ -160,800 +160,800 @@
         "cost": 0.693147
       },
       {
-        "epoch": 24,
-        "cost": 0.312961
+        "epoch": 26,
+        "cost": 0.320093
       },
       {
-        "epoch": 48,
-        "cost": 0.274846
+        "epoch": 51,
+        "cost": 0.297405
       },
       {
-        "epoch": 72,
-        "cost": 0.257528
+        "epoch": 76,
+        "cost": 0.28732
       },
       {
-        "epoch": 95,
-        "cost": 0.2476
+        "epoch": 101,
+        "cost": 0.281278
       },
       {
-        "epoch": 119,
-        "cost": 0.240527
+        "epoch": 126,
+        "cost": 0.277162
       },
       {
-        "epoch": 143,
-        "cost": 0.235334
+        "epoch": 151,
+        "cost": 0.274144
       },
       {
-        "epoch": 167,
-        "cost": 0.231303
+        "epoch": 176,
+        "cost": 0.271819
       },
       {
-        "epoch": 190,
-        "cost": 0.228175
+        "epoch": 201,
+        "cost": 0.269964
       },
       {
-        "epoch": 214,
-        "cost": 0.225457
+        "epoch": 227,
+        "cost": 0.26839
       },
       {
-        "epoch": 238,
-        "cost": 0.223156
+        "epoch": 252,
+        "cost": 0.267128
       },
       {
-        "epoch": 262,
-        "cost": 0.221174
+        "epoch": 277,
+        "cost": 0.266056
       },
       {
-        "epoch": 285,
-        "cost": 0.219515
+        "epoch": 302,
+        "cost": 0.265132
       },
       {
-        "epoch": 309,
-        "cost": 0.217986
+        "epoch": 327,
+        "cost": 0.264327
       },
       {
-        "epoch": 333,
-        "cost": 0.216629
+        "epoch": 352,
+        "cost": 0.26362
       },
       {
-        "epoch": 356,
-        "cost": 0.215464
+        "epoch": 377,
+        "cost": 0.262993
       },
       {
-        "epoch": 380,
-        "cost": 0.214369
-      },
-      {
-        "epoch": 404,
-        "cost": 0.21338
+        "epoch": 402,
+        "cost": 0.262433
       },
       {
         "epoch": 428,
-        "cost": 0.212484
+        "cost": 0.261912
       },
       {
-        "epoch": 451,
-        "cost": 0.211701
+        "epoch": 453,
+        "cost": 0.261461
       },
       {
-        "epoch": 475,
-        "cost": 0.210953
+        "epoch": 478,
+        "cost": 0.261051
       },
       {
-        "epoch": 499,
-        "cost": 0.210269
+        "epoch": 503,
+        "cost": 0.260678
       },
       {
-        "epoch": 523,
-        "cost": 0.209641
+        "epoch": 528,
+        "cost": 0.260337
       },
       {
-        "epoch": 546,
-        "cost": 0.209087
+        "epoch": 553,
+        "cost": 0.260023
       },
       {
-        "epoch": 570,
-        "cost": 0.208553
+        "epoch": 578,
+        "cost": 0.259734
       },
       {
-        "epoch": 594,
-        "cost": 0.20806
+        "epoch": 603,
+        "cost": 0.259467
       },
       {
-        "epoch": 617,
-        "cost": 0.207622
+        "epoch": 629,
+        "cost": 0.25921
       },
       {
-        "epoch": 641,
-        "cost": 0.207198
+        "epoch": 654,
+        "cost": 0.25898
       },
       {
-        "epoch": 665,
-        "cost": 0.206804
+        "epoch": 679,
+        "cost": 0.258766
       },
       {
-        "epoch": 689,
-        "cost": 0.206438
+        "epoch": 704,
+        "cost": 0.258566
       },
       {
-        "epoch": 712,
-        "cost": 0.206112
+        "epoch": 729,
+        "cost": 0.258379
       },
       {
-        "epoch": 736,
-        "cost": 0.205794
+        "epoch": 754,
+        "cost": 0.258204
       },
       {
-        "epoch": 760,
-        "cost": 0.205497
+        "epoch": 779,
+        "cost": 0.258038
       },
       {
-        "epoch": 784,
-        "cost": 0.20522
+        "epoch": 804,
+        "cost": 0.257883
       },
       {
-        "epoch": 807,
-        "cost": 0.204972
-      },
-      {
-        "epoch": 831,
-        "cost": 0.204729
+        "epoch": 829,
+        "cost": 0.257736
       },
       {
         "epoch": 855,
-        "cost": 0.204501
+        "cost": 0.257592
       },
       {
-        "epoch": 878,
-        "cost": 0.204296
+        "epoch": 880,
+        "cost": 0.257461
       },
       {
-        "epoch": 902,
-        "cost": 0.204096
+        "epoch": 905,
+        "cost": 0.257336
       },
       {
-        "epoch": 926,
-        "cost": 0.203907
+        "epoch": 930,
+        "cost": 0.257218
       },
       {
-        "epoch": 950,
-        "cost": 0.20373
+        "epoch": 955,
+        "cost": 0.257106
       },
       {
-        "epoch": 973,
-        "cost": 0.20357
+        "epoch": 980,
+        "cost": 0.256999
       },
       {
-        "epoch": 997,
-        "cost": 0.203412
+        "epoch": 1005,
+        "cost": 0.256897
       },
       {
-        "epoch": 1021,
-        "cost": 0.203264
+        "epoch": 1030,
+        "cost": 0.2568
       },
       {
-        "epoch": 1045,
-        "cost": 0.203124
+        "epoch": 1056,
+        "cost": 0.256703
       },
       {
-        "epoch": 1068,
-        "cost": 0.202998
+        "epoch": 1081,
+        "cost": 0.256614
       },
       {
-        "epoch": 1092,
-        "cost": 0.202873
+        "epoch": 1106,
+        "cost": 0.256529
       },
       {
-        "epoch": 1116,
-        "cost": 0.202755
+        "epoch": 1131,
+        "cost": 0.256448
       },
       {
-        "epoch": 1139,
-        "cost": 0.202648
+        "epoch": 1156,
+        "cost": 0.256369
       },
       {
-        "epoch": 1163,
-        "cost": 0.202542
+        "epoch": 1181,
+        "cost": 0.256294
       },
       {
-        "epoch": 1187,
-        "cost": 0.202442
+        "epoch": 1206,
+        "cost": 0.256222
       },
       {
-        "epoch": 1211,
-        "cost": 0.202347
+        "epoch": 1231,
+        "cost": 0.256152
       },
       {
-        "epoch": 1234,
-        "cost": 0.202261
-      },
-      {
-        "epoch": 1258,
-        "cost": 0.202176
+        "epoch": 1257,
+        "cost": 0.256083
       },
       {
         "epoch": 1282,
-        "cost": 0.202095
+        "cost": 0.256019
       },
       {
-        "epoch": 1306,
-        "cost": 0.202018
+        "epoch": 1307,
+        "cost": 0.255956
       },
       {
-        "epoch": 1329,
-        "cost": 0.201948
+        "epoch": 1332,
+        "cost": 0.255897
       },
       {
-        "epoch": 1353,
-        "cost": 0.201878
+        "epoch": 1357,
+        "cost": 0.255839
       },
       {
-        "epoch": 1377,
-        "cost": 0.201812
+        "epoch": 1382,
+        "cost": 0.255783
       },
       {
-        "epoch": 1400,
-        "cost": 0.201751
+        "epoch": 1407,
+        "cost": 0.255729
       },
       {
-        "epoch": 1424,
-        "cost": 0.201691
+        "epoch": 1432,
+        "cost": 0.255677
       },
       {
-        "epoch": 1448,
-        "cost": 0.201634
+        "epoch": 1457,
+        "cost": 0.255626
       },
       {
-        "epoch": 1472,
-        "cost": 0.20158
+        "epoch": 1483,
+        "cost": 0.255575
       },
       {
-        "epoch": 1495,
-        "cost": 0.20153
+        "epoch": 1508,
+        "cost": 0.255528
       },
       {
-        "epoch": 1519,
-        "cost": 0.20148
+        "epoch": 1533,
+        "cost": 0.255482
       },
       {
-        "epoch": 1543,
-        "cost": 0.201433
+        "epoch": 1558,
+        "cost": 0.255437
       },
       {
-        "epoch": 1567,
-        "cost": 0.201388
+        "epoch": 1583,
+        "cost": 0.255394
       },
       {
-        "epoch": 1590,
-        "cost": 0.201346
+        "epoch": 1608,
+        "cost": 0.255352
       },
       {
-        "epoch": 1614,
-        "cost": 0.201305
+        "epoch": 1633,
+        "cost": 0.255311
       },
       {
-        "epoch": 1638,
-        "cost": 0.201265
+        "epoch": 1658,
+        "cost": 0.255271
       },
       {
-        "epoch": 1662,
-        "cost": 0.201228
-      },
-      {
-        "epoch": 1685,
-        "cost": 0.201193
+        "epoch": 1684,
+        "cost": 0.255231
       },
       {
         "epoch": 1709,
-        "cost": 0.201158
+        "cost": 0.255194
       },
       {
-        "epoch": 1733,
-        "cost": 0.201125
+        "epoch": 1734,
+        "cost": 0.255157
       },
       {
-        "epoch": 1756,
-        "cost": 0.201094
+        "epoch": 1759,
+        "cost": 0.255122
       },
       {
-        "epoch": 1780,
-        "cost": 0.201064
+        "epoch": 1784,
+        "cost": 0.255087
       },
       {
-        "epoch": 1804,
-        "cost": 0.201034
+        "epoch": 1809,
+        "cost": 0.255053
       },
       {
-        "epoch": 1828,
-        "cost": 0.201006
+        "epoch": 1834,
+        "cost": 0.255021
       },
       {
-        "epoch": 1851,
-        "cost": 0.20098
+        "epoch": 1859,
+        "cost": 0.254989
       },
       {
-        "epoch": 1875,
-        "cost": 0.200954
+        "epoch": 1885,
+        "cost": 0.254956
       },
       {
-        "epoch": 1899,
-        "cost": 0.200929
+        "epoch": 1910,
+        "cost": 0.254926
       },
       {
-        "epoch": 1923,
-        "cost": 0.200905
+        "epoch": 1935,
+        "cost": 0.254896
       },
       {
-        "epoch": 1946,
-        "cost": 0.200883
+        "epoch": 1960,
+        "cost": 0.254867
       },
       {
-        "epoch": 1970,
-        "cost": 0.200861
+        "epoch": 1985,
+        "cost": 0.254839
       },
       {
-        "epoch": 1994,
-        "cost": 0.200839
+        "epoch": 2010,
+        "cost": 0.254811
       },
       {
-        "epoch": 2017,
-        "cost": 0.20082
+        "epoch": 2035,
+        "cost": 0.254784
       },
       {
-        "epoch": 2041,
-        "cost": 0.2008
+        "epoch": 2060,
+        "cost": 0.254758
       },
       {
-        "epoch": 2065,
-        "cost": 0.20078
+        "epoch": 2086,
+        "cost": 0.254731
       },
       {
-        "epoch": 2089,
-        "cost": 0.200762
-      },
-      {
-        "epoch": 2112,
-        "cost": 0.200745
+        "epoch": 2111,
+        "cost": 0.254705
       },
       {
         "epoch": 2136,
-        "cost": 0.200728
+        "cost": 0.254681
       },
       {
-        "epoch": 2160,
-        "cost": 0.200711
+        "epoch": 2161,
+        "cost": 0.254657
       },
       {
-        "epoch": 2184,
-        "cost": 0.200695
+        "epoch": 2186,
+        "cost": 0.254633
       },
       {
-        "epoch": 2207,
-        "cost": 0.20068
+        "epoch": 2211,
+        "cost": 0.25461
       },
       {
-        "epoch": 2231,
-        "cost": 0.200665
+        "epoch": 2236,
+        "cost": 0.254587
       },
       {
-        "epoch": 2255,
-        "cost": 0.20065
+        "epoch": 2261,
+        "cost": 0.254565
       },
       {
-        "epoch": 2278,
-        "cost": 0.200637
+        "epoch": 2286,
+        "cost": 0.254543
       },
       {
-        "epoch": 2302,
-        "cost": 0.200623
+        "epoch": 2312,
+        "cost": 0.254521
       },
       {
-        "epoch": 2326,
-        "cost": 0.20061
+        "epoch": 2337,
+        "cost": 0.2545
       },
       {
-        "epoch": 2350,
-        "cost": 0.200597
+        "epoch": 2362,
+        "cost": 0.25448
       },
       {
-        "epoch": 2373,
-        "cost": 0.200585
+        "epoch": 2387,
+        "cost": 0.25446
       },
       {
-        "epoch": 2397,
-        "cost": 0.200573
+        "epoch": 2412,
+        "cost": 0.25444
       },
       {
-        "epoch": 2421,
-        "cost": 0.200561
+        "epoch": 2437,
+        "cost": 0.254421
       },
       {
-        "epoch": 2445,
-        "cost": 0.20055
+        "epoch": 2462,
+        "cost": 0.254402
       },
       {
-        "epoch": 2468,
-        "cost": 0.200539
+        "epoch": 2487,
+        "cost": 0.254383
       },
       {
-        "epoch": 2492,
-        "cost": 0.200529
+        "epoch": 2513,
+        "cost": 0.254364
       },
       {
-        "epoch": 2516,
-        "cost": 0.200518
-      },
-      {
-        "epoch": 2539,
-        "cost": 0.200508
+        "epoch": 2538,
+        "cost": 0.254347
       },
       {
         "epoch": 2563,
-        "cost": 0.200499
+        "cost": 0.254329
       },
       {
-        "epoch": 2587,
-        "cost": 0.200489
+        "epoch": 2588,
+        "cost": 0.254312
       },
       {
-        "epoch": 2611,
-        "cost": 0.20048
+        "epoch": 2613,
+        "cost": 0.254295
       },
       {
-        "epoch": 2634,
-        "cost": 0.200471
+        "epoch": 2638,
+        "cost": 0.254278
       },
       {
-        "epoch": 2658,
-        "cost": 0.200462
+        "epoch": 2663,
+        "cost": 0.254262
       },
       {
-        "epoch": 2682,
-        "cost": 0.200453
+        "epoch": 2688,
+        "cost": 0.254246
       },
       {
-        "epoch": 2706,
-        "cost": 0.200445
+        "epoch": 2714,
+        "cost": 0.254229
       },
       {
-        "epoch": 2729,
-        "cost": 0.200437
+        "epoch": 2739,
+        "cost": 0.254214
       },
       {
-        "epoch": 2753,
-        "cost": 0.200429
+        "epoch": 2764,
+        "cost": 0.254199
       },
       {
-        "epoch": 2777,
-        "cost": 0.200421
+        "epoch": 2789,
+        "cost": 0.254184
       },
       {
-        "epoch": 2800,
-        "cost": 0.200414
+        "epoch": 2814,
+        "cost": 0.254169
       },
       {
-        "epoch": 2824,
-        "cost": 0.200406
+        "epoch": 2839,
+        "cost": 0.254154
       },
       {
-        "epoch": 2848,
-        "cost": 0.200399
+        "epoch": 2864,
+        "cost": 0.25414
       },
       {
-        "epoch": 2872,
-        "cost": 0.200392
+        "epoch": 2889,
+        "cost": 0.254126
       },
       {
-        "epoch": 2895,
-        "cost": 0.200385
+        "epoch": 2914,
+        "cost": 0.254112
       },
       {
-        "epoch": 2919,
-        "cost": 0.200379
+        "epoch": 2940,
+        "cost": 0.254098
       },
       {
-        "epoch": 2943,
-        "cost": 0.200372
-      },
-      {
-        "epoch": 2967,
-        "cost": 0.200365
+        "epoch": 2965,
+        "cost": 0.254085
       },
       {
         "epoch": 2990,
-        "cost": 0.200359
+        "cost": 0.254072
       },
       {
-        "epoch": 3014,
-        "cost": 0.200353
+        "epoch": 3015,
+        "cost": 0.254059
       },
       {
-        "epoch": 3038,
-        "cost": 0.200347
+        "epoch": 3040,
+        "cost": 0.254046
       },
       {
-        "epoch": 3061,
-        "cost": 0.200341
+        "epoch": 3065,
+        "cost": 0.254034
       },
       {
-        "epoch": 3085,
-        "cost": 0.200335
+        "epoch": 3090,
+        "cost": 0.254021
       },
       {
-        "epoch": 3109,
-        "cost": 0.200329
+        "epoch": 3115,
+        "cost": 0.254009
       },
       {
-        "epoch": 3133,
-        "cost": 0.200324
+        "epoch": 3141,
+        "cost": 0.253997
       },
       {
-        "epoch": 3156,
-        "cost": 0.200319
+        "epoch": 3166,
+        "cost": 0.253985
       },
       {
-        "epoch": 3180,
-        "cost": 0.200313
+        "epoch": 3191,
+        "cost": 0.253973
       },
       {
-        "epoch": 3204,
-        "cost": 0.200308
+        "epoch": 3216,
+        "cost": 0.253962
       },
       {
-        "epoch": 3228,
-        "cost": 0.200302
+        "epoch": 3241,
+        "cost": 0.25395
       },
       {
-        "epoch": 3251,
-        "cost": 0.200298
+        "epoch": 3266,
+        "cost": 0.253939
       },
       {
-        "epoch": 3275,
-        "cost": 0.200292
+        "epoch": 3291,
+        "cost": 0.253928
       },
       {
-        "epoch": 3299,
-        "cost": 0.200287
+        "epoch": 3316,
+        "cost": 0.253917
       },
       {
-        "epoch": 3323,
-        "cost": 0.200283
+        "epoch": 3342,
+        "cost": 0.253906
       },
       {
-        "epoch": 3346,
-        "cost": 0.200278
+        "epoch": 3367,
+        "cost": 0.253896
       },
       {
-        "epoch": 3370,
-        "cost": 0.200273
-      },
-      {
-        "epoch": 3394,
-        "cost": 0.200269
+        "epoch": 3392,
+        "cost": 0.253885
       },
       {
         "epoch": 3417,
-        "cost": 0.200264
+        "cost": 0.253875
       },
       {
-        "epoch": 3441,
-        "cost": 0.20026
+        "epoch": 3442,
+        "cost": 0.253865
       },
       {
-        "epoch": 3465,
-        "cost": 0.200255
+        "epoch": 3467,
+        "cost": 0.253855
       },
       {
-        "epoch": 3489,
-        "cost": 0.200251
+        "epoch": 3492,
+        "cost": 0.253845
       },
       {
-        "epoch": 3512,
-        "cost": 0.200247
+        "epoch": 3517,
+        "cost": 0.253836
       },
       {
-        "epoch": 3536,
-        "cost": 0.200243
+        "epoch": 3543,
+        "cost": 0.253826
       },
       {
-        "epoch": 3560,
-        "cost": 0.200238
+        "epoch": 3568,
+        "cost": 0.253816
       },
       {
-        "epoch": 3584,
-        "cost": 0.200234
+        "epoch": 3593,
+        "cost": 0.253807
       },
       {
-        "epoch": 3607,
-        "cost": 0.20023
+        "epoch": 3618,
+        "cost": 0.253798
       },
       {
-        "epoch": 3631,
-        "cost": 0.200226
+        "epoch": 3643,
+        "cost": 0.253789
       },
       {
-        "epoch": 3655,
-        "cost": 0.200222
+        "epoch": 3668,
+        "cost": 0.25378
       },
       {
-        "epoch": 3678,
-        "cost": 0.200219
+        "epoch": 3693,
+        "cost": 0.253771
       },
       {
-        "epoch": 3702,
-        "cost": 0.200215
+        "epoch": 3718,
+        "cost": 0.253762
       },
       {
-        "epoch": 3726,
-        "cost": 0.200211
+        "epoch": 3743,
+        "cost": 0.253754
       },
       {
-        "epoch": 3750,
-        "cost": 0.200207
+        "epoch": 3769,
+        "cost": 0.253745
       },
       {
-        "epoch": 3773,
-        "cost": 0.200204
+        "epoch": 3794,
+        "cost": 0.253736
       },
       {
-        "epoch": 3797,
-        "cost": 0.2002
+        "epoch": 3819,
+        "cost": 0.253728
       },
       {
-        "epoch": 3821,
-        "cost": 0.200197
+        "epoch": 3844,
+        "cost": 0.25372
       },
       {
-        "epoch": 3845,
-        "cost": 0.200193
+        "epoch": 3869,
+        "cost": 0.253712
       },
       {
-        "epoch": 3868,
-        "cost": 0.20019
+        "epoch": 3894,
+        "cost": 0.253704
       },
       {
-        "epoch": 3892,
-        "cost": 0.200186
+        "epoch": 3919,
+        "cost": 0.253696
       },
       {
-        "epoch": 3916,
-        "cost": 0.200183
+        "epoch": 3944,
+        "cost": 0.253688
       },
       {
-        "epoch": 3939,
-        "cost": 0.20018
+        "epoch": 3970,
+        "cost": 0.25368
       },
       {
-        "epoch": 3963,
-        "cost": 0.200176
+        "epoch": 3995,
+        "cost": 0.253672
       },
       {
-        "epoch": 3987,
-        "cost": 0.200173
+        "epoch": 4020,
+        "cost": 0.253665
       },
       {
-        "epoch": 4011,
-        "cost": 0.20017
+        "epoch": 4045,
+        "cost": 0.253657
       },
       {
-        "epoch": 4034,
-        "cost": 0.200167
+        "epoch": 4070,
+        "cost": 0.25365
       },
       {
-        "epoch": 4058,
-        "cost": 0.200163
+        "epoch": 4095,
+        "cost": 0.253643
       },
       {
-        "epoch": 4082,
-        "cost": 0.20016
+        "epoch": 4120,
+        "cost": 0.253636
       },
       {
-        "epoch": 4106,
-        "cost": 0.200157
+        "epoch": 4145,
+        "cost": 0.253629
       },
       {
-        "epoch": 4129,
-        "cost": 0.200154
+        "epoch": 4171,
+        "cost": 0.253621
       },
       {
-        "epoch": 4153,
-        "cost": 0.200151
+        "epoch": 4196,
+        "cost": 0.253614
       },
       {
-        "epoch": 4177,
-        "cost": 0.200148
+        "epoch": 4221,
+        "cost": 0.253607
       },
       {
-        "epoch": 4200,
-        "cost": 0.200145
+        "epoch": 4246,
+        "cost": 0.253601
       },
       {
-        "epoch": 4224,
-        "cost": 0.200142
+        "epoch": 4271,
+        "cost": 0.253594
       },
       {
-        "epoch": 4248,
-        "cost": 0.200139
+        "epoch": 4296,
+        "cost": 0.253587
       },
       {
-        "epoch": 4272,
-        "cost": 0.200137
+        "epoch": 4321,
+        "cost": 0.253581
       },
       {
-        "epoch": 4295,
-        "cost": 0.200134
+        "epoch": 4346,
+        "cost": 0.253574
       },
       {
-        "epoch": 4319,
-        "cost": 0.200131
+        "epoch": 4371,
+        "cost": 0.253568
       },
       {
-        "epoch": 4343,
-        "cost": 0.200128
+        "epoch": 4397,
+        "cost": 0.253561
       },
       {
-        "epoch": 4367,
-        "cost": 0.200125
+        "epoch": 4422,
+        "cost": 0.253555
       },
       {
-        "epoch": 4390,
-        "cost": 0.200123
+        "epoch": 4447,
+        "cost": 0.253549
       },
       {
-        "epoch": 4414,
-        "cost": 0.20012
+        "epoch": 4472,
+        "cost": 0.253542
       },
       {
-        "epoch": 4438,
-        "cost": 0.200117
+        "epoch": 4497,
+        "cost": 0.253536
       },
       {
-        "epoch": 4461,
-        "cost": 0.200115
+        "epoch": 4522,
+        "cost": 0.25353
       },
       {
-        "epoch": 4485,
-        "cost": 0.200112
+        "epoch": 4547,
+        "cost": 0.253524
       },
       {
-        "epoch": 4509,
-        "cost": 0.20011
+        "epoch": 4572,
+        "cost": 0.253518
       },
       {
-        "epoch": 4533,
-        "cost": 0.200107
+        "epoch": 4598,
+        "cost": 0.253512
       },
       {
-        "epoch": 4556,
-        "cost": 0.200105
+        "epoch": 4623,
+        "cost": 0.253507
       },
       {
-        "epoch": 4580,
-        "cost": 0.200102
+        "epoch": 4648,
+        "cost": 0.253501
       },
       {
-        "epoch": 4604,
-        "cost": 0.2001
+        "epoch": 4673,
+        "cost": 0.253495
       },
       {
-        "epoch": 4628,
-        "cost": 0.200097
-      },
-      {
-        "epoch": 4651,
-        "cost": 0.200095
-      },
-      {
-        "epoch": 4675,
-        "cost": 0.200092
-      },
-      {
-        "epoch": 4699,
-        "cost": 0.20009
+        "epoch": 4698,
+        "cost": 0.25349
       },
       {
         "epoch": 4723,
-        "cost": 0.200087
+        "cost": 0.253484
+      },
+      {
+        "epoch": 4748,
+        "cost": 0.253478
+      },
+      {
+        "epoch": 4773,
+        "cost": 0.253473
+      },
+      {
+        "epoch": 4799,
+        "cost": 0.253467
+      },
+      {
+        "epoch": 4824,
+        "cost": 0.253462
+      },
+      {
+        "epoch": 4849,
+        "cost": 0.253457
+      },
+      {
+        "epoch": 4874,
+        "cost": 0.253452
+      },
+      {
+        "epoch": 4899,
+        "cost": 0.253446
+      },
+      {
+        "epoch": 4924,
+        "cost": 0.253441
+      },
+      {
+        "epoch": 4949,
+        "cost": 0.253436
+      },
+      {
+        "epoch": 4974,
+        "cost": 0.253431
+      },
+      {
+        "epoch": 5000,
+        "cost": 0.253426
       }
     ]
   }
