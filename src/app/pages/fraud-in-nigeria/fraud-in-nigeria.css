@@ -128,63 +128,6 @@
   color: #ffffff;
 }
 
-/* Section text */
-.fn-h2 {
-  margin-bottom: 1.5rem;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-
-.fn-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem 3rem;
-  margin-bottom: 1.5rem;
-}
-
-.fn-intro-lead {
-  margin: 0;
-  font-family: var(--pg-font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.fn-intro-copy {
-  margin: 0;
-  color: var(--c-muted);
-}
-
-.fn-hand {
-  margin-bottom: 2rem;
-  font-weight: 500;
-  color: var(--c-accent);
-}
-
-/* Paper notes with tape */
-.fn-note {
-  position: relative;
-  padding: 1.75rem 1.5rem 1.5rem;
-  border-radius: 4px;
-  background-color: #fffdf9;
-  box-shadow: 0 18px 40px -22px rgba(17, 17, 17, 0.35);
-}
-
-.fn-tape {
-  position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  width: 5rem;
-  height: 1.4rem;
-  background-color: rgba(255, 75, 66, 0.55);
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.fn-tape.is-soft {
-  background-color: rgba(255, 75, 66, 0.3);
-}
-
 .fn-stats {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
