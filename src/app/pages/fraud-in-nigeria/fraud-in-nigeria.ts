@@ -17,7 +17,7 @@ interface Stage {
   body: string;
 }
 
-/** Context page: fraud culture in Nigeria (figures from Selar's Smart Hustle report, 2026). */
+/** Context page: fraud culture in Nigeria (figures from the 2026 report Understanding Fraud Culture in Nigeria). */
 @Component({
   selector: 'app-fraud-in-nigeria-page',
   standalone: true,
