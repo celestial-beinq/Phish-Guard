@@ -54,51 +54,8 @@
   }
 }
 
-/* Opening words rise in one after another on load */
-.c-rise {
-  display: inline-block;
-  animation: c-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 90ms + 100ms);
-}
-
-.c-typed-line.c-rise {
-  display: block;
-}
-
-@keyframes c-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(6px);
-  }
-}
-
-/* Threat word: each new word slides up into place */
-.c-swap {
-  position: relative;
-  padding-bottom: 0.08em;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.c-swap-word {
-  display: inline-block;
-  font-style: italic;
-  background-image: linear-gradient(transparent 62%, rgba(255, 26, 38, 0.16) 62%);
-  animation: c-swap-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes c-swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.7em);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .c-caret,
-  .c-rise,
-  .c-swap-word {
+  .c-caret {
     animation: none;
   }
 }

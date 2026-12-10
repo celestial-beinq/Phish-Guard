@@ -75,17 +75,14 @@ export class HomePageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
 
-  /** Phrases cycled by the hero typewriter, each paired with the threat word before it. */
+  /** Phrases cycled by the hero typewriter. */
   private readonly typedPhrases = [
     'steals your password.',
     'fakes your bank.',
     'hijacks your login.',
     'fools your team.',
   ] as const;
-  private readonly leadWords = ['scam', 'phish', 'fake link', 'fraud'] as const;
   protected readonly typedText = signal<string>(this.typedPhrases[0]);
-  /** Swaps with a slide-in each time a new phrase starts typing. */
-  protected readonly leadWord = signal<string>(this.leadWords[0]);
 
   protected readonly prefillUrl = signal<string>('');
   protected readonly isLoading = signal<boolean>(false);
@@ -211,7 +208,6 @@ export class HomePageComponent implements OnInit {
         if (chars === 0) {
           deleting = false;
           phrase = (phrase + 1) % this.typedPhrases.length;
-          this.leadWord.set(this.leadWords[phrase]);
           delay = GAP_MS;
         } else {
           delay = DELETE_MS;
