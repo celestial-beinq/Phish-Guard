@@ -1,0 +1,33 @@
+<section class="c-section c-section-muted st-grid">
+  <div class="container">
+    <h2 class="fn-h2">The scams have evolved</h2>
+    <div class="fn-intro">
+      <p class="fn-intro-lead">Different methods. The same human cost.</p>
+      <div class="fn-intro-copy">
+        <p class="mb-2">
+          Online fraud has moved far beyond the emails and advance-fee schemes that first made
+          Nigeria's cybercrime problem internationally notorious.
+        </p>
+        <p class="mb-0 st-strong">
+          Today's schemes are more specialised, more personal and increasingly difficult for victims
+          to identify. From romance scams and sextortion to business email compromise and fake
+          investment platforms, fraud takes many forms.
+        </p>
+      </div>
+    </div>
+
+    <p class="fn-script mb-4">Also covered in the report</p>
+    <ul class="st-cards">
+      @for (t of types; track t.label) {
+        <li class="fn-note st-card" [class.is-phishing]="t.label === 'Phishing links'">
+          <span class="fn-tape is-soft" aria-hidden="true"></span>
+          <span class="st-icon" aria-hidden="true"><i class="bi {{ t.icon }}"></i></span>
+          <span class="st-label">{{ t.label }}</span>
+          @if (t.label === 'Phishing links') {
+            <span class="st-flag">What PhishGuard checks</span>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>
