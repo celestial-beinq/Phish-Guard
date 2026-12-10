@@ -38,9 +38,22 @@
       </div>
     </div>
 
-    <ul class="sh-keys" aria-hidden="true">
-      @for (k of keys; track k) {
-        <li><i class="bi {{ k }}"></i></li>
+    <ul #keyRow class="sh-keys" aria-hidden="true">
+      @for (k of keys; track k; let i = $index; let even = $even) {
+        <li class="sh-slot">
+          <div
+            #keyEl
+            class="sh-key"
+            [style.--d]="i * 0.07 + 's'"
+            [style.--tilt]="even ? '-6deg' : '5deg'"
+            [style.--y]="even ? '0rem' : '0.4rem'"
+            (pointermove)="onKeyMove($event, keyEl)"
+          >
+            <div class="sh-kb" [style.--kd]="i * 0.25 + 's'">
+              <span class="sh-face"><i class="bi {{ k }}"></i></span>
+            </div>
+          </div>
+        </li>
       }
     </ul>
   </div>

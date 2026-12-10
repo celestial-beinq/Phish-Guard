@@ -155,39 +155,99 @@
   list-style: none;
 }
 
-.sh-keys li {
-  display: grid;
-  place-items: center;
+/* Slot keeps the key's place in the row while it is being thrown around */
+.sh-slot {
   width: 3.4rem;
   height: 3.4rem;
+}
+
+/* The part that flies. Pops in when the row scrolls into view (staggered by --d). */
+.sh-key {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.sh-keys:not(.is-in) .sh-key {
+  opacity: 0;
+  scale: 0.55;
+  rotate: -14deg;
+}
+
+.sh-key.is-free {
+  position: absolute;
+  z-index: 1;
+}
+
+/* Idle bob, staggered by --kd */
+.sh-kb {
+  width: 100%;
+  height: 100%;
+  animation: sh-bob 3.4s ease-in-out infinite;
+  animation-delay: var(--kd, 0s);
+}
+
+@keyframes sh-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.sh-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   border-radius: 12px;
   background-color: #fffaf2;
   box-shadow: 0 6px 0 #d8c9b4;
   color: var(--c-accent);
   font-size: 1.3rem;
-  /* Tilt and resting offset live in their own properties so the bounce can animate translate alone */
-  --y: 0rem;
   rotate: var(--tilt, -6deg);
-  translate: 0 var(--y);
+  translate: 0 var(--y, 0rem);
+  transition: transform 0.15s;
 }
 
-.sh-keys li:nth-child(odd) { --tilt: -6deg; }
-.sh-keys li:nth-child(even) { --tilt: 5deg; --y: 0.4rem; }
-
-.sh-keys li:hover {
-  animation: sh-key-bounce 0.6s cubic-bezier(0.28, 0.84, 0.42, 1);
+.sh-key:hover .sh-face {
+  transform: translateY(-6px) rotate(-4deg);
 }
 
-@keyframes sh-key-bounce {
-  0%   { translate: 0 var(--y); }
-  30%  { translate: 0 calc(var(--y) - 0.75rem); }
-  50%  { translate: 0 var(--y); box-shadow: 0 2px 0 #d8c9b4; }
-  70%  { translate: 0 calc(var(--y) - 0.3rem); box-shadow: 0 6px 0 #d8c9b4; }
-  100% { translate: 0 var(--y); }
+.sh-key:active .sh-face {
+  transform: translateY(6px) scale(0.96);
+}
+
+/* While thrown: no bob, no hover pose, a floating shadow */
+.sh-key.is-free .sh-kb {
+  animation: none;
+}
+
+.sh-key.is-free .sh-face {
+  transform: none !important;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.35));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sh-keys li:hover {
+  .sh-key {
+    transition: none;
+  }
+
+  .sh-keys:not(.is-in) .sh-key {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .sh-kb {
     animation: none;
   }
 }
