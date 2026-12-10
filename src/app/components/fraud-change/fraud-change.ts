@@ -1,13 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SoundService } from '../../core/services/sound.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 /** "What needs to change?": four areas for action, as folder cards. */
 @Component({
   selector: 'app-fraud-change',
+  imports: [RevealDirective],
   standalone: true,
   templateUrl: './fraud-change.html',
   styleUrl: './fraud-change.css',
 })
 export class FraudChangeComponent {
+  protected readonly sound = inject(SoundService);
+
   protected readonly actions = [
     {
       title: 'Make legitimate careers visible.',

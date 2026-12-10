@@ -134,6 +134,13 @@
   height: 100%;
   border-radius: inherit;
   background-color: #b8a9ab;
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+}
+
+/* Bars grow in once their card has been revealed */
+.ch-card[data-rv]:not(.in) .ch-track > span {
+  transform: scaleX(0);
 }
 
 .ch-track > span.is-accent {
