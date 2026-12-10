@@ -111,6 +111,14 @@ def analyze_page(url: str, page: FetchedPage, signals: PageSignals) -> dict:
         raise AiUnavailableError(
             "The AI deep scan is not set up: no valid Anthropic credentials were found."
         ) from exc
+    except TypeError as exc:
+        # The SDK raises TypeError when no API key, token or `ant auth login` profile exists.
+        if "authentication" not in str(exc).lower():
+            raise
+        raise AiUnavailableError(
+            "The AI deep scan is not set up yet: add ANTHROPIC_API_KEY to backend/.env "
+            "(or run `ant auth login`) and restart the backend."
+        ) from exc
 
     parsed = response.parsed_output if response.stop_reason != "refusal" else None
     if parsed is None:

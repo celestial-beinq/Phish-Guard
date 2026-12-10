@@ -89,7 +89,7 @@ class _Parser(HTMLParser):
             if tag == "script":
                 self.signals.script_count += 1
             self._skip_depth += 1 if tag != "head" else 0
-        if tag == "title":
+        if tag == "title" and not self._skip_depth and not self._title_parts:
             self._in_title = True
         elif tag == "meta" and a.get("http-equiv", "").lower() == "refresh":
             self.signals.meta_refresh = a.get("content", "")[:200]
