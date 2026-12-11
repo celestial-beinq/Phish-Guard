@@ -19,8 +19,8 @@
           </a>
         </li>
         <li>
-          <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
-            Evaluation
+          <a class="c-nav-link" routerLink="/quiz" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
+            Spot the Phish
           </a>
         </li>
         <li>
@@ -88,7 +88,7 @@
     @if (mobileOpen()) {
       <div id="mobileNavPanel" class="c-nav-panel">
         <a class="c-nav-link" routerLink="/" routerLinkActive="is-active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobile()">URL Scanner</a>
-        <a class="c-nav-link" routerLink="/analytics" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Evaluation</a>
+        <a class="c-nav-link" routerLink="/quiz" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Spot the Phish</a>
         <a class="c-nav-link" routerLink="/how-it-works" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Methodology</a>
         <a class="c-nav-link" routerLink="/fraud-in-nigeria" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">Fraud in Nigeria</a>
         <a class="c-nav-link" routerLink="/history" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMobile()">
