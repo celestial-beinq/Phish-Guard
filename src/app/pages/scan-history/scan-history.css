@@ -223,8 +223,17 @@
   }
 
   /* Let the URL shrink to its column so it truncates instead of overlapping */
+  .h-table td.h-col-url {
+    white-space: normal;
+  }
+
   .h-url {
+    display: -webkit-box;
     min-width: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    word-break: break-all;
   }
 
   .h-prob-value {
