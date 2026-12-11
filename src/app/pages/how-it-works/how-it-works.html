@@ -65,7 +65,7 @@
       </div>
 
       <div class="table-responsive">
-        <table class="table pg-table-clean table-hover align-middle mb-0 small">
+        <table class="table pg-table-clean table-hover align-middle mb-0 small hw-feature-table">
           <thead>
             <tr>
               <th scope="col">Symbol</th>
@@ -78,15 +78,15 @@
           <tbody>
             @for (item of features; track item.symbol) {
               <tr>
-                <td class="pg-mono fw-bold text-dark">{{ item.notation }}</td>
-                <td class="fw-semibold">{{ item.name }}</td>
-                <td>
+                <td class="pg-mono fw-bold text-dark" data-label="Symbol">{{ item.notation }}</td>
+                <td class="fw-semibold" data-label="Feature">{{ item.name }}</td>
+                <td data-label="Type">
                   <span class="badge rounded-pill text-bg-light border text-secondary">
                     {{ item.valueType === 'binary' ? 'Binary (0/1)' : 'Count' }}
                   </span>
                 </td>
-                <td>{{ item.definition }}</td>
-                <td class="text-secondary">{{ item.rationale }}</td>
+                <td data-label="Definition">{{ item.definition }}</td>
+                <td class="text-secondary" data-label="Why it is informative">{{ item.rationale }}</td>
               </tr>
             }
           </tbody>

@@ -78,3 +78,50 @@
 .hw-training-body {
   padding: 0 1.25rem 1.25rem;
 }
+
+/* Feature table: stack each row into a labelled card on small screens */
+@media (max-width: 767.98px) {
+  .hw-feature-table thead {
+    display: none;
+  }
+
+  .hw-feature-table,
+  .hw-feature-table tbody,
+  .hw-feature-table tr,
+  .hw-feature-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .hw-feature-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .hw-feature-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .hw-feature-table tbody td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    border: 0;
+  }
+
+  .hw-feature-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--pg-font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    padding-top: 0.15rem;
+  }
+
+  .hw-feature-table tbody td > .badge {
+    justify-self: start;
+  }
+}
