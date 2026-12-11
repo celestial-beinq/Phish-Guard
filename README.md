@@ -9,11 +9,11 @@ PhishGuard classifies website URLs as **Legitimate** (`0`) or **Phishing** (`1`)
 - `src/app/` — **Presentation Tier** (Angular 21 SPA + TypeScript + Bootstrap 5)
   - `core/` — API services, domain models, URL validator, error interceptor, feature constants
   - `layout/` — Navbar and footer shell
-  - `pages/` — `home`, `model-analytics`, `how-it-works`, `scan-history`
+  - `pages/` — `home`, `how-it-works` (methodology + evaluation results), `spot-the-phish` (quiz), `fraud-in-nigeria`, `scan-history`
   - `components/` — Reusable scanner, alert, probability gauge, feature breakdown, and evaluation chart components
   - `shared/` — Generic badges, empty states, and pipes
 - `backend/` — **Application & Model Tiers** (Python 3 + Flask + NumPy + Pandas)
-  - `app/` — Flask REST API (`POST /api/predict`, `GET /api/health`, `GET /api/model/metrics`, `GET /api/model/parameters`)
+  - `app/` — Flask REST API (`POST /api/predict`, `POST /api/deep-scan`, `POST /api/classify`, `GET /api/health`, `GET /api/model/metrics`, `GET /api/model/parameters`)
   - `ml/` — Data cleaner (Algorithm 3.1), stratified splitter & scaler (Algorithm 3.3), manual batch gradient descent (Algorithm 3.4), evaluator (Algorithm 3.5)
   - `data/` — Raw PhiUSIIL dataset placement (`data/raw/`) and cleaned output (`data/processed/`)
   - `artifacts/` — Saved `model_artifacts.json` (`w`, `b`, `μ`, `σ`, metrics, cost history)
