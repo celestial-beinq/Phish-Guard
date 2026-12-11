@@ -5,6 +5,8 @@ import { LexicalFeatureItem, PredictResponse } from '../../core/models/predictio
 import { PhishingApiService } from '../../core/services/phishing-api.service';
 import { SoundService } from '../../core/services/sound.service';
 import { CountUpDirective } from '../../shared/directives/count-up.directive';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SoundToggleComponent } from '../../shared/components/sound-toggle/sound-toggle';
 import { QUIZ_QUESTIONS, QuizAnswer, QuizQuestion } from './quiz-questions';
 
 type Phase = 'intro' | 'question' | 'done';
@@ -34,13 +36,13 @@ const BINARY = new Set(
 @Component({
   selector: 'app-spot-the-phish-page',
   standalone: true,
-  imports: [RouterLink, CountUpDirective],
+  imports: [RouterLink, CountUpDirective, RevealDirective, SoundToggleComponent],
   templateUrl: './spot-the-phish.html',
   styleUrl: './spot-the-phish.css',
 })
 export class SpotThePhishPageComponent {
   private readonly api = inject(PhishingApiService);
-  private readonly sound = inject(SoundService);
+  protected readonly sound = inject(SoundService);
 
   protected readonly total = QUIZ_QUESTIONS.length;
   protected readonly phase = signal<Phase>('intro');

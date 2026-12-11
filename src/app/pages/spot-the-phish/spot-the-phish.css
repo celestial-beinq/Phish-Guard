@@ -1,6 +1,27 @@
-.sp-page {
+/* Plain white page; stickers, terminal and paper notes borrowed from Fraud in Nigeria */
+.sp-hero {
+  position: relative;
   padding: 3rem 0 5rem;
+  overflow-x: clip;
 }
+
+.sp-hero .fn-title {
+  color: var(--c-ink);
+}
+
+.sp-hero .fn-pill {
+  border-color: var(--c-border-strong);
+  color: var(--c-ink);
+}
+
+.sp-hero .fn-copy {
+  color: var(--c-muted);
+}
+
+.sp-hero .fn-s1,
+.sp-hero .fn-s2 { top: 4rem; }
+.sp-hero .fn-s3,
+.sp-hero .fn-s4 { bottom: 4rem; }
 
 .is-safe { --tone: var(--pg-success); --tone-soft: var(--pg-success-soft); --tone-border: var(--pg-success-border); }
 .is-phish { --tone: var(--pg-danger); --tone-soft: var(--pg-danger-soft); --tone-border: var(--pg-danger-border); }
@@ -20,46 +41,34 @@
 
 /* Intro */
 .sp-intro {
-  max-width: 40rem;
-  margin: 2rem auto 0;
+  max-width: 44rem;
+  margin: 0 auto;
   text-align: center;
 }
 
-.sp-title {
-  margin: 0 0 1rem;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.sp-lead {
-  margin: 0 auto 2rem;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--c-muted);
-}
-
-.sp-rules {
-  display: inline-flex;
+.sp-rules ul {
+  display: flex;
   flex-direction: column;
-  gap: 0.625rem;
-  margin: 0 0 2rem;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
   padding: 0;
   list-style: none;
-  text-align: left;
   font-size: 0.9375rem;
-  color: var(--c-ink-soft);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sp-rules li {
+  display: flex;
+  gap: 0.6rem;
 }
 
 .sp-rules .bi {
-  margin-right: 0.625rem;
-  color: var(--c-accent);
+  margin-top: 0.1rem;
+  color: #fbbf24;
 }
 
 .sp-start {
-  display: flex;
-  margin: 0 auto;
+  margin-top: 2.5rem;
   padding: 0.85rem 1.75rem;
   font-size: 1rem;
 }
@@ -101,7 +110,7 @@
 
 .sp-progress {
   height: 4px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   border-radius: 999px;
   background-color: var(--c-surface-soft);
   overflow: hidden;
@@ -116,10 +125,9 @@
 }
 
 .sp-card {
-  padding: 2rem;
-  border: 1px solid var(--c-border);
-  border-radius: var(--c-radius-lg);
-  background-color: #ffffff;
+  padding: 2.25rem 2rem 2rem;
+  color: var(--c-ink);
+  transform: rotate(-0.6deg);
 }
 
 .sp-question {
@@ -401,11 +409,10 @@
 }
 
 .sp-result-card {
-  padding: 2.5rem 2rem;
-  border: 1px solid var(--c-border);
-  border-radius: var(--c-radius-lg);
-  background-color: #ffffff;
+  padding: 2.75rem 2rem 2.25rem;
+  color: var(--c-ink);
   text-align: center;
+  transform: rotate(-1deg);
 }
 
 .sp-result-score {
@@ -416,6 +423,7 @@
   line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
+  color: var(--c-accent);
 }
 
 .sp-result-of {
@@ -444,18 +452,18 @@
 }
 
 .sp-review-title {
-  margin: 2.5rem 0 1rem;
-  font-size: 1.125rem;
+  margin: 3rem 0 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  color: var(--c-accent);
 }
 
 .sp-review {
   margin: 0;
-  padding: 0;
+  padding: 1.25rem 0.5rem 0.5rem;
   list-style: none;
-  border: 1px solid var(--c-border);
-  border-radius: var(--c-radius-lg);
-  overflow: hidden;
+  color: var(--c-ink);
+  transform: rotate(0.5deg);
 }
 
 .sp-review-row {
@@ -463,8 +471,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--c-border);
-  background-color: #ffffff;
+  border-bottom: 1px dashed var(--c-border-strong);
 }
 
 .sp-review-row:last-child {
@@ -507,7 +514,8 @@
 
 @media (max-width: 767.98px) {
   .sp-card {
-    padding: 1.25rem;
+    padding: 1.75rem 1.25rem 1.25rem;
+    transform: none;
   }
 
   .sp-feedback-grid {

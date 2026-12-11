@@ -1,21 +1,32 @@
-<section class="sp-page">
-  <div class="container">
+<section class="sp-hero">
+  @if (phase() === 'intro') {
+    <span class="fn-sticker fn-s1" aria-hidden="true" pgReveal="pop" [revealDelay]="0.5" (pointerenter)="sound.rustle()"><i class="bi bi-link-45deg"></i></span>
+    <span class="fn-sticker fn-s2" aria-hidden="true" pgReveal="pop" [revealDelay]="0.62" (pointerenter)="sound.rustle()"><i class="bi bi-question-lg"></i></span>
+    <span class="fn-sticker fn-s3" aria-hidden="true" pgReveal="pop" [revealDelay]="0.74" (pointerenter)="sound.rustle()"><i class="bi bi-envelope-exclamation"></i></span>
+    <span class="fn-sticker fn-s4" aria-hidden="true" pgReveal="pop" [revealDelay]="0.86" (pointerenter)="sound.rustle()"><i class="bi bi-search"></i></span>
+  }
+
+  <div class="container position-relative">
     @switch (phase()) {
       <!-- Intro -->
       @case ('intro') {
         <div class="sp-intro">
-          <span class="c-lilac-pill mb-3">Quiz · 10 links · about 3 minutes</span>
-          <h1 class="sp-title">Spot the <span class="c-accent-text">phish</span></h1>
-          <p class="sp-lead">
+          <span class="fn-pill" pgReveal="drop"><span class="fn-pill-dot"></span>Quiz · 10 links · about 3 minutes</span>
+          <h1 class="fn-title" pgReveal [revealDelay]="0.1">Spot the <span class="fn-accent">phish</span></h1>
+          <p class="fn-copy" pgReveal [revealDelay]="0.2">
             Ten links. Some are real websites, some are phishing traps. Decide which is which, then
             see what PhishGuard's model thinks and the clues that give each one away.
           </p>
-          <ul class="sp-rules">
-            <li><i class="bi bi-eye" aria-hidden="true"></i>Read the address, not the excuse around it</li>
-            <li><i class="bi bi-cpu" aria-hidden="true"></i>Every answer shows the live model's verdict</li>
-            <li><i class="bi bi-shield-check" aria-hidden="true"></i>The phishing links are made up and lead nowhere</li>
-          </ul>
-          <button type="button" class="c-btn-dark sp-start" (click)="start()">
+          <div class="fn-terminal sp-rules" pgReveal="stick" [revealDelay]="0.3">
+            <span class="fn-terminal-bar"><span></span><span></span><span></span></span>
+            <span class="fn-terminal-tag pg-mono">house-rules.txt</span>
+            <ul>
+              <li><i class="bi bi-eye" aria-hidden="true"></i>Read the address, not the excuse around it</li>
+              <li><i class="bi bi-cpu" aria-hidden="true"></i>Every answer shows the live model's verdict</li>
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i>The phishing links are made up and lead nowhere</li>
+            </ul>
+          </div>
+          <button type="button" class="c-btn-dark sp-start" pgReveal [revealDelay]="0.45" (click)="start()">
             Start the quiz <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
@@ -41,7 +52,8 @@
             <span [style.width.%]="progress()"></span>
           </div>
 
-          <div class="sp-card">
+          <div class="fn-note sp-card">
+            <span class="fn-tape" aria-hidden="true"></span>
             <h1 #questionHeading class="sp-question" tabindex="-1">Is this link safe, or phishing?</h1>
 
             <!-- Address bar mock: shown as text, never a clickable link -->
@@ -156,7 +168,8 @@
       <!-- Results -->
       @case ('done') {
         <div class="sp-results">
-          <div class="sp-result-card">
+          <div class="fn-note sp-result-card" pgReveal="stick">
+            <span class="fn-tape" aria-hidden="true"></span>
             <p class="sp-label">Your score</p>
             <p class="sp-result-score">
               <span [pgCountUp]="score()"></span><span class="sp-result-of">/ {{ total }}</span>
@@ -171,8 +184,8 @@
             </div>
           </div>
 
-          <h2 class="sp-review-title">Your answers</h2>
-          <ol class="sp-review">
+          <h2 class="sp-review-title">Your answers <i class="bi bi-arrow-down" aria-hidden="true"></i></h2>
+          <ol class="fn-note sp-review">
             @for (r of answers(); track r.question.id) {
               <li class="sp-review-row" [class.is-right]="r.correct" [class.is-wrong]="!r.correct">
                 <span class="sp-review-mark" [attr.aria-label]="r.correct ? 'Correct' : 'Incorrect'">
@@ -190,3 +203,5 @@
     }
   </div>
 </section>
+
+<app-sound-toggle />
