@@ -1,4 +1,5 @@
-"""Prediction REST endpoints (POST /api/predict and the opt-in POST /api/deep-scan)."""
+"""Prediction REST endpoints (POST /api/predict, the opt-in POST /api/deep-scan, and
+the network-free POST /api/classify used by the Spot the Phish quiz)."""
 
 import time
 from datetime import datetime, timezone
@@ -80,6 +81,37 @@ def predict_url():
     result, early = _classify_request()
     if early is not None:
         return early
+    return jsonify(result), 200
+
+
+@predict_bp.post("/classify")
+def classify_url():
+    """URL model only: no DNS lookup, existence check, page fetch or trusted-domain override.
+
+    Used by the Spot the Phish quiz, whose example links are made up and do not exist, so
+    /api/predict would reject them. Because nothing is fetched, the URL never leaves the server.
+    """
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or "url" not in payload:
+        return error_response(
+            "Request body must be JSON containing a 'url' field.", 400, code="MISSING_URL"
+        )
+
+    validation = validate_url(payload.get("url"))
+    if not validation.is_valid:
+        return error_response(validation.error_message, 400, code="INVALID_URL")
+
+    prediction_service = current_app.extensions["prediction_service"]
+    if not prediction_service.is_loaded:
+        return error_response(
+            "Trained model parameters are not available yet. Run train_model.py first.",
+            503,
+            code="MODEL_NOT_LOADED",
+        )
+
+    result = prediction_service.predict(payload["url"], validation.normalized_url)
+    result["outcome"] = "classified"
+    result["verdictSource"] = "model"
     return jsonify(result), 200
 
 
