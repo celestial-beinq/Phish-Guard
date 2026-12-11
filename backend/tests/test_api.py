@@ -143,3 +143,33 @@ def test_predict_does_not_trust_lookalike_domain(client):
     assert body["verdictSource"] == "model"
     assert body["trustedDomain"] is None
     assert body["predictedClass"] == body["modelPredictedClass"]
+
+
+def test_classify_runs_model_without_network(tmp_path: Path, monkeypatch):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    client = create_app(artifacts_path=artifact_file).test_client()
+
+    def _no_network(*_args, **_kwargs):
+        raise AssertionError("/api/classify must not touch the network")
+
+    monkeypatch.setattr(predict_routes, "resolve_host", _no_network)
+    monkeypatch.setattr(predict_routes, "check_site", _no_network)
+
+    res = client.post("/api/classify", json={"url": "http://made-up-bank-login.example/verify"})
+    assert res.status_code == 200
+    body = res.get_json()
+    assert body["outcome"] == "classified"
+    assert body["predictedClass"] in ("Phishing", "Legitimate")
+    assert 0.0 <= body["probability"] <= 1.0
+    assert len(body["features"]) == 9
+    assert "siteCheck" not in body
+
+
+def test_classify_rejects_bad_input(tmp_path: Path):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    client = create_app(artifacts_path=artifact_file).test_client()
+
+    assert client.post("/api/classify", json={}).status_code == 400
+    assert client.post("/api/classify", json={"url": "   "}).status_code == 400
