@@ -7,10 +7,15 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.HomePageComponent),
   },
   {
-    path: 'analytics',
-    title: 'PhishGuard | Model & Evaluation',
+    path: 'quiz',
+    title: 'PhishGuard | Spot the Phish',
     loadComponent: () =>
-      import('./pages/model-analytics/model-analytics').then((m) => m.ModelAnalyticsPageComponent),
+      import('./pages/spot-the-phish/spot-the-phish').then((m) => m.SpotThePhishPageComponent),
+  },
+  {
+    // The evaluation results now live in the "How well it performs" section of How it works.
+    path: 'analytics',
+    redirectTo: 'how-it-works',
   },
   {
     path: 'how-it-works',
