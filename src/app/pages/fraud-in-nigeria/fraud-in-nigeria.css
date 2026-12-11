@@ -1,3 +1,9 @@
+/* Clip sideways overflow (reveal animations scale and slide elements in) so the page never scrolls horizontally */
+:host {
+  display: block;
+  overflow-x: clip;
+}
+
 /* Hero: dark panel with a faint drafting grid, like a cutting mat */
 .fn-hero {
   position: relative;
