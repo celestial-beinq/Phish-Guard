@@ -18,6 +18,10 @@
   color: var(--c-muted);
 }
 
+.sp-hero .fn-note {
+  border: 1px solid var(--c-border);
+}
+
 .sp-hero .fn-s1,
 .sp-hero .fn-s2 { top: 4rem; }
 .sp-hero .fn-s3,
