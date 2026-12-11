@@ -217,8 +217,24 @@
 }
 
 @media (max-width: 575.98px) {
-  .h-col-date {
+  .h-col-date,
+  .h-prob-bar {
     display: none;
+  }
+
+  /* Let the URL shrink to its column so it truncates instead of overlapping */
+  .h-url {
+    min-width: 0;
+  }
+
+  .h-prob-value {
+    min-width: 0;
+  }
+
+  .h-table th,
+  .h-table td {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
   }
 }
 
