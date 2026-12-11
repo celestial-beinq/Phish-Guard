@@ -25,7 +25,7 @@ export class FooterComponent {
   protected readonly product: readonly FooterLink[] = [
     { label: 'URL scanner', route: '/' },
     { label: 'Scan history', route: '/history' },
-    { label: 'Model & evaluation', route: '/analytics' },
+    { label: 'Spot the Phish quiz', route: '/quiz' },
     { label: 'Methodology', route: '/how-it-works' },
   ];
 
