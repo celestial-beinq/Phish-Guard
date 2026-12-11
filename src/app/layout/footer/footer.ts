@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LogoMarkComponent } from '../../shared/components/logo-mark/logo-mark';
 
 interface FooterLink {
   label: string;
@@ -14,7 +15,7 @@ const REPO_URL = 'https://github.com/celestial-beinq/Phish-Guard';
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, LogoMarkComponent],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
