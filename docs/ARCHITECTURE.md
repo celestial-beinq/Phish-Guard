@@ -12,7 +12,7 @@ This repository implements the three-tier architecture defined in Chapter 3 (Sec
 
 ## Presentation Tier (`src/app/`) Breakdown
 
-- **`core/`**: Singleton HTTP service (`phishing-api.service.ts`), Signal-based session history (`scan-history.service.ts`), backend health check (`backend-status.service.ts`), HTTP error interceptor (`api-error.interceptor.ts`), TypeScript API interfaces (`models/`), client URL validator (`url-validator.util.ts`), and lexical feature metadata (`feature-definitions.ts`).
+- **`core/`**: Singleton HTTP service (`phishing-api.service.ts`), Signal-based session history (`scan-history.service.ts`), HTTP error interceptor (`api-error.interceptor.ts`), TypeScript API interfaces (`models/`), client URL validator (`url-validator.util.ts`), and lexical feature metadata (`feature-definitions.ts`).
 - **`layout/`**: Persistent application shell (`navbar/`, `footer/`).
 - **`pages/`**: Lazy-loaded route views:
   - `home/` — Main URL identification & alert workspace (FR1–FR7).
