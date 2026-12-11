@@ -44,30 +44,6 @@
       </ul>
 
       <div class="c-nav-actions">
-        <button
-          type="button"
-          class="c-status-link"
-          (click)="backendStatus.refresh()"
-          title="Check Flask REST API connection"
-        >
-          <span
-            class="c-status-dot"
-            [class.is-online]="backendStatus.status() === 'online'"
-            [class.is-offline]="backendStatus.status() === 'offline'"
-          ></span>
-          @switch (backendStatus.status()) {
-            @case ('online') {
-              API Online
-            }
-            @case ('offline') {
-              API Offline
-            }
-            @default {
-              Checking...
-            }
-          }
-        </button>
-
         <button type="button" class="c-nav-cta" (click)="goToScanner()">Get Started</button>
       </div>
 
@@ -98,14 +74,6 @@
           }
         </a>
         <div class="c-nav-panel-foot">
-          <button type="button" class="c-status-link" (click)="backendStatus.refresh()">
-            <span
-              class="c-status-dot"
-              [class.is-online]="backendStatus.status() === 'online'"
-              [class.is-offline]="backendStatus.status() === 'offline'"
-            ></span>
-            {{ backendStatus.status() === 'online' ? 'API Online' : backendStatus.status() === 'offline' ? 'API Offline' : 'Checking...' }}
-          </button>
           <button type="button" class="c-nav-cta" (click)="goToScanner()">Get Started</button>
         </div>
       </div>

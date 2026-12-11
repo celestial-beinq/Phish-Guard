@@ -10,7 +10,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
-import { BackendStatusService } from '../../core/services/backend-status.service';
 import { ScanHistoryService } from '../../core/services/scan-history.service';
 
 @Component({
@@ -21,7 +20,6 @@ import { ScanHistoryService } from '../../core/services/scan-history.service';
   styleUrl: './navbar.css',
 })
 export class NavbarComponent implements OnInit {
-  protected readonly backendStatus = inject(BackendStatusService);
   protected readonly scanHistory = inject(ScanHistoryService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -30,7 +28,6 @@ export class NavbarComponent implements OnInit {
   protected readonly mobileOpen = signal<boolean>(false);
 
   ngOnInit(): void {
-    this.backendStatus.refresh();
     this.router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),
