@@ -1,0 +1,192 @@
+<section class="sp-page">
+  <div class="container">
+    @switch (phase()) {
+      <!-- Intro -->
+      @case ('intro') {
+        <div class="sp-intro">
+          <span class="c-lilac-pill mb-3">Quiz · 10 links · about 3 minutes</span>
+          <h1 class="sp-title">Spot the <span class="c-accent-text">phish</span></h1>
+          <p class="sp-lead">
+            Ten links. Some are real websites, some are phishing traps. Decide which is which, then
+            see what PhishGuard's model thinks and the clues that give each one away.
+          </p>
+          <ul class="sp-rules">
+            <li><i class="bi bi-eye" aria-hidden="true"></i>Read the address, not the excuse around it</li>
+            <li><i class="bi bi-cpu" aria-hidden="true"></i>Every answer shows the live model's verdict</li>
+            <li><i class="bi bi-shield-check" aria-hidden="true"></i>The phishing links are made up and lead nowhere</li>
+          </ul>
+          <button type="button" class="c-btn-dark sp-start" (click)="start()">
+            Start the quiz <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      }
+
+      <!-- Question -->
+      @case ('question') {
+        @let q = question();
+        @let a = current();
+        <div class="sp-quiz">
+          <div class="sp-progress-row">
+            <span class="sp-count">Question {{ index() + 1 }} <span>of {{ total }}</span></span>
+            <span class="sp-score"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>{{ score() }} correct</span>
+          </div>
+          <div
+            class="sp-progress"
+            role="progressbar"
+            aria-label="Quiz progress"
+            [attr.aria-valuenow]="index() + (a ? 1 : 0)"
+            aria-valuemin="0"
+            [attr.aria-valuemax]="total"
+          >
+            <span [style.width.%]="progress()"></span>
+          </div>
+
+          <div class="sp-card">
+            <h1 #questionHeading class="sp-question" tabindex="-1">Is this link safe, or phishing?</h1>
+
+            <!-- Address bar mock: shown as text, never a clickable link -->
+            <div class="sp-bar">
+              <i
+                class="bi"
+                [class.bi-lock-fill]="q.url.startsWith('https')"
+                [class.bi-unlock]="!q.url.startsWith('https')"
+                aria-hidden="true"
+              ></i>
+              <span class="sp-url pg-mono">{{ q.url }}</span>
+            </div>
+
+            @if (!a) {
+              <div class="sp-choices">
+                <button type="button" class="sp-choice is-safe" (click)="guess('safe')">
+                  <i class="bi bi-shield-check" aria-hidden="true"></i>Looks safe
+                </button>
+                <button type="button" class="sp-choice is-phish" (click)="guess('phishing')">
+                  <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>It's phishing
+                </button>
+              </div>
+            } @else {
+              <!-- Feedback -->
+              <div class="sp-feedback" [class.is-right]="a.correct" [class.is-wrong]="!a.correct" role="status">
+                <div class="sp-feedback-head">
+                  <span class="sp-feedback-icon" aria-hidden="true">
+                    <i class="bi" [class.bi-check-lg]="a.correct" [class.bi-x-lg]="!a.correct"></i>
+                  </span>
+                  <div>
+                    <p class="sp-feedback-title">
+                      {{ a.correct ? 'Correct!' : 'Not quite.' }}
+                      This link is
+                      <strong [class.is-phish]="q.answer === 'phishing'" [class.is-safe]="q.answer === 'safe'">
+                        {{ q.answer === 'phishing' ? 'phishing' : 'safe' }}
+                      </strong>.
+                    </p>
+                    <p class="sp-feedback-copy">{{ q.headline }}</p>
+                  </div>
+                </div>
+
+                <div class="sp-feedback-grid">
+                  <div>
+                    <p class="sp-label">The clues</p>
+                    <ul class="sp-clues">
+                      @for (clue of q.clues; track clue) {
+                        <li>{{ clue }}</li>
+                      }
+                    </ul>
+                  </div>
+
+                  <div class="sp-model">
+                    <p class="sp-label">PhishGuard's URL model</p>
+                    @switch (model().status) {
+                      @case ('loading') {
+                        <p class="sp-model-muted">
+                          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Asking the model…
+                        </p>
+                      }
+                      @case ('error') {
+                        <p class="sp-model-muted">
+                          The model isn't reachable right now, so only the clues are shown.
+                          <button type="button" class="sp-link-btn" (click)="retryModel()">Try again</button>
+                        </p>
+                      }
+                      @case ('ok') {
+                        @let m = $any(model()).result;
+                        <div class="sp-model-verdict">
+                          <span class="sp-model-pill" [class.is-phish]="m.predictedLabel === 1" [class.is-safe]="m.predictedLabel === 0">
+                            {{ m.predictedLabel === 1 ? 'Unsafe' : 'Safe' }}
+                          </span>
+                          <span class="sp-model-prob">
+                            <strong>{{ percent(m.probability) }}</strong> phishing probability
+                          </span>
+                        </div>
+                        @if (modelAgrees(m, q)) {
+                          <p class="sp-model-agree"><i class="bi bi-check2" aria-hidden="true"></i>The model gets this one right.</p>
+                        } @else {
+                          <p class="sp-model-disagree"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>The model gets this one wrong.</p>
+                          @if (q.modelNote) {
+                            <p class="sp-model-note">{{ q.modelNote }}</p>
+                          }
+                        }
+                        @if (signals().length) {
+                          <p class="sp-label sp-label-sm">Biggest signals behind its verdict</p>
+                          <ul class="sp-signals">
+                            @for (s of signals(); track s.name) {
+                              <li>
+                                <span class="sp-signal-name">{{ s.name }} <em>{{ s.value }}</em></span>
+                                <span class="sp-signal-bar" aria-hidden="true">
+                                  <span [class.is-phish]="m.predictedLabel === 1" [style.width.%]="s.strength * 100"></span>
+                                </span>
+                              </li>
+                            }
+                          </ul>
+                        }
+                      }
+                    }
+                  </div>
+                </div>
+
+                <button #nextBtn type="button" class="c-btn-dark sp-next" (click)="next()">
+                  {{ index() + 1 >= total ? 'See my score' : 'Next link' }}
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Results -->
+      @case ('done') {
+        <div class="sp-results">
+          <div class="sp-result-card">
+            <p class="sp-label">Your score</p>
+            <p class="sp-result-score">
+              <span [pgCountUp]="score()"></span><span class="sp-result-of">/ {{ total }}</span>
+            </p>
+            <h1 class="sp-result-title">{{ verdict().title }}</h1>
+            <p class="sp-result-copy">{{ verdict().copy }}</p>
+            <div class="sp-result-actions">
+              <button type="button" class="c-btn-dark" (click)="start()">
+                <i class="bi bi-arrow-repeat" aria-hidden="true"></i>Play again
+              </button>
+              <a routerLink="/" class="c-btn-white">Scan a real link</a>
+            </div>
+          </div>
+
+          <h2 class="sp-review-title">Your answers</h2>
+          <ol class="sp-review">
+            @for (r of answers(); track r.question.id) {
+              <li class="sp-review-row" [class.is-right]="r.correct" [class.is-wrong]="!r.correct">
+                <span class="sp-review-mark" [attr.aria-label]="r.correct ? 'Correct' : 'Incorrect'">
+                  <i class="bi" [class.bi-check-lg]="r.correct" [class.bi-x-lg]="!r.correct" aria-hidden="true"></i>
+                </span>
+                <span class="sp-review-url pg-mono" [title]="r.question.url">{{ r.question.url }}</span>
+                <span class="sp-review-answer" [class.is-phish]="r.question.answer === 'phishing'" [class.is-safe]="r.question.answer === 'safe'">
+                  {{ r.question.answer === 'phishing' ? 'Phishing' : 'Safe' }}
+                </span>
+              </li>
+            }
+          </ol>
+        </div>
+      }
+    }
+  </div>
+</section>
