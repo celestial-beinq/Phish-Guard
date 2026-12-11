@@ -7,7 +7,7 @@ import {
   ModelMetricsResponse,
   ModelParametersResponse,
 } from '../models/model-metrics.model';
-import { PredictRequest, ScanResponse } from '../models/prediction.model';
+import { PredictRequest, PredictResponse, ScanResponse } from '../models/prediction.model';
 
 /**
  * Tier 1 HTTP client service communicating with the Tier 2 Flask REST API (Section 3.5).
@@ -27,6 +27,12 @@ export class PhishingApiService {
   deepScanUrl(url: string): Observable<ScanResponse> {
     const payload: PredictRequest = { url };
     return this.http.post<ScanResponse>(`${this.baseUrl}/deep-scan`, payload);
+  }
+
+  /** URL model only, no network checks (used by the Spot the Phish quiz's made-up links). */
+  classifyUrl(url: string): Observable<PredictResponse> {
+    const payload: PredictRequest = { url };
+    return this.http.post<PredictResponse>(`${this.baseUrl}/classify`, payload);
   }
 
   getHealth(): Observable<HealthResponse> {
