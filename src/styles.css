@@ -217,10 +217,9 @@ h6,
   gap: 0.5rem;
   border-radius: 10px;
   background-color: var(--c-accent);
-  background-image: var(--c-accent-gradient);
   color: #ffffff;
   border: 1px solid transparent;
-  box-shadow: 0 1px 2px rgba(239, 21, 21, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 1px 2px rgba(239, 21, 21, 0.25);
   font-weight: 600;
   font-size: 0.92rem;
   padding: 0.68rem 1.3rem;
@@ -229,7 +228,6 @@ h6,
 }
 
 .c-btn-dark:hover:not(:disabled) {
-  background-image: none;
   background-color: var(--c-accent-hover);
   color: #ffffff;
 }
