@@ -1,1 +1,80 @@
 /* How-it-works page relies on global card and Bootstrap grid styles. */
+
+/* How well it performs */
+.hw-perf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hw-perf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.hw-perf-facts dt {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--c-muted);
+}
+
+.hw-perf-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Collapsible training details */
+.hw-training {
+  border: 1px solid var(--c-border);
+  border-radius: var(--c-radius-lg);
+  background-color: #ffffff;
+}
+
+.hw-training > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hw-training > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hw-training > summary span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.hw-training > summary small {
+  color: var(--c-muted);
+}
+
+.hw-training > summary .bi {
+  color: var(--c-muted);
+  transition: rotate 0.2s ease;
+}
+
+.hw-training[open] > summary .bi {
+  rotate: 180deg;
+}
+
+.hw-training > summary:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: var(--c-radius-lg);
+}
+
+.hw-training-body {
+  padding: 0 1.25rem 1.25rem;
+}
