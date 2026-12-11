@@ -9,42 +9,66 @@
       </p>
     </div>
 
-    <!-- Carely 3-Card Bento Architecture (Lilac | Obsidian | Muted) -->
-    <div class="row g-4 mb-5">
-      <div class="col-md-4">
-        <div class="c-card-lilac p-4 h-100">
-          <span class="badge rounded-pill text-bg-dark mb-3">Tier 1 &bull; Presentation</span>
-          <h2 class="h5 fw-bold mb-2">Angular SPA &amp; Bootstrap</h2>
-          <p class="small mb-0" style="color: #27272a;">
-            Validates user-submitted URLs, communicates via JSON REST calls, and renders clear
-            phishing warnings, legitimate caution notices, and feature-level log-odds explanations.
-          </p>
+    <!-- Three-tier architecture (Section 3.5, Figure 3.3) -->
+    <div class="hw-arch mb-5">
+      <article class="hw-tier">
+        <div class="hw-tier-head">
+          <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-window"></i></span>
+          <span class="hw-tier-meta"><span class="pg-mono">Tier 1</span>Presentation</span>
         </div>
+        <h2 class="hw-tier-title">Angular SPA &amp; Bootstrap</h2>
+        <p class="hw-tier-copy">
+          Validates user-submitted URLs, communicates via JSON REST calls, and renders clear
+          phishing warnings, legitimate caution notices, and feature-level log-odds explanations.
+        </p>
+        <ul class="hw-chips" aria-label="Technologies">
+          <li>Angular 21</li><li>TypeScript</li><li>Bootstrap 5</li>
+        </ul>
+      </article>
+
+      <div class="hw-link" aria-label="Tier 1 sends the URL to Tier 2 and receives the verdict">
+        <span class="hw-link-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+        <span class="hw-link-label pg-mono">POST /api/predict</span>
+        <span class="hw-link-sub">JSON over HTTP</span>
       </div>
 
-      <div class="col-md-4">
-        <div class="c-card-dark p-4 h-100">
-          <span class="c-lilac-pill mb-3">Tier 2 &bull; Application</span>
-          <h2 class="h5 fw-bold text-white mb-2">Python &amp; Flask REST API</h2>
-          <p class="small mb-0" style="color: #d4d4d8;">
-            Enforces server-side URL validation, extracts the 9 lexical features using Algorithm 3.2,
-            standardizes with stored &mu; and &sigma;, and applies &sigma;(w<sup>T</sup>x + b) with
-            threshold &tau; = {{ threshold }}.
-          </p>
+      <article class="hw-tier is-core">
+        <div class="hw-tier-head">
+          <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-hdd-stack"></i></span>
+          <span class="hw-tier-meta"><span class="pg-mono">Tier 2</span>Application</span>
         </div>
+        <h2 class="hw-tier-title">Python &amp; Flask REST API</h2>
+        <p class="hw-tier-copy">
+          Enforces server-side URL validation, extracts the 9 lexical features using Algorithm 3.2,
+          standardizes with stored &mu; and &sigma;, and applies
+          <span class="hw-formula">&sigma;(w<sup>T</sup>x + b)</span> with threshold &tau; = {{ threshold }}.
+        </p>
+        <ul class="hw-chips" aria-label="Technologies">
+          <li>Python 3</li><li>Flask</li><li>REST</li>
+        </ul>
+      </article>
+
+      <div class="hw-link" aria-label="Tier 2 loads the trained parameters produced by Tier 3">
+        <span class="hw-link-line" aria-hidden="true"><i class="bi bi-arrow-left"></i></span>
+        <span class="hw-link-label pg-mono">w, b, &mu;, &sigma;</span>
+        <span class="hw-link-sub">model_artifacts.json</span>
       </div>
 
-      <div class="col-md-4">
-        <div class="c-card-muted p-4 h-100">
-          <span class="badge rounded-pill text-bg-dark mb-3">Tier 3 &bull; Model &amp; Data</span>
-          <h2 class="h5 fw-bold mb-2">NumPy &amp; Pandas Training</h2>
-          <p class="small text-secondary mb-0">
-            Cleans the PhiUSIIL URL dataset (Algorithm 3.1), creates a stratified 80/20 split
-            (Algorithm 3.3), and optimizes binary cross-entropy via hand-written NumPy batch
-            gradient descent (Algorithm 3.4).
-          </p>
+      <article class="hw-tier">
+        <div class="hw-tier-head">
+          <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
+          <span class="hw-tier-meta"><span class="pg-mono">Tier 3</span>Model &amp; Data</span>
         </div>
-      </div>
+        <h2 class="hw-tier-title">NumPy &amp; Pandas Training</h2>
+        <p class="hw-tier-copy">
+          Cleans the PhiUSIIL URL dataset (Algorithm 3.1), creates a stratified 80/20 split
+          (Algorithm 3.3), and optimizes binary cross-entropy via hand-written NumPy batch
+          gradient descent (Algorithm 3.4).
+        </p>
+        <ul class="hw-chips" aria-label="Technologies">
+          <li>NumPy</li><li>Pandas</li><li>PhiUSIIL</li>
+        </ul>
+      </article>
     </div>
 
     <div class="c-card p-4 mb-5">

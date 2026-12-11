@@ -125,3 +125,189 @@
     justify-self: start;
   }
 }
+
+/* Three-tier architecture diagram */
+.hw-arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--c-border);
+  border-radius: var(--c-radius-lg);
+  background-color: var(--c-surface);
+  padding: 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .hw-arch {
+    grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 1fr) 8.5rem minmax(0, 1fr);
+  }
+}
+
+.hw-tier {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+/* The API is where every request is decided: give it the accent */
+.hw-tier.is-core {
+  border-color: var(--c-accent-border);
+  box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+
+.hw-tier-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.hw-tier-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  color: var(--c-ink);
+  font-size: 1.1rem;
+}
+
+.is-core .hw-tier-icon {
+  border-color: transparent;
+  background-image: var(--c-accent-gradient);
+  color: #ffffff;
+}
+
+.hw-tier-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hw-tier-meta .pg-mono {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.hw-tier-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hw-tier-copy {
+  flex: 1;
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+.hw-formula {
+  font-family: var(--pg-font-mono);
+  font-size: 0.8125rem;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.hw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hw-chips li {
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background-color: var(--c-surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--c-ink-soft);
+}
+
+/* Connectors between tiers */
+.hw-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.hw-link-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1.5rem;
+  margin-bottom: 0.25rem;
+  color: var(--c-accent);
+}
+
+.hw-link-line::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  top: 50%;
+  border-top: 1px dashed var(--c-border-strong);
+}
+
+.hw-link-line .bi {
+  position: relative;
+  padding: 0 0.375rem;
+  background-color: var(--c-surface);
+  font-size: 1rem;
+}
+
+.hw-link-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.hw-link-sub {
+  font-size: 0.6875rem;
+  color: var(--c-subtle);
+}
+
+/* Stacked: connectors run vertically between the cards */
+@media (max-width: 991.98px) {
+  .hw-link-line {
+    width: 1.5rem;
+    height: 2rem;
+  }
+
+  .hw-link-line::before {
+    left: 50%;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    border-top: 0;
+    border-left: 1px dashed var(--c-border-strong);
+  }
+
+  .hw-link-line .bi {
+    padding: 0.25rem 0;
+    rotate: 90deg;
+  }
+}
