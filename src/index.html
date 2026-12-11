@@ -18,6 +18,10 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   >
+  <script>
+    // Stop the browser restoring the old scroll position on refresh; the router opens every page at the top.
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
 </head>
 <body>
   <app-root></app-root>
