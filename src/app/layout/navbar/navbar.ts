@@ -11,11 +11,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { ScanHistoryService } from '../../core/services/scan-history.service';
+import { LogoMarkComponent } from '../../shared/components/logo-mark/logo-mark';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LogoMarkComponent],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })

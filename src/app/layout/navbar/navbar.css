@@ -36,18 +36,6 @@
   flex-shrink: 0;
 }
 
-.c-logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 6px;
-  background-color: var(--c-accent);
-  color: #ffffff;
-  font-size: 1rem;
-}
-
 .c-logo-text {
   font-family: var(--pg-font-display);
   font-size: 1.45rem;
