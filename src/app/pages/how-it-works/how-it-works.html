@@ -1,16 +1,63 @@
-<section class="bg-white py-4 py-md-5">
+<!-- Hero -->
+<section class="hw-hero">
   <div class="container">
-    <div class="text-center mx-auto mb-5" style="max-width: 42rem;">
-      <span class="c-lilac-pill mb-3">System Methodology</span>
-      <h1 class="display-5 fw-bold mb-2">How PhishGuard Identifies Phishing URLs</h1>
-      <p class="text-secondary mb-0">
-        Three-tier architecture, 9 lexical URL features, manual batch gradient descent optimization,
-        and classification scope.
-      </p>
-    </div>
+    <span class="c-lilac-pill mb-3">Methodology</span>
+    <h1 class="hw-hero-title">How PhishGuard decides if a link is safe</h1>
+    <p class="hw-hero-lead">
+      A logistic regression model reads nine features from the characters of a URL. Here is every
+      step, from the moment you paste a link to the verdict, and how well it works.
+    </p>
+    <nav class="hw-toc" aria-label="On this page">
+      @for (s of sections; track s.id; let i = $index) {
+        <a [routerLink]="[]" [fragment]="s.id" class="hw-toc-link">
+          <span class="pg-mono">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ s.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</section>
+
+<!-- 01 Pipeline -->
+<section id="pipeline" class="hw-section">
+  <div class="container">
+    <header class="hw-head">
+      <span class="hw-eyebrow pg-mono">01 · Pipeline</span>
+      <h2 class="hw-h2">What happens when you scan a link</h2>
+      <p class="hw-lead">Five steps run in order. Only step 3 is the machine-learning model; the others protect it from inputs it was not built for.</p>
+    </header>
+
+    <ol class="hw-steps">
+      @for (step of pipeline; track step.title; let i = $index; let last = $last) {
+        <li class="hw-step" [class.is-model]="step.model">
+          <div class="hw-step-top">
+            <span class="hw-step-num pg-mono">{{ i + 1 }}</span>
+            @if (!last) {
+              <span class="hw-step-line" aria-hidden="true"></span>
+            }
+          </div>
+          <span class="hw-step-icon" aria-hidden="true"><i class="bi {{ step.icon }}"></i></span>
+          <h3 class="hw-step-title">{{ step.title }}</h3>
+          <p class="hw-step-copy">{{ step.copy }}</p>
+          @if (step.tag) {
+            <span class="hw-tag" [class.is-accent]="step.model">{{ step.tag }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 02 Architecture -->
+<section id="architecture" class="hw-section hw-section-muted">
+  <div class="container">
+    <header class="hw-head">
+      <span class="hw-eyebrow pg-mono">02 · Architecture</span>
+      <h2 class="hw-h2">Three tiers, one request</h2>
+      <p class="hw-lead">The three-tier design from Section 3.5 (Figure 3.3): the browser app, the API that makes each decision, and the offline training that produces the model.</p>
+    </header>
 
     <!-- Three-tier architecture (Section 3.5, Figure 3.3) -->
-    <div class="hw-arch mb-5">
+    <div class="hw-arch">
       <article class="hw-tier">
         <div class="hw-tier-head">
           <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-window"></i></span>
@@ -71,118 +118,141 @@
       </article>
     </div>
 
-    <div class="c-card p-4 mb-5">
-      <div class="mb-3">
-        <h2 class="h5 fw-bold mb-1">Nine Lexical URL Features (Table 2.1)</h2>
-        <p class="small text-secondary mb-0">
-          All nine features are computed purely from the characters of the URL. Before
-          classifying, PhishGuard separately confirms the website exists (a DNS lookup and a
-          headers-only connection check, never downloading page content); nothing from that check
-          feeds the model. An optional deep scan, run only when the user asks, downloads the
-          page's HTML (scripts are never run) and scores it with transparent rules (brand
-          impersonation, credential forms posting elsewhere, urgent wording, invalid certificates,
-          cross-site redirects); if either the URL model or the page check flags the link, it is
-          reported as unsafe. Websites on the Tranco list of the 50,000 most visited sites are
-          reported as safe without relying on the model, except hosts where anyone can publish
-          pages (free site builders, file sharing, URL shorteners).
-        </p>
-      </div>
+  </div>
+</section>
 
-      <div class="table-responsive">
-        <table class="table pg-table-clean table-hover align-middle mb-0 small hw-feature-table">
-          <thead>
-            <tr>
-              <th scope="col">Symbol</th>
-              <th scope="col">Feature</th>
-              <th scope="col">Type</th>
-              <th scope="col">Definition</th>
-              <th scope="col">Why It Is Informative</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of features; track item.symbol) {
-              <tr>
-                <td class="pg-mono fw-bold text-dark" data-label="Symbol">{{ item.notation }}</td>
-                <td class="fw-semibold" data-label="Feature">{{ item.name }}</td>
-                <td data-label="Type">
-                  <span class="badge rounded-pill text-bg-light border text-secondary">
-                    {{ item.valueType === 'binary' ? 'Binary (0/1)' : 'Count' }}
-                  </span>
-                </td>
-                <td data-label="Definition">{{ item.definition }}</td>
-                <td class="text-secondary" data-label="Why it is informative">{{ item.rationale }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
+<!-- 03 Features -->
+<section id="features" class="hw-section">
+  <div class="container">
+    <header class="hw-head">
+      <span class="hw-eyebrow pg-mono">03 · Features</span>
+      <h2 class="hw-h2">Nine signals read from the URL</h2>
+      <p class="hw-lead">Table 2.1. Every feature is computed from the characters of the address alone, so the model never needs to open the page.</p>
+    </header>
 
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <div class="c-card-muted p-4 h-100">
-          <h2 class="h6 fw-bold mb-3">Fixed Feature Sets (Algorithm 3.2)</h2>
-          <div class="mb-3">
-            <div class="small fw-semibold mb-2">Suspicious Keyword Set K (x<sub>7</sub>):</div>
-            <div class="d-flex flex-wrap gap-1">
-              @for (word of keywords; track word) {
-                <span class="badge rounded-pill bg-white border pg-mono text-dark px-2 py-1">{{ word }}</span>
-              }
-            </div>
+    <ul class="hw-features">
+      @for (item of features; track item.symbol) {
+        <li class="hw-feature">
+          <div class="hw-feature-head">
+            <span class="hw-symbol pg-mono">{{ item.notation }}</span>
+            <span class="hw-type">{{ item.valueType === 'binary' ? 'Binary 0/1' : 'Count' }}</span>
           </div>
-          <div class="mb-3">
-            <div class="small fw-semibold mb-2">Special Character Set A (x<sub>9</sub>):</div>
-            <div class="d-flex flex-wrap gap-1">
-              @for (ch of specialChars; track ch) {
-                <span class="badge rounded-pill bg-white border pg-mono text-dark px-2 py-1">{{ ch }}</span>
-              }
-            </div>
-          </div>
-          <div>
-            <div class="small fw-semibold mb-2">Shortening Services S (x<sub>8</sub>):</div>
-            <div class="d-flex flex-wrap gap-1">
-              @for (host of shorteningHosts; track host) {
-                <span class="badge rounded-pill bg-white border pg-mono text-dark px-2 py-1">{{ host }}</span>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
+          <h3 class="hw-feature-name">{{ item.name }}</h3>
+          <p class="hw-feature-def">{{ item.definition }}</p>
+          <p class="hw-feature-why"><i class="bi bi-lightbulb" aria-hidden="true"></i>{{ item.rationale }}</p>
+        </li>
+      }
+    </ul>
 
-      <div class="col-lg-6">
-        <div class="c-lavender-band p-4 h-100">
-          <span class="c-lilac-pill mb-3">Section 1.4</span>
-          <h2 class="h6 fw-bold mb-3">Scope &amp; Important Limitations</h2>
-          <ul class="small text-secondary mb-0 ps-3 d-flex flex-column gap-2">
-            <li>
-              <strong class="text-dark">URL-Only Analysis:</strong> Does not inspect HTML,
-              JavaScript, downloadable files, emails, network traffic, or external WHOIS lookups.
-            </li>
-            <li>
-              <strong class="text-dark">Linear Decision Boundary:</strong> Logistic regression
-              separates classes via a hyperplane w<sup>T</sup>x + b = 0 in standardized space.
-            </li>
-            <li>
-              <strong class="text-dark">Prediction, Not Guarantee:</strong> A URL predicted as
-              Legitimate may still be compromised; PhishGuard complements rather than replaces
-              browser security tools.
-            </li>
-          </ul>
-        </div>
+    <h3 class="hw-h3">Fixed sets used by the features <span>(Algorithm 3.2, Section 3.6.3)</span></h3>
+    <div class="hw-sets">
+      <div class="hw-set">
+        <p class="hw-set-title"><span class="pg-mono">K</span> Suspicious keywords <em>for x<sub>7</sub></em></p>
+        <ul class="hw-set-chips">
+          @for (word of keywords; track word) {
+            <li class="pg-mono">{{ word }}</li>
+          }
+        </ul>
+      </div>
+      <div class="hw-set">
+        <p class="hw-set-title"><span class="pg-mono">S</span> Shortening services <em>for x<sub>8</sub></em></p>
+        <ul class="hw-set-chips">
+          @for (host of shorteningHosts; track host) {
+            <li class="pg-mono">{{ host }}</li>
+          }
+        </ul>
+      </div>
+      <div class="hw-set">
+        <p class="hw-set-title"><span class="pg-mono">A</span> Special characters <em>for x<sub>9</sub></em></p>
+        <ul class="hw-set-chips">
+          @for (ch of specialChars; track ch) {
+            <li class="pg-mono">{{ ch }}</li>
+          }
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 04 Model -->
+<section id="model" class="hw-section hw-section-muted">
+  <div class="container">
+    <header class="hw-head">
+      <span class="hw-eyebrow pg-mono">04 · Model</span>
+      <h2 class="hw-h2">From nine numbers to one probability</h2>
+      <p class="hw-lead">Logistic regression, trained from scratch in NumPy with batch gradient descent. Each step below runs for every scan.</p>
+    </header>
+
+    <ol class="hw-math">
+      <li class="hw-eq">
+        <span class="hw-eq-step pg-mono">Standardise</span>
+        <p class="hw-eq-formula">x&prime;<sub>j</sub> = (x<sub>j</sub> &minus; &mu;<sub>j</sub>) / &sigma;<sub>j</sub></p>
+        <p class="hw-eq-copy">Each feature is rescaled with the mean and standard deviation of the <strong>training set only</strong> (Algorithm 3.3), so no single feature dominates.</p>
+      </li>
+      <li class="hw-eq">
+        <span class="hw-eq-step pg-mono">Score</span>
+        <p class="hw-eq-formula">z = w<sup>T</sup>x&prime; + b</p>
+        <p class="hw-eq-copy">A weighted sum: positive weights push towards phishing, negative ones towards legitimate. Each term w<sub>j</sub>x&prime;<sub>j</sub> is the feature's contribution shown in a scan result.</p>
+      </li>
+      <li class="hw-eq">
+        <span class="hw-eq-step pg-mono">Squash</span>
+        <p class="hw-eq-formula">&ycirc; = &sigma;(z) = 1 / (1 + e<sup>&minus;z</sup>)</p>
+        <p class="hw-eq-copy">The sigmoid turns any score into a probability between 0 and 1.</p>
+      </li>
+      <li class="hw-eq is-decision">
+        <span class="hw-eq-step pg-mono">Decide</span>
+        <p class="hw-eq-formula">&ycirc; &ge; &tau; = {{ threshold }} &rarr; Phishing</p>
+        <p class="hw-eq-copy">At or above the threshold the link is reported unsafe; below it, legitimate.</p>
+      </li>
+    </ol>
+
+    <div class="hw-train">
+      <span class="hw-step-icon" aria-hidden="true"><i class="bi bi-graph-down"></i></span>
+      <div>
+        <h3 class="hw-train-title">How w and b are learned <span>(Algorithm 3.4)</span></h3>
+        <p class="hw-train-copy">
+          Starting from zero, batch gradient descent repeatedly nudges every weight against the
+          gradient of the binary cross-entropy loss,
+          <span class="hw-inline-eq">w &larr; w &minus; &alpha;&nabla;<sub>w</sub>J</span>, over the
+          whole 80% training split, until the loss stops improving. The learned w, b, &mu; and
+          &sigma; are saved and loaded by the API.
+        </p>
+      </div>
+      <a routerLink="." fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Limits -->
+<section id="limits" class="hw-section">
+  <div class="container">
+    <header class="hw-head">
+      <span class="hw-eyebrow pg-mono">05 · Limits</span>
+      <h2 class="hw-h2">What it can't do</h2>
+      <p class="hw-lead">Scope and limitations (Section 1.4). Knowing these is part of using the tool well.</p>
+    </header>
+
+    <ul class="hw-limits">
+      @for (l of limits; track l.title) {
+        <li class="hw-limit">
+          <span class="hw-limit-icon" aria-hidden="true"><i class="bi {{ l.icon }}"></i></span>
+          <h3 class="hw-limit-title">{{ l.title }}</h3>
+          <p class="hw-limit-copy">{{ l.copy }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
 <!-- How well it performs (moved from the former Model & Evaluation page) -->
-<section id="performance" class="c-section c-section-muted">
+<section id="performance" class="hw-section hw-section-muted">
   <div class="container">
     <div class="hw-perf-head">
       <div>
-        <span class="c-lilac-pill mb-3">Section 3.5 · Algorithm 3.5</span>
-        <h2 class="h3 fw-bold mb-2">How well it performs</h2>
-        <p class="text-secondary mb-0">
-          Test-set results on URLs the model never saw during training (Equations 3.22&ndash;3.29).
+        <span class="hw-eyebrow pg-mono">06 · Performance</span>
+        <h2 class="hw-h2">How well it performs</h2>
+        <p class="hw-lead mb-0">
+          Algorithm 3.5: test-set results on URLs the model never saw during training (Equations 3.22&ndash;3.29).
         </p>
       </div>
       @if (evaluation(); as ev) {
