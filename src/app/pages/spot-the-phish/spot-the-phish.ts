@@ -100,6 +100,7 @@ export class SpotThePhishPageComponent {
     this.sound.pop();
     this.prefetch(0);
     this.prefetch(1);
+    this.toTop();
     this.focusQuestion();
   }
 
@@ -117,11 +118,13 @@ export class SpotThePhishPageComponent {
     if (this.index() + 1 >= this.total) {
       this.phase.set('done');
       this.sound.pop();
+      this.toTop();
       return;
     }
     this.index.update((i) => i + 1);
     this.sound.rustle();
     this.prefetch(this.index() + 1);
+    this.toTop();
     this.focusQuestion();
   }
 
@@ -160,6 +163,14 @@ export class SpotThePhishPageComponent {
   private describe(f: LexicalFeatureItem): string {
     if (BINARY.has(f.symbol)) return f.rawValue ? 'Yes' : 'No';
     return String(f.rawValue);
+  }
+
+  /**
+   * Each step swaps the content in place, so the browser keeps the old scroll position. Going
+   * from a long feedback panel to a short question would leave the reader at the footer.
+   */
+  private toTop(): void {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
 
   private focusQuestion(): void {
