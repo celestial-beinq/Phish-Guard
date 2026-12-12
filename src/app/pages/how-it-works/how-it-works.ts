@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { ArchitectureDiagramComponent } from '../../components/architecture-diagram/architecture-diagram';
 import { ConfusionMatrixCardComponent } from '../../components/confusion-matrix-card/confusion-matrix-card';
 import { CostCurveChartComponent } from '../../components/cost-curve-chart/cost-curve-chart';
 import { MetricsSummaryGridComponent } from '../../components/metrics-summary-grid/metrics-summary-grid';
@@ -26,6 +27,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
   imports: [
     CommonModule,
     RouterLink,
+    ArchitectureDiagramComponent,
     MetricsSummaryGridComponent,
     ConfusionMatrixCardComponent,
     CostCurveChartComponent,
