@@ -214,11 +214,11 @@
           Starting from zero, batch gradient descent repeatedly nudges every weight against the
           gradient of the binary cross-entropy loss,
           <span class="hw-inline-eq">w &larr; w &minus; &alpha;&nabla;<sub>w</sub>J</span>, over the
-          whole 80% training split, until the loss stops improving. The learned w, b, &mu; and
+          whole 80% training split, until the loss changes by less than the tolerance &epsilon; or the epoch limit is reached. The learned w, b, &mu; and
           &sigma; are saved and loaded by the API.
         </p>
       </div>
-      <a routerLink="." fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      <a [routerLink]="[]" fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>

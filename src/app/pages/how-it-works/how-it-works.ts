@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ConfusionMatrixCardComponent } from '../../components/confusion-matrix-card/confusion-matrix-card';
 import { CostCurveChartComponent } from '../../components/cost-curve-chart/cost-curve-chart';
@@ -24,6 +25,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     MetricsSummaryGridComponent,
     ConfusionMatrixCardComponent,
     CostCurveChartComponent,
@@ -41,6 +43,72 @@ export class HowItWorksPageComponent implements OnInit {
   protected readonly shorteningHosts = SHORTENING_HOSTS;
   protected readonly specialChars = SPECIAL_CHARACTERS;
   protected readonly threshold = DECISION_THRESHOLD;
+
+  protected readonly sections = [
+    { id: 'pipeline', label: 'Pipeline' },
+    { id: 'architecture', label: 'Architecture' },
+    { id: 'features', label: 'Features' },
+    { id: 'model', label: 'Model' },
+    { id: 'limits', label: 'Limits' },
+    { id: 'performance', label: 'Performance' },
+  ];
+
+  /** The scan pipeline, in the order the API runs it. */
+  protected readonly pipeline = [
+    {
+      icon: 'bi-input-cursor-text',
+      title: 'Validate the URL',
+      copy: 'Rejects empty or malformed input and parses scheme, subdomains, domain, path and query (RFC 3986).',
+      tag: 'Browser + server',
+      model: false,
+    },
+    {
+      icon: 'bi-globe2',
+      title: 'Check it exists',
+      copy: 'A DNS lookup and a headers-only connection check. Nothing is downloaded, and none of it feeds the model.',
+      tag: 'Not a model input',
+      model: false,
+    },
+    {
+      icon: 'bi-cpu',
+      title: 'Run the URL model',
+      copy: 'Extracts the 9 lexical features, standardises them and computes the phishing probability.',
+      tag: 'Machine learning',
+      model: true,
+    },
+    {
+      icon: 'bi-patch-check',
+      title: 'Known-site check',
+      copy: 'Sites in the Tranco top 50,000 are reported safe, except hosts where anyone can publish pages (site builders, file sharing, shorteners).',
+      tag: 'Overrides false alarms',
+      model: false,
+    },
+    {
+      icon: 'bi-file-earmark-code',
+      title: 'Deep scan',
+      copy: 'Only on request: downloads the HTML (scripts never run) and applies transparent rules. If either check flags the link, it is unsafe.',
+      tag: 'Optional',
+      model: false,
+    },
+  ];
+
+  protected readonly limits = [
+    {
+      icon: 'bi-type',
+      title: 'The model reads only the URL',
+      copy: 'It never sees page content, emails, files or network traffic, and uses no WHOIS or blacklist lookups. The page is only downloaded if you run a deep scan.',
+    },
+    {
+      icon: 'bi-slash-lg',
+      title: 'A straight-line boundary',
+      copy: 'Logistic regression separates the classes with the hyperplane wᵀx′ + b = 0, so it cannot learn complex interactions between features.',
+    },
+    {
+      icon: 'bi-shield-exclamation',
+      title: 'A prediction, not a guarantee',
+      copy: 'A link reported as legitimate can still be compromised. PhishGuard complements browser and email protection; it does not replace them.',
+    },
+  ];
 
   protected readonly evalLoading = signal(true);
   protected readonly evalError = signal<string | null>(null);
