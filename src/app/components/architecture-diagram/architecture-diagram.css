@@ -1,29 +1,67 @@
-:host { display: block; }
+/* Three-tier architecture diagram (Section 3.5, Figure 3.3).
+   Layout follows the component's own width (container queries), not the viewport:
+   < 40rem  one column, each card stacked, vertical connectors
+   40-64rem one column, each card split into summary | steps
+   >= 64rem three columns side by side, horizontal connectors */
+:host { display: block; container-type: inline-size; }
 
-/* Three-tier architecture diagram (Section 3.5, Figure 3.3) */
-.hw-arch { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0.5rem; border: 1px solid var(--c-border); border-radius: var(--c-radius-lg); background: #fff; }
-@media (min-width: 992px) { .hw-arch { grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 1fr) 8.5rem minmax(0, 1fr); } }
-.hw-tier { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--c-border); border-radius: 14px; background: #fff; }
-.hw-tier.is-core { border-color: var(--c-accent-border); box-shadow: 0 0 0 3px var(--c-accent-soft); }
-.hw-tier-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
-.hw-tier-icon { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface); font-size: 1.1rem; }
-.is-core .hw-tier-icon { border-color: transparent; background-image: var(--c-accent-gradient); color: #fff; }
-.hw-tier-meta { display: flex; flex-direction: column; font-size: 0.875rem; font-weight: 600; line-height: 1.25; }
-.hw-tier-meta .pg-mono { font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent); }
-.hw-tier-title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
-.hw-tier-copy { flex: 1; margin: 0 0 1.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--c-muted); }
-.hw-formula { font-family: var(--pg-font-mono); font-size: 0.8125rem; color: var(--c-ink); white-space: nowrap; }
-.hw-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
-.hw-chips li { padding: 0.1875rem 0.5rem; border: 1px solid var(--c-border); border-radius: 6px; background: var(--c-surface); font-size: 0.75rem; font-weight: 500; color: var(--c-ink-soft); }
-.hw-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; padding: 1rem 0.5rem; text-align: center; }
-.hw-link-line { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 1.5rem; margin-bottom: 0.25rem; color: var(--c-accent); }
-.hw-link-line::before { content: ''; position: absolute; left: 0.5rem; right: 0.5rem; top: 50%; border-top: 1px dashed var(--c-border-strong); }
-.hw-link-line .bi { position: relative; padding: 0 0.375rem; background: #fff; }
-.hw-link-label { font-size: 0.75rem; font-weight: 600; }
-.hw-link-sub { font-size: 0.6875rem; color: var(--c-subtle); }
-@media (max-width: 991.98px) {
-  .hw-link-line { width: 1.5rem; height: 2rem; }
-  .hw-link-line::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1px dashed var(--c-border-strong); }
-  .hw-link-line .bi { padding: 0.25rem 0; rotate: 90deg; }
+.arch { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* Card */
+.tier { display: grid; gap: 1.25rem; min-width: 0; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: var(--c-radius); background: #fff; }
+.tier.is-core { border-color: var(--c-accent-border); box-shadow: 0 0 0 3px var(--c-accent-soft); }
+.tier-main, .tier-detail { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+
+.tier-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.tier-icon { display: inline-grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface); font-size: 1.1rem; }
+.is-core .tier-icon { border-color: transparent; background-image: var(--c-accent-gradient); color: #fff; }
+.tier-name { display: flex; flex-direction: column; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.tier-num { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent); }
+.tier-runs { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: auto; padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--c-accent-soft); font-size: 0.75rem; font-weight: 500; color: var(--c-accent-hover); white-space: nowrap; }
+.tier-runs.is-offline { background: var(--c-surface-soft); color: var(--c-muted); }
+
+.tier-title { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+.tier-summary { margin: -0.5rem 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--c-muted); }
+
+.tier-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.tier-chips li { padding: 0.1875rem 0.5rem; border: 1px solid var(--c-border); border-radius: 6px; background: var(--c-surface); font-size: 0.75rem; font-weight: 500; color: var(--c-ink-soft); }
+
+/* Numbered steps */
+.tier-steps { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.tier-steps li { position: relative; padding-left: 2rem; font-size: 0.875rem; line-height: 1.5; color: var(--c-ink-soft); counter-increment: step; }
+.tier-steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border: 1px solid var(--c-border-strong); border-radius: 50%; font-family: var(--pg-font-mono); font-size: 0.75rem; font-weight: 600; color: var(--c-ink); }
+.is-core .tier-steps li::before { border-color: var(--c-accent-border); background: var(--c-accent-soft); color: var(--c-accent-hover); }
+.tier-ref { margin-left: 0.25rem; font-family: var(--pg-font-mono); font-size: 0.75rem; color: var(--c-subtle); white-space: nowrap; }
+.tier-formula { font-family: var(--pg-font-mono); font-size: 0.8125rem; color: var(--c-ink); white-space: nowrap; }
+
+/* Inputs and outputs */
+.tier-io { display: grid; gap: 0.5rem; margin: 0; padding-top: 1rem; border-top: 1px dashed var(--c-border-strong); }
+.tier-io > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.tier-io dt { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
+.tier-io dt .bi { color: var(--c-accent); }
+.tier-io dd { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--c-ink-soft); overflow-wrap: anywhere; }
+.tier-io code { padding: 0.0625rem 0.3125rem; border-radius: 4px; background: var(--c-surface); font-family: var(--pg-font-mono); font-size: 0.75rem; color: var(--c-ink); }
+
+/* Connectors: vertical between stacked cards */
+.link { position: relative; display: grid; place-items: center; height: 3rem; }
+.link::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--c-border-strong); }
+.link-icon { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--c-accent-border); border-radius: 50%; background: #fff; color: var(--c-accent); font-size: 0.875rem; }
+.link-icon .bi { rotate: 90deg; } /* left-right becomes up-down; left becomes up (Tier 3 sits below Tier 2) */
+.link.is-offline .link-icon { border-color: var(--c-border-strong); color: var(--c-muted); }
+
+/* Medium: card becomes summary | steps */
+@container (min-width: 40rem) {
+  .tier { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+  .tier-chips { margin-top: auto; }
 }
 
+/* Wide: three columns with horizontal connectors */
+@container (min-width: 64rem) {
+  .arch { grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr) 2.5rem minmax(0, 1fr); }
+  .tier { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.25rem; }
+  .tier-chips { margin-top: 0; }
+  .tier-io { margin-top: auto; } /* footers line up across the three cards */
+  .link { height: auto; }
+  .link::before { top: 50%; bottom: auto; left: 0; right: 0; border-left: 0; border-top: 1px dashed var(--c-border-strong); }
+  .link-icon .bi { rotate: none; }
+}

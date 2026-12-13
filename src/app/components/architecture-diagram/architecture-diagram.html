@@ -1,61 +1,93 @@
 <!-- Three-tier architecture (Section 3.5, Figure 3.3) -->
-<div class="hw-arch">
-  <article class="hw-tier">
-    <div class="hw-tier-head">
-      <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-window"></i></span>
-      <span class="hw-tier-meta"><span class="pg-mono">Tier 1</span>Presentation</span>
+<div class="arch">
+  <!-- Tier 1 -->
+  <article class="tier" aria-labelledby="arch-t1">
+    <div class="tier-main">
+      <header class="tier-head">
+        <span class="tier-icon" aria-hidden="true"><i class="bi bi-window"></i></span>
+        <span class="tier-name"><span class="tier-num pg-mono">Tier 1</span>Presentation</span>
+        <span class="tier-runs"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Browser · every scan</span>
+      </header>
+      <h3 class="tier-title" id="arch-t1">Angular app</h3>
+      <p class="tier-summary">What you see: the box you paste a link into and the verdict you get back.</p>
+      <ul class="tier-chips" aria-label="Technologies">
+        <li>Angular 21</li><li>TypeScript</li><li>Bootstrap 5</li>
+      </ul>
     </div>
-    <h2 class="hw-tier-title">Angular SPA &amp; Bootstrap</h2>
-    <p class="hw-tier-copy">
-      Validates user-submitted URLs, communicates via JSON REST calls, and renders clear
-      phishing warnings, legitimate caution notices, and feature-level log-odds explanations.
-    </p>
-    <ul class="hw-chips" aria-label="Technologies">
-      <li>Angular 21</li><li>TypeScript</li><li>Bootstrap 5</li>
-    </ul>
+    <div class="tier-detail">
+      <ol class="tier-steps">
+        <li>Checks the URL is well-formed before sending it</li>
+        <li>Sends it to the API as JSON</li>
+        <li>Shows the verdict and how much each feature pushed it (log-odds)</li>
+      </ol>
+      <dl class="tier-io">
+        <div><dt><i class="bi bi-arrow-right" aria-hidden="true"></i>Sends</dt><dd><code>POST /api/predict</code> with the URL</dd></div>
+        <div><dt><i class="bi bi-arrow-left" aria-hidden="true"></i>Gets</dt><dd>Verdict, probability, feature breakdown</dd></div>
+      </dl>
+    </div>
   </article>
 
-  <div class="hw-link" aria-label="Tier 1 sends the URL to Tier 2 and receives the verdict">
-    <span class="hw-link-line" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
-    <span class="hw-link-label pg-mono">POST /api/predict</span>
-    <span class="hw-link-sub">JSON over HTTP</span>
+  <div class="link" role="img" aria-label="Tier 1 and Tier 2 exchange JSON over HTTP on every scan">
+    <span class="link-icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></span>
   </div>
 
-  <article class="hw-tier is-core">
-    <div class="hw-tier-head">
-      <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-hdd-stack"></i></span>
-      <span class="hw-tier-meta"><span class="pg-mono">Tier 2</span>Application</span>
+  <!-- Tier 2 -->
+  <article class="tier is-core" aria-labelledby="arch-t2">
+    <div class="tier-main">
+      <header class="tier-head">
+        <span class="tier-icon" aria-hidden="true"><i class="bi bi-hdd-stack"></i></span>
+        <span class="tier-name"><span class="tier-num pg-mono">Tier 2</span>Application</span>
+        <span class="tier-runs"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Server · every scan</span>
+      </header>
+      <h3 class="tier-title" id="arch-t2">Flask REST API</h3>
+      <p class="tier-summary">Where each decision is made. Nothing is trained here; it only applies the stored model.</p>
+      <ul class="tier-chips" aria-label="Technologies">
+        <li>Python 3</li><li>Flask</li><li>REST</li>
+      </ul>
     </div>
-    <h2 class="hw-tier-title">Python &amp; Flask REST API</h2>
-    <p class="hw-tier-copy">
-      Enforces server-side URL validation, extracts the 9 lexical features using Algorithm 3.2,
-      standardizes with stored &mu; and &sigma;, and applies
-      <span class="hw-formula">&sigma;(w<sup>T</sup>x + b)</span> with threshold &tau; = {{ threshold() }}.
-    </p>
-    <ul class="hw-chips" aria-label="Technologies">
-      <li>Python 3</li><li>Flask</li><li>REST</li>
-    </ul>
+    <div class="tier-detail">
+      <ol class="tier-steps">
+        <li>Validates the URL again on the server</li>
+        <li>Extracts the 9 lexical features <span class="tier-ref">Alg. 3.2</span></li>
+        <li>
+          Standardizes them with &mu;, &sigma; and computes
+          <span class="tier-formula">&sigma;(w<sup>T</sup>x + b)</span>: phishing if &ge; &tau; = {{ threshold() }}
+        </li>
+      </ol>
+      <dl class="tier-io">
+        <div><dt><i class="bi bi-arrow-left" aria-hidden="true"></i>Loads</dt><dd><code>w, b, &mu;, &sigma;</code> from <code>model_artifacts.json</code> at startup</dd></div>
+        <div><dt><i class="bi bi-arrow-right" aria-hidden="true"></i>Returns</dt><dd>JSON verdict to Tier 1</dd></div>
+      </dl>
+    </div>
   </article>
 
-  <div class="hw-link" aria-label="Tier 2 loads the trained parameters produced by Tier 3">
-    <span class="hw-link-line" aria-hidden="true"><i class="bi bi-arrow-left"></i></span>
-    <span class="hw-link-label pg-mono">w, b, &mu;, &sigma;</span>
-    <span class="hw-link-sub">model_artifacts.json</span>
+  <div class="link is-offline" role="img" aria-label="Tier 3 produces the parameters that Tier 2 loads">
+    <span class="link-icon"><i class="bi bi-arrow-left" aria-hidden="true"></i></span>
   </div>
 
-  <article class="hw-tier">
-    <div class="hw-tier-head">
-      <span class="hw-tier-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
-      <span class="hw-tier-meta"><span class="pg-mono">Tier 3</span>Model &amp; Data</span>
+  <!-- Tier 3 -->
+  <article class="tier" aria-labelledby="arch-t3">
+    <div class="tier-main">
+      <header class="tier-head">
+        <span class="tier-icon" aria-hidden="true"><i class="bi bi-database"></i></span>
+        <span class="tier-name"><span class="tier-num pg-mono">Tier 3</span>Model &amp; data</span>
+        <span class="tier-runs is-offline"><i class="bi bi-clock-history" aria-hidden="true"></i>Offline · run once</span>
+      </header>
+      <h3 class="tier-title" id="arch-t3">Training pipeline</h3>
+      <p class="tier-summary">Runs before deployment, not during a scan. Its only output is the model file.</p>
+      <ul class="tier-chips" aria-label="Technologies">
+        <li>NumPy</li><li>Pandas</li><li>PhiUSIIL</li>
+      </ul>
     </div>
-    <h2 class="hw-tier-title">NumPy &amp; Pandas Training</h2>
-    <p class="hw-tier-copy">
-      Cleans the PhiUSIIL URL dataset (Algorithm 3.1), creates a stratified 80/20 split
-      (Algorithm 3.3), and optimizes binary cross-entropy via hand-written NumPy batch
-      gradient descent (Algorithm 3.4).
-    </p>
-    <ul class="hw-chips" aria-label="Technologies">
-      <li>NumPy</li><li>Pandas</li><li>PhiUSIIL</li>
-    </ul>
+    <div class="tier-detail">
+      <ol class="tier-steps">
+        <li>Cleans the PhiUSIIL URL dataset <span class="tier-ref">Alg. 3.1</span></li>
+        <li>Makes a stratified 80/20 train/test split <span class="tier-ref">Alg. 3.3</span></li>
+        <li>Learns w and b with hand-written batch gradient descent <span class="tier-ref">Alg. 3.4</span></li>
+      </ol>
+      <dl class="tier-io">
+        <div><dt><i class="bi bi-arrow-right" aria-hidden="true"></i>Writes</dt><dd><code>w, b, &mu;, &sigma;</code> to <code>model_artifacts.json</code></dd></div>
+      </dl>
+    </div>
   </article>
 </div>
