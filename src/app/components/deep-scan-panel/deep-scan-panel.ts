@@ -1,14 +1,14 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { DeepScanInfo } from '../../core/models/prediction.model';
 
-const VERDICT_LABELS = {
+export const PAGE_VERDICT_LABELS = {
   phishing: 'Phishing page',
   suspicious: 'Suspicious',
   legitimate: 'Looks legitimate',
   inconclusive: 'Inconclusive',
 } as const;
 
-/** Opt-in deep scan: offers the scan, shows progress, then the page analysis verdict. */
+/** "Page check" section of a scan result: what the deep scan found in the page's HTML. */
 @Component({
   selector: 'app-deep-scan-panel',
   standalone: true,
@@ -16,21 +16,18 @@ const VERDICT_LABELS = {
   styleUrl: './deep-scan-panel.css',
 })
 export class DeepScanPanelComponent {
-  readonly deepScan = input<DeepScanInfo | undefined>(undefined);
-  readonly loading = input<boolean>(false);
-  readonly error = input<string | null>(null);
-  readonly scanRequested = output<void>();
+  readonly deepScan = input.required<DeepScanInfo>();
 
-  protected readonly analysis = computed(() => this.deepScan()?.analysis ?? null);
+  protected readonly analysis = computed(() => this.deepScan().analysis ?? null);
   protected readonly verdictLabel = computed(() => {
     const a = this.analysis();
-    return a ? VERDICT_LABELS[a.verdict] : '';
+    return a ? PAGE_VERDICT_LABELS[a.verdict] : '';
   });
   protected readonly externalForms = computed(
-    () => this.deepScan()?.page.forms?.filter((f) => f.external) ?? [],
+    () => this.deepScan().page.forms?.filter((f) => f.external) ?? [],
   );
   protected readonly redirected = computed(() => {
-    const page = this.deepScan()?.page;
-    return !!page && page.redirects.length > 0 && page.finalUrl !== page.requestedUrl;
+    const page = this.deepScan().page;
+    return page.redirects.length > 0 && page.finalUrl !== page.requestedUrl;
   });
 }

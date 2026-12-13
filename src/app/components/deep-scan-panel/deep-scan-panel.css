@@ -5,7 +5,7 @@
 .ds-card {
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--c-border);
-  border-radius: 16px;
+  border-radius: var(--c-radius);
   background-color: #ffffff;
 }
 
@@ -35,27 +35,15 @@
 }
 
 .ds-sub,
-.ds-note,
 .ds-foot {
   margin: 0;
   font-size: 0.875rem;
   color: var(--c-muted);
 }
 
-.ds-note {
-  margin-bottom: 1rem;
-  max-width: 62ch;
-}
-
 .ds-foot {
   margin-top: 1rem;
   font-size: 0.8rem;
-}
-
-.ds-btn {
-  min-height: 2.5rem;
-  padding: 0.5rem 1.1rem;
-  font-size: 0.9rem;
 }
 
 .ds-state {
