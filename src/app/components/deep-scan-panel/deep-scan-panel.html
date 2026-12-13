@@ -1,70 +1,69 @@
 @let ds = deepScan();
-<section class="ds-card" aria-labelledby="dsTitle">
-  <div class="ds-head">
-    <span class="ds-mark" aria-hidden="true"><i class="bi bi-file-earmark-code"></i></span>
-    <div class="min-w-0">
-      <h3 id="dsTitle" class="ds-title">Page check</h3>
-      <p class="ds-sub">
-        PhishGuard downloaded the page's HTML (its scripts are never run) and checked it for
-        phishing signs. Nothing is sent to outside services.
+@let a = analysis();
+<section class="pc" [class]="'pc is-' + tone()" aria-labelledby="pcTitle">
+  <span class="pc-icon" aria-hidden="true"><i class="bi {{ icon() }}"></i></span>
+
+  <div class="pc-body">
+    <div class="pc-head">
+      <h3 id="pcTitle" class="pc-title">Page check</h3>
+      <span class="pc-tag">{{ a ? verdictLabel() : 'Not inspected' }}</span>
+      @if (a && a.riskScore !== null) {
+        <span class="pc-risk pg-mono">Risk {{ a.riskScore }}/100</span>
+      }
+    </div>
+
+    @if (ds.status === 'page_unavailable' || !a) {
+      <p class="pc-text">
+        Couldn't inspect the page: {{ ds.message }} The verdict is from the URL check only.
       </p>
-    </div>
-  </div>
-
-  @if (ds.status === 'page_unavailable') {
-    <div class="ds-state is-muted">
-      <i class="bi bi-eye-slash" aria-hidden="true"></i>
-      <span>Couldn't inspect the page: {{ ds.message }} The verdict is from the URL check only.</span>
-    </div>
-  } @else if (analysis(); as a) {
-    <div [class]="'ds-verdict is-' + a.verdict">
-      <span class="ds-chip">{{ verdictLabel() }}</span>
-      @if (a.riskScore !== null) {
-        <span class="ds-risk">Risk {{ a.riskScore }}/100</span>
-      }
-      @if (a.impersonatedBrand) {
-        <span class="ds-brand">Pretends to be <strong>{{ a.impersonatedBrand }}</strong></span>
-      }
-    </div>
-    <p class="ds-summary">{{ a.summary }}</p>
-    @if (a.reasons.length) {
-      <ul class="ds-reasons">
-        @for (reason of a.reasons; track $index) {
-          <li>{{ reason }}</li>
-        }
-      </ul>
-    }
-  }
-
-  <dl class="ds-facts">
-    @if (redirected()) {
-      <div><dt>Ended up at</dt><dd class="pg-mono text-break">{{ ds.page.finalUrl }}</dd></div>
-    }
-    @if (ds.page.title) {
-      <div><dt>Page title</dt><dd>{{ ds.page.title }}</dd></div>
-    }
-    @if (ds.page.hasPasswordField !== undefined) {
-      <div>
-        <dt>Password field</dt>
-        <dd>{{ ds.page.hasPasswordField ? 'Yes, the page asks for a password' : 'No' }}</dd>
-      </div>
-    }
-    @if (externalForms().length > 0) {
-      <div>
-        <dt>Sends form data to</dt>
-        <dd class="pg-mono">
-          @for (f of externalForms(); track $index) {
-            {{ f.actionHost }}@if (!$last) {, }
+    } @else {
+      <p class="pc-text">{{ a.summary }}</p>
+      @if (a.reasons.length) {
+        <ul class="pc-reasons">
+          @for (reason of a.reasons; track $index) {
+            <li>{{ reason }}</li>
           }
-        </dd>
+        </ul>
+      }
+    }
+
+    @if (hasFacts()) {
+      <div class="pc-facts">
+        @if (a?.impersonatedBrand; as brand) {
+          <span class="pc-fact is-bad"><span>Pretends to be</span>{{ brand }}</span>
+        }
+        @if (ds.page.title) {
+          <span class="pc-fact"><span>Page title</span>{{ ds.page.title }}</span>
+        }
+        @if (ds.page.hasPasswordField !== undefined) {
+          <span class="pc-fact" [class.is-bad]="ds.page.hasPasswordField">
+            <span>Password field</span>{{ ds.page.hasPasswordField ? 'Yes' : 'No' }}
+          </span>
+        }
+        @if (externalForms().length > 0) {
+          <span class="pc-fact is-bad">
+            <span>Sends form data to</span>
+            <span class="pg-mono">
+              @for (f of externalForms(); track $index) {
+                {{ f.actionHost }}@if (!$last) {, }
+              }
+            </span>
+          </span>
+        }
+        @if (redirected()) {
+          <span class="pc-fact"><span>Ended up at</span><span class="pg-mono text-break">{{ ds.page.finalUrl }}</span></span>
+        }
+        @if (ds.page.certificateValid === false) {
+          <span class="pc-fact is-bad"><span>Certificate</span>Invalid</span>
+        }
       </div>
     }
-    @if (ds.page.certificateValid === false) {
-      <div><dt>Certificate</dt><dd>Invalid HTTPS certificate</dd></div>
-    }
-  </dl>
 
-  @if (analysis(); as a) {
-    <p class="ds-foot">Checked by {{ a.engine }}.</p>
-  }
+    <p class="pc-foot">
+      The page's HTML was downloaded by PhishGuard (scripts never run); nothing is sent to outside services.
+      @if (a) {
+        Checked by {{ a.engine }}.
+      }
+    </p>
+  </div>
 </section>

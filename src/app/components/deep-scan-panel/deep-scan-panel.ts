@@ -30,4 +30,41 @@ export class DeepScanPanelComponent {
     const page = this.deepScan().page;
     return page.redirects.length > 0 && page.finalUrl !== page.requestedUrl;
   });
+
+  /** Colour of the section, from the page verdict. */
+  protected readonly tone = computed(() => {
+    switch (this.analysis()?.verdict) {
+      case 'legitimate':
+        return 'safe';
+      case 'phishing':
+        return 'danger';
+      case 'suspicious':
+        return 'warn';
+      default:
+        return 'neutral';
+    }
+  });
+  protected readonly icon = computed(() => {
+    switch (this.tone()) {
+      case 'safe':
+        return 'bi-file-earmark-check';
+      case 'danger':
+        return 'bi-file-earmark-x';
+      case 'warn':
+        return 'bi-exclamation-triangle';
+      default:
+        return 'bi-eye-slash';
+    }
+  });
+  protected readonly hasFacts = computed(() => {
+    const ds = this.deepScan();
+    return (
+      !!this.analysis()?.impersonatedBrand ||
+      !!ds.page.title ||
+      ds.page.hasPasswordField !== undefined ||
+      this.externalForms().length > 0 ||
+      this.redirected() ||
+      ds.page.certificateValid === false
+    );
+  });
 }
