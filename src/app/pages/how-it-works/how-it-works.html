@@ -8,7 +8,7 @@
       step, from the moment you paste a link to the verdict, and how well it works.
     </p>
     <nav class="hw-toc" aria-label="On this page">
-      @for (s of sections; track s.id; let i = $index) {
+      @for (s of sections(); track s.id; let i = $index) {
         <a [routerLink]="[]" [fragment]="s.id" class="hw-toc-link">
           <span class="pg-mono">{{ (i + 1).toString().padStart(2, '0') }}</span>{{ s.label }}
         </a>
@@ -157,7 +157,9 @@
           &sigma; are saved and loaded by the API.
         </p>
       </div>
-      <a [routerLink]="[]" fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      @if (!performanceHidden()) {
+        <a [routerLink]="[]" fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      }
     </div>
   </div>
 </section>
@@ -183,7 +185,9 @@
   </div>
 </section>
 
-<!-- How well it performs (moved from the former Model & Evaluation page) -->
+<!-- How well it performs (moved from the former Model & Evaluation page).
+     Hidden when the API has the model endpoints turned off (PHISHGUARD_EXPOSE_MODEL_INFO). -->
+@if (!performanceHidden()) {
 <section id="performance" class="hw-section hw-section-muted">
   <div class="container">
     <div class="hw-perf-head">
@@ -264,3 +268,4 @@
     }
   </div>
 </section>
+}

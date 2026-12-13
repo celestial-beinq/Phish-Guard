@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { ArchitectureDiagramComponent } from '../../components/architecture-diagram/architecture-diagram';
@@ -14,6 +14,7 @@ import {
   SPECIAL_CHARACTERS,
   SUSPICIOUS_KEYWORDS,
 } from '../../core/config/feature-definitions';
+import { ApiError } from '../../core/interceptors/api-error.interceptor';
 import {
   ModelMetricsResponse,
   ModelParametersResponse,
@@ -46,7 +47,7 @@ export class HowItWorksPageComponent implements OnInit {
   protected readonly specialChars = SPECIAL_CHARACTERS;
   protected readonly threshold = DECISION_THRESHOLD;
 
-  protected readonly sections = [
+  private readonly allSections = [
     { id: 'pipeline', label: 'Pipeline' },
     { id: 'architecture', label: 'Architecture' },
     { id: 'features', label: 'Features' },
@@ -54,6 +55,13 @@ export class HowItWorksPageComponent implements OnInit {
     { id: 'limits', label: 'Limits' },
     { id: 'performance', label: 'Performance' },
   ];
+
+  /** The Performance entry is dropped when the API has the model endpoints turned off. */
+  protected readonly sections = computed(() =>
+    this.performanceHidden()
+      ? this.allSections.filter((s) => s.id !== 'performance')
+      : this.allSections,
+  );
 
   /** The scan pipeline, in the order the API runs it. */
   protected readonly pipeline = [
@@ -114,6 +122,8 @@ export class HowItWorksPageComponent implements OnInit {
 
   protected readonly evalLoading = signal(true);
   protected readonly evalError = signal<string | null>(null);
+  /** True when the API answers 404: the model endpoints are disabled (PHISHGUARD_EXPOSE_MODEL_INFO). */
+  protected readonly performanceHidden = signal(false);
   protected readonly evaluation = signal<{
     metrics: ModelMetricsResponse;
     parameters: ModelParametersResponse;
@@ -135,7 +145,11 @@ export class HowItWorksPageComponent implements OnInit {
         this.evalLoading.set(false);
       },
       error: (err: Error) => {
-        this.evalError.set(err.message);
+        if (err instanceof ApiError && err.status === 404) {
+          this.performanceHidden.set(true);
+        } else {
+          this.evalError.set(err.message);
+        }
         this.evalLoading.set(false);
       },
     });
