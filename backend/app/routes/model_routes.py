@@ -8,6 +8,13 @@ from app.schemas.response_builder import error_response
 model_bp = Blueprint("model", __name__, url_prefix="/api")
 
 
+def _model_info_hidden():
+    """404 (same as an unknown route) unless PHISHGUARD_EXPOSE_MODEL_INFO is on."""
+    if current_app.config.get("EXPOSE_MODEL_INFO"):
+        return None
+    return error_response("Endpoint not found.", 404, code="NOT_FOUND")
+
+
 @model_bp.get("/health")
 def health_check():
     prediction_service = current_app.extensions["prediction_service"]
@@ -27,6 +34,8 @@ def health_check():
 
 @model_bp.get("/model/metrics")
 def get_model_metrics():
+    if (hidden := _model_info_hidden()) is not None:
+        return hidden
     prediction_service = current_app.extensions["prediction_service"]
     if not prediction_service.is_loaded:
         return error_response(
@@ -39,6 +48,8 @@ def get_model_metrics():
 
 @model_bp.get("/model/parameters")
 def get_model_parameters():
+    if (hidden := _model_info_hidden()) is not None:
+        return hidden
     prediction_service = current_app.extensions["prediction_service"]
     if not prediction_service.is_loaded:
         return error_response(

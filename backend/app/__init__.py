@@ -13,6 +13,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.config import (
     CORS_ALLOWED_ORIGINS,
+    EXPOSE_MODEL_INFO,
     MODEL_ARTIFACTS_PATH,
     RATE_LIMIT_DEFAULT,
     RATE_LIMIT_STORAGE_URI,
@@ -34,6 +35,7 @@ def create_app(artifacts_path: Path = MODEL_ARTIFACTS_PATH) -> Flask:
         RATELIMIT_DEFAULT=RATE_LIMIT_DEFAULT,
         RATELIMIT_STORAGE_URI=RATE_LIMIT_STORAGE_URI,
         RATELIMIT_HEADERS_ENABLED=True,
+        EXPOSE_MODEL_INFO=EXPOSE_MODEL_INFO,
     )
     limiter.init_app(app)
     CORS(app, resources={r"/api/*": {"origins": list(CORS_ALLOWED_ORIGINS)}})

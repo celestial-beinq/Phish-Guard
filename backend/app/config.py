@@ -37,6 +37,15 @@ RATE_LIMIT_STORAGE_URI = os.environ.get("PHISHGUARD_RATE_LIMIT_STORAGE", "memory
 # or clients could spoof the header to dodge the limits.
 TRUSTED_PROXY_COUNT = int(os.environ.get("PHISHGUARD_TRUSTED_PROXIES", "0"))
 
+# /api/model/metrics and /api/model/parameters (learned weights, scaling, cost
+# history) are hidden unless this is set to true; when hidden they answer 404 like
+# any unknown route. Turn on for demos or grading.
+EXPOSE_MODEL_INFO = os.environ.get("PHISHGUARD_EXPOSE_MODEL_INFO", "false").strip().lower() in (
+    "1",
+    "true",
+    "yes",
+)
+
 # The submitted URL may only use the standard web ports, so the server cannot be
 # used to probe other ports (SSH, databases, ...) on arbitrary hosts.
 ALLOWED_URL_PORTS = frozenset({80, 443})

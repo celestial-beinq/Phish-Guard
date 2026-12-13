@@ -253,3 +253,23 @@ def test_rate_limits_are_separate_per_client_ip(client):
     )
     assert blocked.status_code == 429
     assert other.status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/api/model/metrics", "/api/model/parameters"])
+def test_model_endpoints_hidden_by_default(client, path):
+    res = client.get(path)
+    assert res.status_code == 404
+    assert res.get_json() == {"error": "Endpoint not found.", "code": "NOT_FOUND"}
+
+
+def test_model_endpoints_served_when_enabled(tmp_path: Path):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    app = create_app(artifacts_path=artifact_file)
+    app.config["EXPOSE_MODEL_INFO"] = True
+    client = app.test_client()
+
+    metrics = client.get("/api/model/metrics")
+    assert metrics.status_code == 200
+    assert metrics.get_json()["datasetName"] == "test_sample.csv"
+    assert client.get("/api/model/parameters").status_code == 200

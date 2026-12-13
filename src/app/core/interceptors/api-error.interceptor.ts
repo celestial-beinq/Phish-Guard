@@ -2,6 +2,18 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { ApiErrorResponse } from '../models/prediction.model';
 
+/** An API failure with a readable message; `status` and `code` are kept for callers that branch on them. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code?: string,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
 /**
  * Normalizes HTTP and network errors into actionable user messages (FR7, NFR reliability).
  */
@@ -20,8 +32,9 @@ export const apiErrorInterceptor: HttpInterceptorFn = (req, next) =>
         if (error.status === 0 || (error.status >= 500 && !hasServerMessage)) {
           return throwError(
             () =>
-              new Error(
+              new ApiError(
                 'Unable to reach the PhishGuard API. Make sure the backend server is running on port 5000, then try again.',
+                error.status,
               ),
           );
         }
@@ -30,7 +43,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (req, next) =>
           ? body!.error!
           : `Request failed with status ${error.status}.`;
 
-        return throwError(() => new Error(serverMessage));
+        return throwError(() => new ApiError(serverMessage, error.status, body?.code));
       }
 
       return throwError(
