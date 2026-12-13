@@ -53,7 +53,7 @@ pytest
 ## Deploying
 
 The Angular app goes on **Netlify**. Netlify can't run Python, so the Flask API goes on a Python host
-(Render, Railway, Fly.io, a VPS, ...). Visitors only ever see the Netlify domain:
+(Render, set up by `render.yaml`). Visitors only ever see the Netlify domain:
 
 ```
 Browser ──► https://your-site.netlify.app
@@ -63,46 +63,41 @@ Browser ──► https://your-site.netlify.app
                                └──► Flask API on its own host (answers 404 without the secret)
 ```
 
-### 1. Generate a secret
+### 1. Backend on Render
 
-```bash
-python -c "import secrets; print(secrets.token_urlsafe(32))"
-```
+`render.yaml` at the repo root describes the API service, so there is nothing to type in by hand:
 
-Keep it out of git. It goes in two places: the backend host and Netlify.
-
-### 2. Backend (Flask)
-
-- Root directory: `backend`
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 30` (also in `backend/Procfile`)
-- Health check path: `/api/health`
-- Environment variables:
-
-| Variable | Value |
-| --- | --- |
-| `PHISHGUARD_PROXY_SECRET` | the secret from step 1 |
+1. In Render, choose **New → Blueprint** and pick this repository. Render reads `render.yaml` and creates
+   `phishguard-api` (free plan, Frankfurt, root directory `backend`, gunicorn, health check `/api/health`).
+2. On the first deploy Render generates `PHISHGUARD_PROXY_SECRET` itself, so it never touches git.
+   Open **phishguard-api → Environment** and copy its value for step 2.
+3. Note the service URL, e.g. `https://phishguard-api.onrender.com`.
 
 `backend/artifacts/model_artifacts.json` is committed, so no training is needed on the server.
-Keep `--workers 1`: rate-limit counters live in memory, and several workers would each keep their own.
+The free plan sleeps after 15 minutes without traffic; the first scan after that takes about 30–50 seconds
+while it wakes up. Keep `--workers 1`: rate-limit counters live in memory, and several workers would each
+keep their own.
 
-### 3. Frontend (Netlify)
+To run the backend elsewhere instead, use `backend/Procfile` (same gunicorn command) and set
+`PHISHGUARD_PROXY_SECRET` to a value from `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+
+### 2. Frontend on Netlify
 
 Connect the repository; `netlify.toml` already sets the build command, publish folder and Node version.
 Under **Site configuration → Environment variables**, add:
 
 | Variable | Value |
 | --- | --- |
-| `PHISHGUARD_BACKEND_URL` | the backend's base URL, e.g. `https://phishguard-api.onrender.com` (no `/api`) |
-| `PHISHGUARD_PROXY_SECRET` | the same secret |
+| `PHISHGUARD_BACKEND_URL` | the Render service URL, e.g. `https://phishguard-api.onrender.com` (no `/api`) |
+| `PHISHGUARD_PROXY_SECRET` | the value copied from Render |
 
 Redeploy after changing them.
 
-### 4. Check it
+### 3. Check it
 
 ```bash
 curl https://your-site.netlify.app/api/health                 # 200, through Netlify
-curl -X POST https://<backend-host>/api/predict \
+curl -X POST https://phishguard-api.onrender.com/api/predict \
   -H "Content-Type: application/json" -d '{"url":"example.com"}'   # 404: direct calls are refused
 ```
 

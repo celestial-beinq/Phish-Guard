@@ -22,7 +22,8 @@ const FORWARD_RESPONSE_HEADERS = [
   'x-ratelimit-remaining',
   'x-ratelimit-reset',
 ];
-const TIMEOUT_MS = 25_000;
+// Render's free plan can take 30-50 s to wake; Netlify cuts edge functions off at 40 s.
+const TIMEOUT_MS = 38_000;
 
 function jsonError(status: number, error: string, code: string): Response {
   return Response.json({ error, code }, { status, headers: { 'cache-control': 'no-store' } });

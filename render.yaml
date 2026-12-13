@@ -1,0 +1,23 @@
+# Render Blueprint for the PhishGuard Flask API (the Angular app is on Netlify).
+# Render > New > Blueprint > pick this repo. See "Deploying" in README.md.
+services:
+  - type: web
+    name: phishguard-api
+    runtime: python
+    plan: free
+    region: frankfurt # closest Render region to Nigeria
+    rootDir: backend # only changes under backend/ trigger a redeploy
+    buildCommand: pip install -r requirements.txt
+    # One worker: rate-limit counters live in memory and must not be split across workers.
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 30
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      # Render creates a random value on the first deploy. Copy it into Netlify's
+      # PHISHGUARD_PROXY_SECRET (Render > phishguard-api > Environment).
+      - key: PHISHGUARD_PROXY_SECRET
+        generateValue: true
+      - key: PHISHGUARD_EXPOSE_MODEL_INFO
+        value: "false"
