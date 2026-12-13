@@ -4,7 +4,8 @@ import { ScanResponse } from '../models/prediction.model';
 import { ScanHistoryEntry } from '../models/scan-history.model';
 
 const STORAGE_KEY = 'phishguard_scan_history_v1';
-const MAX_ENTRIES = 50;
+/** High enough that history is effectively kept for good; ~1–2 KB per entry fits well inside browser storage. */
+const MAX_ENTRIES = 1000;
 
 /**
  * Manages recent URL inspection history in browser storage for quick review and re-checks.
@@ -25,6 +26,10 @@ export class ScanHistoryService {
   readonly legitimateCount = computed(
     () => this.entriesSignal().filter((item) => item.predictedLabel === 0).length,
   );
+
+  constructor() {
+    this.requestPersistentStorage();
+  }
 
   recordPrediction(result: ScanResponse): void {
     const base = {
@@ -98,10 +103,35 @@ export class ScanHistoryService {
       return;
     }
 
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    } catch {
-      // Ignore storage quota or private-mode failures.
+    // If storage is full, drop the oldest quarter and retry rather than losing the newest scan.
+    let toSave = entries;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        if (toSave.length !== entries.length) {
+          this.entriesSignal.set(toSave);
+        }
+        return;
+      } catch {
+        if (toSave.length <= 1) return; // private mode or storage disabled
+        toSave = toSave.slice(0, Math.ceil(toSave.length * 0.75));
+      }
     }
+  }
+
+  /**
+   * Asks the browser to mark this site's storage as persistent, so it is not
+   * evicted automatically (e.g. when the disk runs low). The user can still
+   * clear it themselves. Chrome/Edge grant it silently for sites people use;
+   * Firefox may show a prompt.
+   */
+  private requestPersistentStorage(): void {
+    if (!isPlatformBrowser(this.platformId) || !navigator.storage?.persist) {
+      return;
+    }
+    navigator.storage
+      .persisted()
+      .then((already) => already || navigator.storage.persist())
+      .catch(() => undefined);
   }
 }
