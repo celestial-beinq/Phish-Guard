@@ -14,6 +14,7 @@ const MAX_ENTRIES = 1000;
 export class ScanHistoryService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly entriesSignal = signal<ScanHistoryEntry[]>(this.loadFromStorage());
+  private persistenceRequested = false;
 
   readonly entries = this.entriesSignal.asReadonly();
   readonly totalScans = computed(() => this.entriesSignal().length);
@@ -26,10 +27,6 @@ export class ScanHistoryService {
   readonly legitimateCount = computed(
     () => this.entriesSignal().filter((item) => item.predictedLabel === 0).length,
   );
-
-  constructor() {
-    this.requestPersistentStorage();
-  }
 
   recordPrediction(result: ScanResponse): void {
     const base = {
@@ -103,6 +100,10 @@ export class ScanHistoryService {
       return;
     }
 
+    if (entries.length > 0) {
+      this.requestPersistentStorage();
+    }
+
     // If storage is full, drop the oldest quarter and retry rather than losing the newest scan.
     let toSave = entries;
     for (let attempt = 0; attempt < 4; attempt++) {
@@ -123,12 +124,13 @@ export class ScanHistoryService {
    * Asks the browser to mark this site's storage as persistent, so it is not
    * evicted automatically (e.g. when the disk runs low). The user can still
    * clear it themselves. Chrome/Edge grant it silently for sites people use;
-   * Firefox may show a prompt.
+   * Firefox may show a prompt, so this runs once, on the first saved scan.
    */
   private requestPersistentStorage(): void {
-    if (!isPlatformBrowser(this.platformId) || !navigator.storage?.persist) {
+    if (this.persistenceRequested || !navigator.storage?.persist) {
       return;
     }
+    this.persistenceRequested = true;
     navigator.storage
       .persisted()
       .then((already) => already || navigator.storage.persist())
