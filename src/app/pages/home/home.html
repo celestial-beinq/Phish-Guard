@@ -70,48 +70,7 @@
   <section id="scanResultSection" class="pb-5">
     @if (notFound(); as nf) {
       <div class="container">
-        <div class="c-card c-notfound" role="status" aria-live="polite">
-          <div class="d-flex flex-column flex-md-row gap-4">
-            <span class="c-notfound-icon"><i class="bi bi-globe2" aria-hidden="true"></i></span>
-            <div class="flex-grow-1 min-w-0">
-              <span class="c-notfound-badge">Website not found</span>
-              <h2 class="h4 mt-2 mb-2">This website doesn't exist or isn't reachable</h2>
-              <p class="text-secondary mb-2">{{ nf.message }}</p>
-              <p class="pg-mono small text-break mb-4">{{ nf.normalizedUrl }}</p>
-
-              <ul class="c-check-list list-unstyled mb-4">
-                <li [class.is-ok]="nf.siteCheck.reason !== 'dns_failed'">
-                  <i class="bi" [class.bi-check-circle-fill]="nf.siteCheck.reason !== 'dns_failed'" [class.bi-x-circle-fill]="nf.siteCheck.reason === 'dns_failed'" aria-hidden="true"></i>
-                  Domain name resolves
-                  @if (nf.network?.ip) {
-                    <span class="pg-mono text-secondary">({{ nf.network?.ip }})</span>
-                  }
-                </li>
-                @if (nf.siteCheck.reason !== 'dns_failed') {
-                  <li [class.is-ok]="nf.siteCheck.reason !== 'non_public_address'">
-                    <i class="bi" [class.bi-check-circle-fill]="nf.siteCheck.reason !== 'non_public_address'" [class.bi-x-circle-fill]="nf.siteCheck.reason === 'non_public_address'" aria-hidden="true"></i>
-                    Address is on the public internet
-                  </li>
-                }
-                @if (nf.siteCheck.reason === 'unreachable') {
-                  <li>
-                    <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
-                    A web server answers
-                  </li>
-                }
-              </ul>
-
-              <p class="small text-secondary mb-4">
-                No phishing verdict was produced because there is no live website to assess. Check
-                the spelling, or try again later if the site may be temporarily down.
-              </p>
-
-              <button type="button" class="c-btn-dark" (click)="scrollToScanner()">
-                Check another URL
-              </button>
-            </div>
-          </div>
-        </div>
+        <app-site-not-found [result]="nf" (checkAnother)="scrollToScanner()" />
       </div>
     }
 

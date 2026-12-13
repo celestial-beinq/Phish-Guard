@@ -16,6 +16,7 @@ import { forkJoin, map, timer } from 'rxjs';
 import { ClassificationAlertComponent } from '../../components/classification-alert/classification-alert';
 import { FeatureBreakdownComponent } from '../../components/feature-breakdown/feature-breakdown';
 import { IpWorldMapComponent, MapScanNode } from '../../components/ip-world-map/ip-world-map';
+import { SiteNotFoundComponent } from '../../components/site-not-found/site-not-found';
 import { ScanTickerComponent } from '../../components/scan-ticker/scan-ticker';
 import { CheckAnywhereComponent } from '../../components/check-anywhere/check-anywhere';
 import { UseCasesComponent } from '../../components/use-cases/use-cases';
@@ -48,6 +49,7 @@ interface WorkflowStep {
   selector: 'app-home-page',
   standalone: true,
   imports: [
+    SiteNotFoundComponent,
     CheckAnywhereComponent,
     CommonModule,
     FormsModule,
