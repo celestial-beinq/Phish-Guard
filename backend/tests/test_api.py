@@ -273,3 +273,55 @@ def test_model_endpoints_served_when_enabled(tmp_path: Path):
     assert metrics.status_code == 200
     assert metrics.get_json()["datasetName"] == "test_sample.csv"
     assert client.get("/api/model/parameters").status_code == 200
+
+
+def _proxied_client(tmp_path: Path, secret: str = "s3cret"):
+    artifact_file = tmp_path / "model_artifacts.json"
+    _write_sample_artifacts(artifact_file)
+    app = create_app(artifacts_path=artifact_file)
+    app.config["PROXY_SECRET"] = secret
+    return app.test_client()
+
+
+def test_proxy_secret_required_when_configured(tmp_path: Path):
+    client = _proxied_client(tmp_path)
+    url = {"url": "http://example.com/"}
+
+    assert client.post("/api/predict", json=url).status_code == 404
+    wrong = client.post("/api/predict", json=url, headers={"X-PhishGuard-Proxy-Secret": "nope"})
+    assert wrong.status_code == 404
+    assert wrong.get_json()["code"] == "NOT_FOUND"
+
+    ok = client.post("/api/predict", json=url, headers={"X-PhishGuard-Proxy-Secret": "s3cret"})
+    assert ok.status_code == 200
+
+
+def test_health_stays_open_behind_proxy_secret(tmp_path: Path):
+    client = _proxied_client(tmp_path)
+    assert client.get("/api/health").status_code == 200
+
+
+def test_rate_limit_uses_proxy_client_ip_only_when_verified(tmp_path: Path):
+    client = _proxied_client(tmp_path)
+    url = {"url": "http://example.com/"}
+
+    def call(ip):
+        return client.post(
+            "/api/predict",
+            json=url,
+            headers={"X-PhishGuard-Proxy-Secret": "s3cret", "X-PhishGuard-Client-IP": ip},
+        ).status_code
+
+    # All requests arrive from the proxy's address, but each visitor has their own budget.
+    assert [call("203.0.113.7") for _ in range(10)] == [200] * 10
+    assert call("203.0.113.7") == 429
+    assert call("203.0.113.8") == 200
+
+
+def test_client_ip_header_ignored_without_valid_secret(client):
+    """A caller can't dodge the limit by inventing X-PhishGuard-Client-IP."""
+    url = {"url": "http://example.com/"}
+    for i in range(10):
+        client.post("/api/predict", json=url, headers={"X-PhishGuard-Client-IP": f"10.0.0.{i}"})
+    spoofed = client.post("/api/predict", json=url, headers={"X-PhishGuard-Client-IP": "10.0.0.99"})
+    assert spoofed.status_code == 429

@@ -49,3 +49,65 @@ python run.py
 ```bash
 pytest
 ```
+
+## Deploying
+
+The Angular app goes on **Netlify**. Netlify can't run Python, so the Flask API goes on a Python host
+(Render, Railway, Fly.io, a VPS, ...). Visitors only ever see the Netlify domain:
+
+```
+Browser ──► https://your-site.netlify.app
+              ├── /        → Angular build (static files)
+              └── /api/*   → edge function netlify/edge-functions/api-proxy.ts
+                               adds X-PhishGuard-Proxy-Secret + visitor IP
+                               └──► Flask API on its own host (answers 404 without the secret)
+```
+
+### 1. Generate a secret
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Keep it out of git. It goes in two places: the backend host and Netlify.
+
+### 2. Backend (Flask)
+
+- Root directory: `backend`
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn run:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 30` (also in `backend/Procfile`)
+- Health check path: `/api/health`
+- Environment variables:
+
+| Variable | Value |
+| --- | --- |
+| `PHISHGUARD_PROXY_SECRET` | the secret from step 1 |
+
+`backend/artifacts/model_artifacts.json` is committed, so no training is needed on the server.
+Keep `--workers 1`: rate-limit counters live in memory, and several workers would each keep their own.
+
+### 3. Frontend (Netlify)
+
+Connect the repository; `netlify.toml` already sets the build command, publish folder and Node version.
+Under **Site configuration → Environment variables**, add:
+
+| Variable | Value |
+| --- | --- |
+| `PHISHGUARD_BACKEND_URL` | the backend's base URL, e.g. `https://phishguard-api.onrender.com` (no `/api`) |
+| `PHISHGUARD_PROXY_SECRET` | the same secret |
+
+Redeploy after changing them.
+
+### 4. Check it
+
+```bash
+curl https://your-site.netlify.app/api/health                 # 200, through Netlify
+curl -X POST https://<backend-host>/api/predict \
+  -H "Content-Type: application/json" -d '{"url":"example.com"}'   # 404: direct calls are refused
+```
+
+### What not to do
+
+- **No API keys in the Angular code.** Everything under `src/` is downloaded by every visitor. Secrets live only in the backend's and Netlify's environment variables.
+- **Don't rely on CORS for protection.** It only stops other websites in a browser; `curl` and scripts ignore it. The proxy secret is what blocks direct calls. On Netlify the browser calls its own domain, so leave `PHISHGUARD_CORS_ORIGINS` unset.
+- **Don't expose Flask's dev server.** Use gunicorn (above), never `python run.py` or `FLASK_DEBUG=true` in production, and never deploy without `PHISHGUARD_PROXY_SECRET`.

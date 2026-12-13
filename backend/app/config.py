@@ -46,6 +46,14 @@ EXPOSE_MODEL_INFO = os.environ.get("PHISHGUARD_EXPOSE_MODEL_INFO", "false").stri
     "yes",
 )
 
+# Shared secret between the Netlify edge proxy and this API. When set, every /api
+# request except /api/health must carry it in PROXY_SECRET_HEADER, or it gets a 404,
+# so calling the backend's own URL directly is useless. Leave unset for local dev.
+PROXY_SECRET = os.environ.get("PHISHGUARD_PROXY_SECRET", "").strip()
+PROXY_SECRET_HEADER = "X-PhishGuard-Proxy-Secret"
+# Set by the proxy to the visitor's IP; trusted only on requests with a valid secret.
+CLIENT_IP_HEADER = "X-PhishGuard-Client-IP"
+
 # The submitted URL may only use the standard web ports, so the server cannot be
 # used to probe other ports (SSH, databases, ...) on arbitrary hosts.
 ALLOWED_URL_PORTS = frozenset({80, 443})

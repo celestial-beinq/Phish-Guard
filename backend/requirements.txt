@@ -1,6 +1,7 @@
 Flask>=3.0.0
 flask-cors>=5.0.0
 flask-limiter>=3.5.0
+gunicorn>=23.0.0; platform_system != "Windows"
 numpy>=1.26.0
 pandas>=2.2.0
 pytest>=8.0.0

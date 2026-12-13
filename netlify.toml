@@ -1,0 +1,24 @@
+# Netlify hosts the Angular app. /api/* is handled by netlify/edge-functions/api-proxy.ts,
+# which forwards to the Flask API (hosted separately) with the proxy secret.
+# Required environment variables: see the "Deploying" section of README.md.
+
+[build]
+  command = "npm run build"
+  publish = "dist/PhishGuard/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Angular client-side routes (/how-it-works, /history, ...) all serve index.html.
+# Edge functions run before redirects, so /api/* never reaches this rule.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

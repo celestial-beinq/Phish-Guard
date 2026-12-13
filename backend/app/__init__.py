@@ -7,19 +7,20 @@ from dotenv import load_dotenv
 # Load optional settings from backend/.env (e.g. PHISHGUARD_CORS_ORIGINS) before config is read.
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from flask import Flask  # noqa: E402
+from flask import Flask, request  # noqa: E402
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.config import (
     CORS_ALLOWED_ORIGINS,
     EXPOSE_MODEL_INFO,
+    PROXY_SECRET,
     MODEL_ARTIFACTS_PATH,
     RATE_LIMIT_DEFAULT,
     RATE_LIMIT_STORAGE_URI,
     TRUSTED_PROXY_COUNT,
 )
-from app.extensions import limiter
+from app.extensions import has_valid_proxy_secret, limiter
 from app.routes.model_routes import model_bp
 from app.routes.predict_routes import predict_bp
 from app.schemas.response_builder import error_response
@@ -36,12 +37,28 @@ def create_app(artifacts_path: Path = MODEL_ARTIFACTS_PATH) -> Flask:
         RATELIMIT_STORAGE_URI=RATE_LIMIT_STORAGE_URI,
         RATELIMIT_HEADERS_ENABLED=True,
         EXPOSE_MODEL_INFO=EXPOSE_MODEL_INFO,
+        PROXY_SECRET=PROXY_SECRET,
     )
     limiter.init_app(app)
     CORS(app, resources={r"/api/*": {"origins": list(CORS_ALLOWED_ORIGINS)}})
 
     prediction_service = PredictionService(artifacts_path=artifacts_path)
     app.extensions["prediction_service"] = prediction_service
+
+    @app.before_request
+    def require_proxy_secret():
+        """With PHISHGUARD_PROXY_SECRET set, only the Netlify proxy can use the API.
+
+        /api/health stays open for the host's health checks. Anything else without
+        the secret gets the same 404 as an unknown route.
+        """
+        if not app.config.get("PROXY_SECRET"):
+            return None
+        if not request.path.startswith("/api/") or request.path == "/api/health":
+            return None
+        if has_valid_proxy_secret():
+            return None
+        return error_response("Endpoint not found.", 404, code="NOT_FOUND")
 
     app.register_blueprint(predict_bp)
     app.register_blueprint(model_bp)
