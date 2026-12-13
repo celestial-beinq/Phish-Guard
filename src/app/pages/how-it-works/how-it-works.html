@@ -105,6 +105,7 @@
       <p class="hw-lead">Logistic regression, trained from scratch in NumPy with batch gradient descent. Each step below runs for every scan.</p>
     </header>
 
+    <div class="hw-model">
     <ol class="hw-math">
       <li class="hw-eq">
         <span class="hw-eq-step pg-mono">Standardise</span>
@@ -129,9 +130,8 @@
     </ol>
 
     <div class="hw-train">
-      <span class="hw-step-icon" aria-hidden="true"><i class="bi bi-graph-down"></i></span>
       <div>
-        <h3 class="hw-train-title">How w and b are learned <span>(Algorithm 3.4)</span></h3>
+        <h3 class="hw-train-title"><i class="bi bi-graph-down" aria-hidden="true"></i>How w and b are learned <span>(Algorithm 3.4)</span></h3>
         <p class="hw-train-copy">
           Starting from zero, batch gradient descent repeatedly nudges every weight against the
           gradient of the binary cross-entropy loss,
@@ -143,6 +143,7 @@
       @if (!performanceHidden()) {
         <a [routerLink]="[]" fragment="performance" class="c-btn-soft hw-train-link">See the results <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
       }
+    </div>
     </div>
   </div>
 </section>
@@ -159,8 +160,9 @@
     <ul class="hw-limits">
       @for (l of limits; track l.title) {
         <li class="hw-limit">
-          <span class="hw-limit-icon" aria-hidden="true"><i class="bi {{ l.icon }}"></i></span>
-          <h3 class="hw-limit-title">{{ l.title }}</h3>
+          <h3 class="hw-limit-title">
+            <span class="hw-limit-icon" aria-hidden="true"><i class="bi {{ l.icon }}"></i></span>{{ l.title }}
+          </h3>
           <p class="hw-limit-copy">{{ l.copy }}</p>
         </li>
       }

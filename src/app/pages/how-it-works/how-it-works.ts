@@ -69,7 +69,7 @@ export class HowItWorksPageComponent implements OnInit {
     {
       icon: 'bi-type',
       title: 'The model reads only the URL',
-      copy: 'It never sees page content, emails, files or network traffic, and uses no WHOIS or blacklist lookups. The page is only downloaded if you run a deep scan.',
+      copy: 'The model never sees page content, emails, files or network traffic, and uses no WHOIS or blacklist lookups. The page check is a separate set of rules, not part of the model.',
     },
     {
       icon: 'bi-slash-lg',
