@@ -241,3 +241,56 @@
   line-height: 1.4;
   color: var(--c-muted);
 }
+
+/* How the verdict was reached */
+.pg-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.pg-check {
+  --tone: var(--pg-success);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 12rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.pg-check.is-flag { --tone: var(--pg-danger); border-color: var(--pg-danger-border); background-color: var(--pg-danger-soft); }
+.pg-check.is-warn { --tone: #b45309; border-color: #fde68a; background-color: #fffbeb; }
+.pg-check.is-neutral { --tone: var(--c-muted); }
+
+.pg-check-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.pg-check-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.pg-check-value .bi { color: var(--tone); }
+
+.pg-checks-plus { font-weight: 600; color: var(--c-subtle); }
+
+.pg-checks-rule {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--c-muted);
+}

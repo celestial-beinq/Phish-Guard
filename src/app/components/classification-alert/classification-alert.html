@@ -71,6 +71,8 @@
               High Risk: Potential Phishing Website Detected
             } @else if (trusted()) {
               Known Website: Listed Among the Most Visited Sites
+            } @else if (pageAnalysed()) {
+              Low Risk: The Link and the Page Look Legitimate
             } @else {
               Low Lexical Risk: Address Appears Legitimate
             }
@@ -122,6 +124,42 @@
     </div>
   </div>
 
+  @if (deepScan(); as ds) {
+    <!-- How the verdict was reached: URL check + page check, Unsafe if either flags it -->
+    <div class="pg-checks" aria-label="How the verdict was reached">
+      <div class="pg-check" [class.is-flag]="urlFlagged()" [class.is-neutral]="trusted()">
+        <span class="pg-check-label">URL check</span>
+        <span class="pg-check-value">
+          <i class="bi" [class.bi-x-circle-fill]="urlFlagged()" [class.bi-check-circle-fill]="!urlFlagged()" aria-hidden="true"></i>
+          {{ urlCheckLabel() }}
+        </span>
+      </div>
+      <span class="pg-checks-plus" aria-hidden="true">+</span>
+      <div
+        class="pg-check"
+        [class.is-flag]="pageVerdict() === 'phishing'"
+        [class.is-warn]="pageVerdict() === 'suspicious'"
+        [class.is-neutral]="!pageAnalysed() || pageVerdict() === 'inconclusive'"
+      >
+        <span class="pg-check-label">Page check</span>
+        <span class="pg-check-value">
+          <i
+            class="bi"
+            [class.bi-x-circle-fill]="pageVerdict() === 'phishing'"
+            [class.bi-exclamation-circle-fill]="pageVerdict() === 'suspicious'"
+            [class.bi-check-circle-fill]="pageVerdict() === 'legitimate'"
+            [class.bi-dash-circle]="!pageAnalysed() || pageVerdict() === 'inconclusive'"
+            aria-hidden="true"
+          ></i>
+          {{ pageCheckLabel() }}
+        </span>
+      </div>
+      <p class="pg-checks-rule">The link is Unsafe if either check flags it.</p>
+    </div>
+
+    <app-deep-scan-panel [deepScan]="ds" />
+  }
+
   <div class="pg-notice-wrap">
     <div
       class="pg-notice"
@@ -159,7 +197,13 @@
 
     <p class="pg-disclaimer">
       <i class="bi bi-info-circle" aria-hidden="true"></i>
-      <span>{{ result().cautionNote }}</span>
+      <span>
+        @if (pageAnalysed()) {
+          Advisory result from the link and the page's HTML, not a guarantee of safety.
+        } @else {
+          {{ result().cautionNote }}
+        }
+      </span>
     </p>
   </div>
 </div>
