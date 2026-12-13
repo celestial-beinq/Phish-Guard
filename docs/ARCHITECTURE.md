@@ -30,3 +30,4 @@ This repository implements the three-tier architecture defined in Chapter 3 (Sec
 - `GET /api/health` — Returns service health and whether trained `model_artifacts.json` is loaded.
 - `GET /api/model/metrics` — Returns confusion matrix (`TP, FP, FN, TN`) and metrics (Accuracy, Precision, Recall, F1, Specificity, FPR, FNR).
 - `GET /api/model/parameters` — Returns learned weights `w1..w9`, bias `b`, train `μ, σ`, hyperparameters, and cost history `J^(t)`.
+- Both `/api/model/*` endpoints are off by default and return `404` like an unknown route; set `PHISHGUARD_EXPOSE_MODEL_INFO=true` to serve them. When they are off, the How it works page hides its Performance section.
