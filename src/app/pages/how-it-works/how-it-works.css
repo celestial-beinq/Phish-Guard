@@ -30,7 +30,7 @@
 .hw-step-line { display: none; }
 .hw-step-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.4rem; height: 2.4rem; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface); font-size: 1.05rem; color: var(--c-ink); }
 .hw-step-title { margin: 0; font-size: 1rem; font-weight: 600; }
-.hw-step-copy { flex: 1; margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--c-muted); }
+.hw-step-copy { flex: 1; margin: 0; font-size: .85rem; line-height: 1.55; color: var(--c-muted); }
 
 @media (min-width: 768px) { .hw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) {
@@ -43,8 +43,7 @@
 .hw-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 768px) { .hw-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .hw-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.hw-feature { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: 14px; background: #fff; transition: border-color 0.15s; }
-.hw-feature:hover { border-color: var(--c-border-strong); }
+.hw-feature { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: 14px; background: #fff; }
 .hw-feature-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; }
 .hw-symbol { display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 0.4rem; border-radius: 9px; background: var(--c-accent-soft); color: var(--c-accent); font-size: 0.95rem; font-weight: 600; }
 .hw-type { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-subtle); }
@@ -70,7 +69,7 @@
 .hw-eq-step::before { content: counter(eq) ' · '; color: var(--c-accent); }
 .hw-eq-formula { margin: 0.9rem 0; padding: 0.9rem; border-radius: 10px; background: var(--c-surface); font-family: var(--pg-font-mono); font-size: 0.95rem; text-align: center; color: var(--c-ink); white-space: nowrap; overflow-x: auto; }
 .hw-eq.is-decision .hw-eq-formula { background: var(--c-ink); color: #fff; }
-.hw-eq-copy { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--c-muted); }
+.hw-eq-copy { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--c-muted); }
 .hw-train { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding: 1.25rem 1.5rem; border: 1px solid var(--c-border); border-radius: 14px; background: #fff; }
 .hw-train > div { flex: 1 1 22rem; }
 .hw-train-title { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 600; }
@@ -88,7 +87,6 @@
 
 /* ---------- 06 Performance ---------- */
 .hw-perf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
-.hw-perf-head > div:first-child { max-width: 42rem; }
 .hw-perf-facts { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; }
 .hw-perf-facts dt { font-size: 0.75rem; font-weight: 500; color: var(--c-muted); }
 .hw-perf-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
