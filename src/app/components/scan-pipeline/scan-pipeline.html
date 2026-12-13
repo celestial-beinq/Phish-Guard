@@ -1,0 +1,27 @@
+<ol class="hw-flow">
+  @for (step of pipeline; track step.title; let i = $index) {
+    <li class="hw-flow-step" [class.is-model]="step.model">
+      <span class="hw-flow-num pg-mono" aria-hidden="true">{{ i + 1 }}</span>
+      <div class="hw-flow-main">
+        <div class="hw-flow-head">
+          <i class="bi {{ step.icon }} hw-flow-icon" aria-hidden="true"></i>
+          <h3 class="hw-step-title">{{ step.title }}</h3>
+          <span class="hw-tag" [class.is-accent]="step.model">{{ step.tag }}</span>
+        </div>
+        <p class="hw-step-copy">{{ step.copy }}</p>
+      </div>
+    </li>
+  }
+  <li class="hw-flow-step is-verdict">
+    <span class="hw-flow-num" aria-hidden="true"><i class="bi bi-flag-fill"></i></span>
+    <div class="hw-flow-main">
+      <div class="hw-flow-head">
+        <h3 class="hw-step-title">Verdict: Safe or Unsafe</h3>
+      </div>
+      <p class="hw-step-copy">
+        The link is <strong>Unsafe</strong> if the URL model or the page check flags it. Known
+        sites override the URL model's score, but the page check still applies to them.
+      </p>
+    </div>
+  </li>
+</ol>

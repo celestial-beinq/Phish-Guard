@@ -1,0 +1,27 @@
+:host { display: block; }
+
+.hw-tag { padding: 0.0625rem 0.4rem; border: 1px solid var(--c-border); border-radius: 5px; font-size: 0.625rem; font-weight: 600; color: var(--c-muted); }
+.hw-tag.is-accent { border-color: var(--c-accent-border); background: var(--c-accent-soft); color: var(--c-accent-hover); }
+
+/* The scan pipeline as a vertical timeline */
+.hw-flow { margin: 0; padding: 0.125rem 1.125rem; list-style: none; border: 1px solid var(--c-border); background: #fff; }
+.hw-flow-step { position: relative; display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: 0.75rem; }
+/* Dashed line joining each number to the next */
+.hw-flow-step:not(:last-child)::after { content: ''; position: absolute; left: calc(0.6875rem - 0.5px); top: 2.3rem; bottom: -0.5rem; border-left: 1px dashed var(--c-border-strong); }
+.hw-flow-num { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; margin-top: 0.7rem; border-radius: 50%; background: var(--c-ink); color: #fff; font-size: 0.6875rem; font-weight: 600; }
+.is-model .hw-flow-num { background: var(--c-accent); box-shadow: 0 0 0 3px var(--c-accent-soft); }
+.is-verdict .hw-flow-num { background: var(--pg-success); font-size: 0.625rem; }
+.hw-flow-main { padding: 0.7rem 0; }
+.hw-flow-step + .hw-flow-step .hw-flow-main { border-top: 1px solid var(--c-border); }
+.hw-flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin-bottom: 0.2rem; }
+.hw-flow-icon { font-size: 0.8125rem; color: var(--c-muted); }
+.is-model .hw-flow-icon { color: var(--c-accent); }
+.hw-step-title { margin: 0; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; }
+.hw-step-copy { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--c-muted); }
+.hw-step-copy strong { color: var(--pg-danger); }
+/* Wide screens: title on the left, explanation on the right */
+@media (min-width: 992px) {
+  .hw-flow-main { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.25rem; align-items: baseline; }
+  .hw-flow-head { margin-bottom: 0; }
+}
+@media (max-width: 575.98px) { .hw-flow { padding: 0.125rem 0.875rem; } .hw-flow-step { gap: 0.625rem; } }
