@@ -9,8 +9,16 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from flask import Flask  # noqa: E402
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 
-from app.config import CORS_ALLOWED_ORIGINS, MODEL_ARTIFACTS_PATH
+from app.config import (
+    CORS_ALLOWED_ORIGINS,
+    MODEL_ARTIFACTS_PATH,
+    RATE_LIMIT_DEFAULT,
+    RATE_LIMIT_STORAGE_URI,
+    TRUSTED_PROXY_COUNT,
+)
+from app.extensions import limiter
 from app.routes.model_routes import model_bp
 from app.routes.predict_routes import predict_bp
 from app.schemas.response_builder import error_response
@@ -19,6 +27,15 @@ from app.services.prediction_service import PredictionService
 
 def create_app(artifacts_path: Path = MODEL_ARTIFACTS_PATH) -> Flask:
     app = Flask(__name__)
+    if TRUSTED_PROXY_COUNT > 0:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=TRUSTED_PROXY_COUNT)
+
+    app.config.update(
+        RATELIMIT_DEFAULT=RATE_LIMIT_DEFAULT,
+        RATELIMIT_STORAGE_URI=RATE_LIMIT_STORAGE_URI,
+        RATELIMIT_HEADERS_ENABLED=True,
+    )
+    limiter.init_app(app)
     CORS(app, resources={r"/api/*": {"origins": list(CORS_ALLOWED_ORIGINS)}})
 
     prediction_service = PredictionService(artifacts_path=artifacts_path)
@@ -30,6 +47,20 @@ def create_app(artifacts_path: Path = MODEL_ARTIFACTS_PATH) -> Flask:
     @app.errorhandler(404)
     def handle_not_found(_err):
         return error_response("Endpoint not found.", 404, code="NOT_FOUND")
+
+    @app.errorhandler(429)
+    def handle_rate_limited(err):
+        response, status = error_response(
+            "Too many requests. Please wait a minute and try again.",
+            429,
+            code="RATE_LIMITED",
+        )
+        # Keep Retry-After and the X-RateLimit-* headers Flask-Limiter attached.
+        if getattr(err, "response", None) is not None:
+            for name, value in err.response.headers.items():
+                if name.lower() == "retry-after" or name.lower().startswith("x-ratelimit"):
+                    response.headers[name] = value
+        return response, status
 
     @app.errorhandler(500)
     def handle_internal_error(_err):

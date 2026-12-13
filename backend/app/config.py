@@ -22,6 +22,25 @@ CORS_ALLOWED_ORIGINS = tuple(
     if origin.strip()
 )
 
+# Per-client-IP rate limits (Flask-Limiter syntax, e.g. "10 per minute; 100 per day").
+# /predict and /deep-scan make the server contact the submitted site, so they are
+# the tightest; /classify is offline. RATE_LIMIT_DEFAULT covers every other route.
+RATE_LIMIT_PREDICT = os.environ.get("PHISHGUARD_RATE_LIMIT_PREDICT", "10 per minute; 200 per day")
+RATE_LIMIT_DEEP_SCAN = os.environ.get("PHISHGUARD_RATE_LIMIT_DEEP_SCAN", "3 per minute; 50 per day")
+RATE_LIMIT_CLASSIFY = os.environ.get("PHISHGUARD_RATE_LIMIT_CLASSIFY", "60 per minute")
+RATE_LIMIT_DEFAULT = os.environ.get("PHISHGUARD_RATE_LIMIT_DEFAULT", "120 per minute")
+# Where counters are kept. memory:// is per process; use redis://host:6379 when
+# running several workers so they share one count.
+RATE_LIMIT_STORAGE_URI = os.environ.get("PHISHGUARD_RATE_LIMIT_STORAGE", "memory://")
+# Number of reverse proxies in front of Flask (e.g. 1 for nginx). When set, the
+# client IP is read from X-Forwarded-For; leave 0 when Flask is reached directly,
+# or clients could spoof the header to dodge the limits.
+TRUSTED_PROXY_COUNT = int(os.environ.get("PHISHGUARD_TRUSTED_PROXIES", "0"))
+
+# The submitted URL may only use the standard web ports, so the server cannot be
+# used to probe other ports (SSH, databases, ...) on arbitrary hosts.
+ALLOWED_URL_PORTS = frozenset({80, 443})
+
 DECISION_THRESHOLD = 0.5
 TRAIN_RATIO = 0.8
 RANDOM_SEED = 42

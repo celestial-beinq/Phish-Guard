@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import re
 from urllib.parse import urlsplit
 
+from app.config import ALLOWED_URL_PORTS
+
 IPV4_PATTERN = re.compile(
     r"^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$"
 )
@@ -50,6 +52,16 @@ def validate_url(raw_url: str | None) -> ValidationOutcome:
     host = (parsed.hostname or "").lower()
     if not host:
         return ValidationOutcome(False, error_message="URL is missing a valid host name.")
+
+    try:
+        port = parsed.port
+    except ValueError:
+        return ValidationOutcome(False, error_message="URL contains an invalid port number.")
+    if port is not None and port not in ALLOWED_URL_PORTS:
+        return ValidationOutcome(
+            False,
+            error_message="Only websites on the standard web ports (80 and 443) can be checked.",
+        )
 
     if not is_ipv4_address(host) and "." not in host:
         return ValidationOutcome(

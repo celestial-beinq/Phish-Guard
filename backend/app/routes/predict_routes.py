@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 
 from flask import Blueprint, current_app, jsonify, request
 
+from app.config import RATE_LIMIT_CLASSIFY, RATE_LIMIT_DEEP_SCAN, RATE_LIMIT_PREDICT
+from app.extensions import limiter
 from app.schemas.response_builder import error_response
 from app.services.host_resolver import resolve_host
 from app.services.page_extractor import extract_page_signals
@@ -77,6 +79,7 @@ def _classify_request():
 
 
 @predict_bp.post("/predict")
+@limiter.limit(RATE_LIMIT_PREDICT)
 def predict_url():
     result, early = _classify_request()
     if early is not None:
@@ -85,6 +88,7 @@ def predict_url():
 
 
 @predict_bp.post("/classify")
+@limiter.limit(RATE_LIMIT_CLASSIFY)
 def classify_url():
     """URL model only: no DNS lookup, existence check, page fetch or trusted-domain override.
 
@@ -116,6 +120,7 @@ def classify_url():
 
 
 @predict_bp.post("/deep-scan")
+@limiter.limit(RATE_LIMIT_DEEP_SCAN)
 def deep_scan_url():
     """URL model + page download + free rules-based page analysis. Either flag makes it Unsafe."""
     started = time.perf_counter()

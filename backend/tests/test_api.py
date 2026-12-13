@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from app import create_app
+from app.extensions import limiter
 from app.routes import predict_routes
 from app.services.site_checker import SiteCheckResult
 
@@ -23,6 +24,16 @@ def _offline_network(monkeypatch):
         "check_site",
         lambda url, network=None: SiteCheckResult(True, "reachable", "ok", 200),
     )
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    """Rate-limit counters live in the shared limiter, so start each test from zero."""
+    yield
+    try:
+        limiter.reset()
+    except Exception:  # storage not initialised if the test never built an app
+        pass
 
 
 def _write_sample_artifacts(path: Path) -> None:
@@ -173,3 +184,72 @@ def test_classify_rejects_bad_input(tmp_path: Path):
 
     assert client.post("/api/classify", json={}).status_code == 400
     assert client.post("/api/classify", json={"url": "   "}).status_code == 400
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["http://example.com:22/", "https://example.com:3306", "example.com:8080/login"],
+)
+def test_predict_rejects_non_web_ports(client, url):
+    res = client.post("/api/predict", json={"url": url})
+    assert res.status_code == 400
+    assert res.get_json()["code"] == "INVALID_URL"
+
+
+def test_predict_rejects_invalid_port(client):
+    res = client.post("/api/predict", json={"url": "http://example.com:99999/"})
+    assert res.status_code == 400
+    assert res.get_json()["code"] == "INVALID_URL"
+
+
+@pytest.mark.parametrize("url", ["http://example.com:80/", "https://example.com:443/a"])
+def test_predict_allows_standard_web_ports(client, url):
+    res = client.post("/api/predict", json={"url": url})
+    assert res.status_code == 200
+    assert res.get_json()["outcome"] == "classified"
+
+
+def test_predict_is_rate_limited_per_client(client):
+    statuses = [
+        client.post("/api/predict", json={"url": "http://example.com/"}).status_code
+        for _ in range(11)
+    ]
+    assert statuses[:10] == [200] * 10
+    assert statuses[10] == 429
+
+
+def test_deep_scan_rate_limit_returns_json_error(client, monkeypatch):
+    from app.services.page_fetcher import FetchedPage
+
+    monkeypatch.setattr(
+        predict_routes,
+        "fetch_page",
+        lambda url: FetchedPage(ok=False, requested_url=url, final_url=url, error="offline"),
+    )
+    for _ in range(3):
+        assert client.post("/api/deep-scan", json={"url": "http://example.com/"}).status_code == 200
+
+    res = client.post("/api/deep-scan", json={"url": "http://example.com/"})
+    assert res.status_code == 429
+    assert res.get_json()["code"] == "RATE_LIMITED"
+    assert "Retry-After" in res.headers
+
+    # Other routes keep their own budget.
+    assert client.post("/api/classify", json={"url": "http://example.com/"}).status_code == 200
+
+
+def test_rate_limits_are_separate_per_client_ip(client):
+    for _ in range(10):
+        client.post(
+            "/api/predict",
+            json={"url": "http://example.com/"},
+            environ_base={"REMOTE_ADDR": "198.51.100.1"},
+        )
+    blocked = client.post(
+        "/api/predict", json={"url": "http://example.com/"}, environ_base={"REMOTE_ADDR": "198.51.100.1"}
+    )
+    other = client.post(
+        "/api/predict", json={"url": "http://example.com/"}, environ_base={"REMOTE_ADDR": "198.51.100.2"}
+    )
+    assert blocked.status_code == 429
+    assert other.status_code == 200
