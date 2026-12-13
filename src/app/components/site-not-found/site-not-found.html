@@ -1,0 +1,37 @@
+@let nf = result();
+<div class="nf" role="status" aria-live="polite">
+  <span class="nf-icon" aria-hidden="true"><i class="bi bi-globe2"></i></span>
+
+  <div class="nf-body">
+    <div class="nf-head">
+      <span class="nf-label">Website not found</span>
+      <span class="nf-tag">No verdict</span>
+    </div>
+    <h2 class="nf-title">This website doesn't exist or isn't reachable</h2>
+    <p class="nf-text">{{ nf.message }}</p>
+    <p class="nf-url pg-mono">{{ nf.normalizedUrl }}</p>
+
+    <ul class="nf-checks" aria-label="Existence checks">
+      @for (c of checks(); track c.label) {
+        <li [class.is-ok]="c.ok">
+          <i class="bi" [class.bi-check-circle-fill]="c.ok" [class.bi-x-circle-fill]="!c.ok" aria-hidden="true"></i>
+          {{ c.label }}
+          @if (c.detail) {
+            <span class="pg-mono">{{ c.detail }}</span>
+          }
+          <span class="visually-hidden">{{ c.ok ? '(passed)' : '(failed)' }}</span>
+        </li>
+      }
+    </ul>
+
+    <div class="nf-foot">
+      <p class="nf-note">
+        There's no live website to assess. Check the spelling, or try again later if the site may be
+        temporarily down.
+      </p>
+      <button type="button" class="c-btn-dark nf-btn" (click)="checkAnother.emit()">
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>Check another URL
+      </button>
+    </div>
+  </div>
+</div>
