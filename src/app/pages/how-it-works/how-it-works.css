@@ -17,27 +17,8 @@
 .hw-h3 { margin: 2.5rem 0 1rem; font-size: 1.05rem; font-weight: 600; }
 .hw-h3 span { font-weight: 400; color: var(--c-muted); }
 
-.hw-tag { align-self: flex-start; padding: 0.15rem 0.5rem; border: 1px solid var(--c-border); border-radius: 6px; font-size: 0.7rem; font-weight: 600; color: var(--c-muted); }
-.hw-tag.is-accent { border-color: var(--c-accent-border); background: var(--c-accent-soft); color: var(--c-accent-hover); }
 
-/* ---------- 01 Pipeline ---------- */
-.hw-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.hw-step { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem; border: 1px solid var(--c-border); border-radius: 14px; background: #fff; }
-.hw-step.is-model { border-color: var(--c-accent-border); box-shadow: 0 0 0 3px var(--c-accent-soft); }
-.hw-step-top { display: flex; align-items: center; gap: 0.5rem; }
-.hw-step-num { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c-ink); color: #fff; font-size: 0.75rem; font-weight: 600; }
-.is-model .hw-step-num { background: var(--c-accent); }
-.hw-step-line { display: none; }
 .hw-step-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.4rem; height: 2.4rem; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface); font-size: 1.05rem; color: var(--c-ink); }
-.hw-step-title { margin: 0; font-size: 1rem; font-weight: 600; }
-.hw-step-copy { flex: 1; margin: 0; font-size: .85rem; line-height: 1.55; color: var(--c-muted); }
-
-@media (min-width: 768px) { .hw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) {
-  .hw-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
-  /* Connector from each number to the next card */
-  .hw-step-line { display: block; flex: 1; margin-right: -2rem; border-top: 1px dashed var(--c-border-strong); }
-}
 
 /* ---------- 03 Features ---------- */
 .hw-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }

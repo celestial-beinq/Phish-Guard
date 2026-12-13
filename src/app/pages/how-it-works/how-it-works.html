@@ -23,27 +23,10 @@
     <header class="hw-head">
       <span class="hw-eyebrow pg-mono">01 · Pipeline</span>
       <h2 class="hw-h2">What happens when you scan a link</h2>
-      <p class="hw-lead">Five steps run in order. Only step 3 is the machine-learning model; the others protect it from inputs it was not built for.</p>
+      <p class="hw-lead">Five checks run in order on every scan, then combine into one verdict. Only step 3 is the machine-learning model; the others cover what a URL alone cannot show.</p>
     </header>
 
-    <ol class="hw-steps">
-      @for (step of pipeline; track step.title; let i = $index; let last = $last) {
-        <li class="hw-step" [class.is-model]="step.model">
-          <div class="hw-step-top">
-            <span class="hw-step-num pg-mono">{{ i + 1 }}</span>
-            @if (!last) {
-              <span class="hw-step-line" aria-hidden="true"></span>
-            }
-          </div>
-          <span class="hw-step-icon" aria-hidden="true"><i class="bi {{ step.icon }}"></i></span>
-          <h3 class="hw-step-title">{{ step.title }}</h3>
-          <p class="hw-step-copy">{{ step.copy }}</p>
-          @if (step.tag) {
-            <span class="hw-tag" [class.is-accent]="step.model">{{ step.tag }}</span>
-          }
-        </li>
-      }
-    </ol>
+    <app-scan-pipeline />
   </div>
 </section>
 

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
+import { ScanPipelineComponent } from '../../components/scan-pipeline/scan-pipeline';
 import { ArchitectureDiagramComponent } from '../../components/architecture-diagram/architecture-diagram';
 import { ConfusionMatrixCardComponent } from '../../components/confusion-matrix-card/confusion-matrix-card';
 import { CostCurveChartComponent } from '../../components/cost-curve-chart/cost-curve-chart';
@@ -29,6 +30,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
     CommonModule,
     RouterLink,
     ArchitectureDiagramComponent,
+    ScanPipelineComponent,
     MetricsSummaryGridComponent,
     ConfusionMatrixCardComponent,
     CostCurveChartComponent,
@@ -62,45 +64,6 @@ export class HowItWorksPageComponent implements OnInit {
       ? this.allSections.filter((s) => s.id !== 'performance')
       : this.allSections,
   );
-
-  /** The scan pipeline, in the order the API runs it. */
-  protected readonly pipeline = [
-    {
-      icon: 'bi-input-cursor-text',
-      title: 'Validate the URL',
-      copy: 'Rejects empty or malformed input and parses scheme, subdomains, domain, path and query (RFC 3986).',
-      tag: 'Browser + server',
-      model: false,
-    },
-    {
-      icon: 'bi-globe2',
-      title: 'Check it exists',
-      copy: 'A DNS lookup and a headers-only connection check. Nothing is downloaded, and none of it feeds the model.',
-      tag: 'Not a model input',
-      model: false,
-    },
-    {
-      icon: 'bi-cpu',
-      title: 'Run the URL model',
-      copy: 'Extracts the 9 lexical features, standardises them and computes the phishing probability.',
-      tag: 'Machine learning',
-      model: true,
-    },
-    {
-      icon: 'bi-patch-check',
-      title: 'Known-site check',
-      copy: 'Sites in the Tranco top 50,000 are reported safe, except hosts where anyone can publish pages (site builders, file sharing, shorteners).',
-      tag: 'Overrides false alarms',
-      model: false,
-    },
-    {
-      icon: 'bi-file-earmark-code',
-      title: 'Deep scan',
-      copy: 'Only on request: downloads the HTML (scripts never run) and applies transparent rules. If either check flags the link, it is unsafe.',
-      tag: 'Optional',
-      model: false,
-    },
-  ];
 
   protected readonly limits = [
     {
