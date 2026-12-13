@@ -57,11 +57,6 @@
   font-size: 0.9rem;
 }
 
-.ds-state.is-error {
-  background-color: var(--c-accent-soft);
-  color: #b91c1c;
-}
-
 .ds-state.is-muted {
   color: var(--c-ink-soft);
 }
